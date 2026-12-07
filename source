@@ -10214,6 +10214,45 @@ addcmd('nolegs',{'rlegs'},function(args, speaker)
 	end
 end)
 
+addcmd('snow',{'snowflake'},function(args, speaker)
+	execCmd('unsnow')
+    snowPart = Instance.new("Part")
+	snowPart.Name = "SnowEmitter"
+	snowPart.Size = Vector3.new(400, 1, 400)
+	snowPart.Position = Vector3.new(0, 60, 0)
+	snowPart.Anchored = true
+	snowPart.CanCollide = false
+	snowPart.Transparency = 1
+	snowPart.Parent = workspace
+
+    emitter = Instance.new("ParticleEmitter")
+	emitter.Texture = "rbxassetid://118641183"
+	emitter.Rate = 200
+	emitter.Lifetime = NumberRange.new(5, 8)
+	emitter.Speed = NumberRange.new(5, 12)
+	emitter.SpreadAngle = Vector2.new(20, 20)
+	emitter.Rotation = NumberRange.new(0, 360)
+	emitter.RotSpeed = NumberRange.new(-50, 50)
+	emitter.Size = NumberSequence.new({
+    	NumberSequenceKeypoint.new(0, 1.8),
+    	NumberSequenceKeypoint.new(1, 0.8)
+	})
+	emitter.Transparency = NumberSequence.new({
+    	NumberSequenceKeypoint.new(0, 0.15),
+    	NumberSequenceKeypoint.new(0.7, 0.35),
+    	NumberSequenceKeypoint.new(1, 1)
+	})
+	emitter.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255))
+	emitter.LightEmission = 0
+	emitter.Acceleration = Vector3.new(0, -25, 0)
+	emitter.Enabled = true
+	emitter.Parent = snowPart
+end)
+
+addcmd('unsnow',{'unsnowflake'},function(args, speaker)
+	if snowPart then snowPart:Destroy() snowPart = nil end
+end)
+
 function makeheadless(speaker, pis)
     local char = speaker.Character
     local head = char and char:FindFirstChild("Head")
