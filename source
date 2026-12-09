@@ -11320,6 +11320,32 @@ addcmd('spamspeed',{},function(args, speaker)
 	end
 end)
 
+addcmd("toolmotion", {}, function(args, speaker)
+    local mtype = (args[1] and args[1]:lower()) or "spiral"
+    local Number = 1
+    local function perform(mt, v)
+        -- v.GripPos = Vector3.new(0,0,0)
+        -- v.GripRight = Vector3.new(0,0,0)
+        if mt == "curve" then
+            v.GripPos = Vector3.new(0,-Number,Number)
+            v.GripRight = Vector3.new(math.rad(10+-Number),math.rad(Number),math.rad(90+-Number))
+            Number = Number + 1.4
+        else
+			v.GripPos = Vector3.new(0,Number,-Number)
+			v.GripRight = Vector3.new(math.rad(Number),math.rad(180/Number),math.rad(180/Number))
+			Number = Number + 1.4
+        end
+    end
+	local currentTool = speaker.Character:FindFirstChildOfClass("Tool")
+	currentTool.Parent = speaker.Backpack
+	for i,v in pairs(speaker.Backpack:GetChildren()) do
+		if v.Name == currentTool.Name then
+			perform(mtype, v)
+			v.Parent = speaker.Character
+		end
+	end
+end)
+
 addcmd('bubblechat',{},function(args, speaker)
 	if isLegacyChat then
 		ChatService.BubbleChatEnabled = true
