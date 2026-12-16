@@ -1,4 +1,55 @@
 {
 	"Version": "6.5",
-	"Announcement": ""
+	"Announcement": "",
+	"Changelog": [
+		{
+			"Version": "6.5",
+			"Date": "11/29/26",
+			"Changes": [
+				"+ joinjobid [jobid]",
+				"+ animationlogger / animlogger",
+				"+ unantilag / unboostfps / highgraphics",
+				"+ removefpscap",
+				"+ tweentptool / tweenteleporttool",
+				"+ savelogs",
+				"+ parrot",
+				"+ unparrot",
+				"+ vsay [text] (CLIENT)",
+				"+ disableproximityprompts / disablepp",
+				"+ enableproximityprompts / enablepp",
+				"+ unfullbright / unfb",
+				"+ unambient",
+				"+ time [num]",
+				"+ dncycle [step] [delay]",
+				"+ undncycle",
+				"+ deletelighting / dlighting",
+				"+ agecheck [player]",
+				"+ killsounds",
+				"+ loopkillsounds",
+				"+ unloopkillsounds",
+				"+ stopsounds",
+				"+ pausesounds",
+				"+ playsounds",
+				"+ unsitwalk",
+				"+ bunnyhop / bhop",
+				"+ unbunnyhop / unbhop",
+				"+ infpathtools",
+				"+ uninfpathtools",
+				"+ defemote [emote]",
+				"+ hug",
+				"+ unhug",
+				"+ clickfor",
+				"+ unclickfor",
+				"+ clicktype [type]",
+				"+ viewbackpack / viewbp [player]",
+				"+ nohead / headless (CLIENT)",
+				"+ rehead / unheadless (CLIENT)",
+				"* added [overlay] argument to ;animation",
+				"* added [mode] argument to ;thru",
+				"* added [num] [volatile] arguments to ;trip",
+				"* added ;togglenoclip, ;togglefly and ;togglefloat",
+				"* removed the \"guests\" special player case"
+			]
+		}
+	]
 }
