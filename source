@@ -7037,6 +7037,156 @@ addcmd('serverinfo',{'info','sinfo'},function(args, speaker)
 	end)
 end)
 
+canOpenNews = true
+cachedChangelog = nil
+
+addcmd('news', {'changelog', 'updates'}, function(args, speaker)
+	if not canOpenNews then return end
+	canOpenNews = false
+	task.spawn(function()
+		if not cachedChangelog then
+			local success, result = pcall(function()
+				local rawJson = game:HttpGet("https://raw.githubusercontent.com/S-PScripts/infiniteyield/refs/heads/patch-273271/version")
+				return HttpService:JSONDecode(rawJson)
+			end)
+
+			if not success or not result or not result.Changelog then
+				notify("News", "Failed to load changelog.")
+				canOpenNews = true
+				return
+			end
+
+			cachedChangelog = result.Changelog
+		end
+
+		local targetEntry = cachedChangelog[1]
+		if args[1] then
+			for _, entry in ipairs(cachedChangelog) do
+				if tostring(entry.Version) == tostring(args[1]) then
+					targetEntry = entry
+					break
+				end
+			end
+		end
+
+		if not targetEntry then
+			notify("News", "Changelog version not found.")
+			canOpenNews = true
+			return
+		end
+
+		local FRAME = Instance.new("Frame")
+		local shadow = Instance.new("Frame")
+		local PopupText = Instance.new("TextLabel")
+		local Exit = Instance.new("TextButton")
+		local ExitImage = Instance.new("ImageLabel")
+		local background = Instance.new("Frame")
+		local Scroll = Instance.new("ScrollingFrame")
+		local UIList = Instance.new("UIListLayout")
+
+		FRAME.Name = randomString()
+		FRAME.Parent = ScaledHolder
+		FRAME.Active = true
+		FRAME.BackgroundTransparency = 1
+		FRAME.Position = UDim2.new(0.5, -200, 0, -500)
+		FRAME.Size = UDim2.new(0, 400, 0, 20)
+		FRAME.ZIndex = 10
+		dragGUI(FRAME)
+
+		shadow.Name = "shadow"
+		shadow.Parent = FRAME
+		shadow.BackgroundColor3 = currentShade2
+		shadow.BorderSizePixel = 0
+		shadow.Size = UDim2.new(0, 400, 0, 20)
+		shadow.ZIndex = 10
+		table.insert(shade2, shadow)
+
+		PopupText.Name = "PopupText"
+		PopupText.Parent = shadow
+		PopupText.BackgroundTransparency = 1
+		PopupText.Size = UDim2.new(1, 0, 0.95, 0)
+		PopupText.ZIndex = 10
+		PopupText.Font = Enum.Font.SourceSans
+		PopupText.TextSize = 14
+		PopupText.Text = "IY FE " .. tostring(targetEntry.Version) .. " (" .. tostring(targetEntry.Date) .. ")"
+		PopupText.TextColor3 = currentText1
+		PopupText.TextWrapped = true
+		table.insert(text1, PopupText)
+
+		Exit.Name = "Exit"
+		Exit.Parent = shadow
+		Exit.BackgroundTransparency = 1
+		Exit.Position = UDim2.new(1, -20, 0, 0)
+		Exit.Size = UDim2.new(0, 20, 0, 20)
+		Exit.Text = ""
+		Exit.ZIndex = 10
+
+		ExitImage.Parent = Exit
+		ExitImage.BackgroundColor3 = Color3.new(1, 1, 1)
+		ExitImage.BackgroundTransparency = 1
+		ExitImage.Position = UDim2.new(0, 5, 0, 5)
+		ExitImage.Size = UDim2.new(0, 10, 0, 10)
+		ExitImage.Image = getcustomasset("infiniteyield/assets/close.png")
+		ExitImage.ZIndex = 10
+
+		background.Name = "background"
+		background.Parent = FRAME
+		background.Active = true
+		background.BackgroundColor3 = currentShade1
+		background.BorderSizePixel = 0
+		background.Position = UDim2.new(0, 0, 1, 0)
+		background.Size = UDim2.new(0, 400, 0, 260)
+		background.ZIndex = 10
+		table.insert(shade1, background)
+
+		Scroll.Name = "Scroll"
+		Scroll.Parent = background
+		Scroll.BackgroundTransparency = 1
+		Scroll.BorderSizePixel = 0
+		Scroll.Position = UDim2.new(0, 5, 0, 5)
+		Scroll.Size = UDim2.new(1, -10, 1, -10)
+		Scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+		Scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+		Scroll.ScrollBarThickness = 4
+		Scroll.ScrollBarImageColor3 = currentShade2
+		Scroll.ZIndex = 10
+		table.insert(shade2, Scroll)
+
+		UIList.Parent = Scroll
+		UIList.SortOrder = Enum.SortOrder.LayoutOrder
+		UIList.Padding = UDim.new(0, 2)
+
+		for i, line in ipairs(targetEntry.Changes) do
+			local EntryLabel = Instance.new("TextLabel")
+			EntryLabel.Name = "Line_" .. i
+			EntryLabel.Parent = Scroll
+			EntryLabel.BackgroundTransparency = 1
+			EntryLabel.Size = UDim2.new(1, -8, 0, 0)
+			EntryLabel.AutomaticSize = Enum.AutomaticSize.Y
+			EntryLabel.LayoutOrder = i
+			EntryLabel.Font = Enum.Font.SourceSans
+			EntryLabel.TextSize = 15
+			EntryLabel.Text = tostring(line)
+			EntryLabel.TextColor3 = currentText1
+			EntryLabel.TextXAlignment = Enum.TextXAlignment.Left
+			EntryLabel.TextYAlignment = Enum.TextYAlignment.Top
+			EntryLabel.TextWrapped = true
+			EntryLabel.ZIndex = 10
+			table.insert(text1, EntryLabel)
+		end
+
+		FRAME:TweenPosition(UDim2.new(0.5, -200, 0, 100), "InOut", "Quart", 0.5, true, nil)
+		task.wait(0.5)
+
+		Exit.MouseButton1Click:Connect(function()
+			FRAME:TweenPosition(UDim2.new(0.5, -200, 0, -500), "InOut", "Quart", 0.5, true, nil)
+			task.wait(0.6)
+			FRAME:Destroy()
+			canOpenNews = true
+		end)
+	end)
+end)
+
 addcmd("jobid", {"copyjobid"}, function(args, speaker)
 	toClipboard("roblox://placeId=" .. PlaceId .. "&gameInstanceId=" .. JobId)
 end)
