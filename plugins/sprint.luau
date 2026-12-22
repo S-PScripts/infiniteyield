@@ -1,5 +1,5 @@
 -- sprint.iy
--- https://github.com/EdgeIY/infiniteyield/pull/512/changes
+-- https://github.com/EdgeIY/infiniteyield/pull/512/
 
 local sprintBeganConn = nil
 local sprintEndedConn = nil
