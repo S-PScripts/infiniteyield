@@ -1,4 +1,4 @@
--- Infinite Yield X
+-- Infinite Yield Beta
 -- Fork of https://github.com/EdgeIY/infiniteyield
 -- Created by S-PScripts
 
