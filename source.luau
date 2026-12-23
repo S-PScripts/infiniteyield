@@ -6455,7 +6455,7 @@ local function clicktpFunc()
 	pcall(function()
 		local character = Players.LocalPlayer.Character
 		local humanoid = character:FindFirstChildOfClass("Humanoid")
-		unsit(speaker, 0.1)
+		unsit(Players.LocalPlayer, 0.1)
 
 		local hipHeight = humanoid and humanoid.HipHeight > 0 and (humanoid.HipHeight + 1)
 		local rootPart = getRoot(character)
@@ -7405,8 +7405,13 @@ addcmd("serverhop", {"shop", "hop"}, function(args, speaker)
 			end
 		end
 	end
+	
+	if #servers > 0 then
+		TeleportService:TeleportToPlaceInstance(PlaceId, servers[math.random(1, #servers)], Players.LocalPlayer)
+	else
+		return notify("Serverhop", "Couldn't find a server.")
+	end
 end)
-
 addcmd("exit", {"shutdown", "leave"}, function(args, speaker)
 	game:Shutdown()
 end)
@@ -14843,7 +14848,7 @@ addcmd('invisfling', {}, function(args, speaker)
 			invisflingStepped = nil
 		end
 	end)
-	sFLY()
+	sFLY(false, "normal")
 	workspace.CurrentCamera.CameraSubject = root
 	local bambam = Instance.new("BodyThrust")
 	bambam.Parent = getRoot(speaker.Character)
@@ -15097,8 +15102,6 @@ ModeAliases = {
 }
 
 addcmd("toolcircle", {"tc"}, function(args, speaker)
-	execCmd("untoolcircle nonotify")
-
 	local char = speaker.Character
 	local tchum = char and char:FindFirstChildOfClass("Humanoid")
 	local tbp = speaker:FindFirstChildOfClass("Backpack")
@@ -15117,13 +15120,17 @@ addcmd("toolcircle", {"tc"}, function(args, speaker)
 		filterArg = args[2]
 	end
 
-	local heldTool = char:FindFirstChildOfClass("Tool")
 	local filterName = nil
-	if filterArg and filterArg:lower() == "same" and heldTool then
+	if filterArg and filterArg:lower() == "same" then
+		local heldTool = char:FindFirstChildOfClass("Tool")
+		if not heldTool then
+			notify("Tool Circle", "Equip a tool first to use 'same'")
+			return
+		end
 		filterName = heldTool.Name
 	end
 
-	tchum:UnequipTools()
+	execCmd("untoolcircle nonotify")
 	task.wait()
 
 	local tools = {}
