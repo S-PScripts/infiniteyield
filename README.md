@@ -1,16 +1,13 @@
-# Infinite Yield
+# Infinite Yield X
 
-The best command line script for roblox
-
-[![Discord](https://dcbadge.limes.pink/api/server/https://discord.gg/78ZuWSq)](https://discord.gg/78ZuWSq)
+FORK OF INFINITE YIELD TO ADD ALL OF THE FEATURES I MADE IN MY PRS, UNTIL TOON OR ATP MERGES THEM.
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/S-PScripts/infiniteyield/refs/heads/master/source.luau"))()
 ```
 
- - 450+ commands
+ - 500+ commands
  - Open source
- - 8+ years of development (2018)
  - The code sucks
 
 ## Developers
@@ -24,6 +21,8 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/
 - [Toon](https://github.com/Toon-arch)
 - [Peyton](https://github.com/peyton2465)
 - [ATP](https://github.com/ionizedparticle)
+
+Fork by S-PScripts
 
 ## Usage
 You can learn how to use all the features of this script in [the wiki](https://github.com/EdgeIY/infiniteyield/wiki)!
