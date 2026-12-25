@@ -4993,6 +4993,7 @@ CMDs[#CMDs + 1] = {NAME = 'unweaken', DESC = 'Sets your characters CustomPhysica
 CMDs[#CMDs + 1] = {NAME = 'strengthen [num]', DESC = 'Makes your character more dense via CustomPhysicalProperties'}
 CMDs[#CMDs + 1] = {NAME = 'unstrengthen', DESC = 'Sets your characters CustomPhysicalProperties to default'}
 CMDs[#CMDs + 1] = {NAME = 'breakvelocity', DESC = 'Sets your characters velocity to 0'}
+CMDs[#CMDs + 1] = {NAME = 'velocity / vel [X Y Z]', DESC = 'Increases/decreases your characters velocity in given direction'}
 CMDs[#CMDs + 1] = {NAME = 'sprint [speed]', DESC = 'Left Shift to go faster; WalkSpeed = [speed]'}
 CMDs[#CMDs + 1] = {NAME = 'unsprint', DESC = 'Remove ability to sprint'}
 CMDs[#CMDs + 1] = {NAME = 'spin [speed]', DESC = 'Spins your character'}
@@ -12225,35 +12226,53 @@ addcmd('loopanimation', {'loopanim'},function(args, speaker)
 	end
 end)
 
-function tp_pos_checks(enlist, speaker)
-	if #enlist < 3 then return end
-	local tpX = tonumber((enlist[1]:gsub(",", ""))) or 0
-	local tpY = tonumber((enlist[2]:gsub(",", ""))) or 0
-	local tpZ = tonumber((enlist[3]:gsub(",", ""))) or 0
+function parseTriplet(enlist, speaker)
+	local raw = table.concat(enlist, " ")
+	local digits = {}
+	
+	for token in raw:gmatch("[^,%s]+") do
+		table.insert(digits, token)
+	end
+
+	if #digits ~= 3 then return nil end
+
+	local lcX = tonumber(digits[1])
+	local lcY = tonumber(digits[2])
+	local lcZ = tonumber(digits[3])
+
+	if not (lcX and lcY and lcZ) then return nil end
+
 	local root = speaker.Character and getRoot(speaker.Character)
-	return tpX, tpY, tpZ, root
+	if not root then return nil end
+
+	return lcX, lcY, lcZ, root
 end
 
-addcmd('tpposition',{'tppos'},function(args, speaker)
-	local tpX, tpY, tpZ, root = tp_pos_checks(args, speaker)
+addcmd('tpposition', {'tppos'}, function(args, speaker)
+	local tpX, tpY, tpZ, root = parseTriplet(args, speaker)
 	root.CFrame = CFrame.new(tpX,tpY,tpZ)
 end)
 
-addcmd('tweentpposition',{'ttppos'},function(args, speaker)
-	local tpX, tpY, tpZ, root = tp_pos_checks(args, speaker)
+addcmd('tweentpposition', {'ttppos'}, function(args, speaker)
+	local tpX, tpY, tpZ, root = parseTriplet(args, speaker)
 	TweenService:Create(root, TweenInfo.new(tweenSpeed, Enum.EasingStyle.Linear), {CFrame = CFrame.new(tpX,tpY,tpZ)}):Play()
 end)
 
 addcmd("offset", {}, function(args, speaker)
-	local tpX, tpY, tpZ, root = tp_pos_checks(args, speaker)
+	local tpX, tpY, tpZ, root = parseTriplet(args, speaker)
     speaker.Character:TranslateBy(Vector3.new(tpX, tpY, tpZ))
 end)
 
 addcmd("tweenoffset", {"toffset"}, function(args, speaker)
-	local tpX, tpY, tpZ, root = tp_pos_checks(args, speaker)
+	local tpX, tpY, tpZ, root = parseTriplet(args, speaker)
 	local pos = root.Position + Vector3.new(tpX, tpY, tpZ)
     TweenService:Create(root, TweenInfo.new(tweenSpeed, Enum.EasingStyle.Linear), {CFrame = CFrame.new(pos)}):Play()
     breakVelocity()
+end)
+
+addcmd('velocity', {'vel'}, function(args, speaker)
+    local vx, vy, vz, root = parseTriplet(args, speaker)
+    root.AssemblyLinearVelocity += Vector3.new(vx, vy, vz)
 end)
 
 addcmd("clickteleport", {"clicktp"}, function(args, speaker)
