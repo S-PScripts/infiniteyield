@@ -5182,7 +5182,6 @@ function GetInTable(Table, Name)
 end
 
 function respawn(plr)
-	if invisRunning then TurnVisible() end
     local char = plr.Character
     local hum = char:FindFirstChildWhichIsA("Humanoid")
 	local archive = workspace.FallenPartsDestroyHeight
@@ -9532,16 +9531,14 @@ end)
 addcmd('notifyfreecamposition', {'notifyfcpos'}, function(args, speaker)
 	if fcRunning then
 		local X, Y, Z = workspace.CurrentCamera.CFrame.Position.X, workspace.CurrentCamera.CFrame.Position.Y, workspace.CurrentCamera.CFrame.Position.Z
-		local Format, Round = string.format, math.round
-		notify("Current Position", Format("%s, %s, %s", Round(X), Round(Y), Round(Z)))
+		notify("Current Position", string.format("%s, %s, %s", math.round(X), math.round(Y), math.round(Z)))
 	end
 end)
 
 addcmd('copyfreecamposition', {'copyfcpos'}, function(args, speaker)
 	if fcRunning then
 		local X, Y, Z = workspace.CurrentCamera.CFrame.Position.X, workspace.CurrentCamera.CFrame.Position.Y, workspace.CurrentCamera.CFrame.Position.Z
-		local Format, Round = string.format, math.round
-		toClipboard(Format("%s, %s, %s", Round(X), Round(Y), Round(Z)))
+		toClipboard(string.format("%s, %s, %s", math.round(X), math.round(Y), math.round(Z)))
 	end
 end)
 
@@ -11432,7 +11429,7 @@ addcmd('toolinvisible',{'toolinvis','tinvis'},function(args, speaker)
 	box.Size = Vector3.new(10,1,10)
 	box.Position = Vector3.new(0,10000,0)
 	box.Parent = workspace
-	local boxTouched = box.Touched:connect(function(part)
+	local boxTouched = box.Touched:Connect(function(part)
 		if (part.Parent.Name == speaker.Name) then
 			if touched == false then
 				touched = true
@@ -13738,14 +13735,14 @@ addcmd('disableproximityprompts', {'disablepp'}, function(args, speaker)
 	execCmd("enableproximityprompts nonotify")
 	table.clear(disabledPrompts)
 
-	for _, inst in Workspace:GetDescendants() do
+	for _, inst in workspace:GetDescendants() do
 		if inst:IsA("ProximityPrompt") and inst.Enabled then
 			inst.Enabled = false
 			disabledPrompts[inst] = true
 		end
 	end
 
-	promptConnection = Workspace.DescendantAdded:Connect(function(inst)
+	promptConnection = workspace.DescendantAdded:Connect(function(inst)
 		if inst:IsA("ProximityPrompt") and inst.Enabled then
 			inst.Enabled = false
 			disabledPrompts[inst] = true
@@ -15766,7 +15763,10 @@ addcmd("findfriendgroups", {}, function(args, speaker)
 end)
 
 addcmd('removeterrain',{'rterrain','noterrain'},function(args, speaker)
-	workspace:FindFirstChildOfClass('Terrain'):Clear()
+	local terrain = workspace:FindFirstChildOfClass('Terrain')
+    if terrain then
+       terrain:Clear()
+    end
 end)
 
 addcmd('clearnilinstances',{'nonilinstances','cni'},function(args, speaker)
