@@ -4588,6 +4588,7 @@ CMDs[#CMDs + 1] = {NAME = 'clientantiteleport / antiteleport (CLIENT)', DESC = '
 CMDs[#CMDs + 1] = {NAME = 'allowrejoin / allowrj (CLIENT)', DESC = 'Toggles if antiteleport allows you to rejoin or not'}
 CMDs[#CMDs + 1] = {NAME = 'cancelteleport / canceltp', DESC = 'Cancels teleports in progress'}
 CMDs[#CMDs + 1] = {NAME = 'volume / vol [0-10]', DESC = 'Adjusts your game volume on a scale of 0 to 10'}
+CMDs[#CMDs + 1] = {NAME = 'graphicslevel / glevel [1-21 / auto], DESC = 'Sets the graphic quality of the game'}
 CMDs[#CMDs + 1] = {NAME = 'antilag / boostfps / lowgraphics', DESC = 'Lowers game quality in an attempt to boost FPS'}
 CMDs[#CMDs + 1] = {NAME = 'unantilag / unboostfps / highgraphics', DESC = '(Partially) disables antilag'}
 CMDs[#CMDs + 1] = {NAME = 'setfpscap / fpscap [num]', DESC = 'Sets FPS cap'}
@@ -8713,6 +8714,26 @@ end)
 
 addcmd("volume", {"vol"}, function(args, speaker)
 	UserSettings():GetService("UserGameSettings").MasterVolume = args[1]/10
+end)
+
+addcmd("graphicslevel", {"graphiclevel", "glevel"}, function(args, speaker)
+	local input = args[1] and args[1]:lower()
+	if not input then return end
+
+	if input == "auto" or tonumber(input) == 0 then
+		settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
+		notify("Graphics Level", "Graphics quality set to Automatic")
+		return
+	end
+
+	local n = tonumber(input)
+	if not n then return end
+
+	n = math.clamp(math.floor(n), 1, 21)
+
+	local levelpad = string.format("%02d", n)
+	settings().Rendering.QualityLevel = Enum.QualityLevel["Level" .. levelpad]
+	notify("Graphics Level", "Graphics quality set to " .. n)
 end)
 
 addcmd("antilag", {"boostfps", "lowgraphics"}, function(args, speaker)
