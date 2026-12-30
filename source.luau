@@ -5034,7 +5034,7 @@ CMDs[#CMDs + 1] = {NAME = 'defemote [emote]', DESC = 'Plays default emote'}
 CMDs[#CMDs + 1] = {NAME = 'spasm', DESC = 'Makes you  c r a z y'}
 CMDs[#CMDs + 1] = {NAME = 'unspasm', DESC = 'Stops spasm'}
 CMDs[#CMDs + 1] = {NAME = 'headthrow', DESC = 'Simply makes you throw your head'}
-CMDs[#CMDs + 1] = {NAME = 'hug', DESC = 'Makes you hug'}
+CMDs[#CMDs + 1] = {NAME = 'hug [always hug]', DESC = 'Makes you hug'}
 CMDs[#CMDs + 1] = {NAME = 'unhug', DESC = 'Stops hugging'}
 CMDs[#CMDs + 1] = {NAME = 'noanim', DESC = 'Disables your animations'}
 CMDs[#CMDs + 1] = {NAME = 'reanim', DESC = 'Restores your animations'}
@@ -10864,10 +10864,11 @@ function orbit(speaker, targ, speed, distance, uporbit)
 
 	local rotation = 0
 	local isPlayer = vtype(targ, "Instance")
-	local targetRoot
+	local targetRoot, targetHumanoid
 	if isPlayer then
 		targetRoot = targ.Character and getRoot(targ.Character)
-		if not targetRoot then return false end
+		targetHumanoid = targ.Character and targ.Character:FindFirstChildWhichIsA("Humanoid")
+		if not targetRoot or not targetHumanoid then return false end
 	end
 	orbit1 = RunService.Stepped:Connect(function(_, dt)
 		local targetPos
@@ -10878,7 +10879,7 @@ function orbit(speaker, targ, speed, distance, uporbit)
 		end
 
 		if isPlayer then
-			if not targetRoot or not targetRoot.Parent then
+			if not targetRoot or not targetRoot.Parent or not targ.Parent then
 				execCmd("unorbit")
 				return
 			end
@@ -10902,6 +10903,10 @@ function orbit(speaker, targ, speed, distance, uporbit)
 	orbit3 = humanoid.Seated:Connect(function(value)
 		if value then execCmd("unorbit") end
 	end)
+
+	if targetHumanoid then
+		orbit4 = targetHumanoid.Died:Connect(function() execCmd("unorbit") end)
+	end
 
 	return true
 end
@@ -10966,6 +10971,7 @@ addcmd("unorbit", {"unuporbit"}, function(args, speaker)
 	if orbit1 then orbit1:Disconnect() orbit1 = nil end
 	if orbit2 then orbit2:Disconnect() orbit2 = nil end
 	if orbit3 then orbit3:Disconnect() orbit3 = nil end
+	if orbit4 then orbit4:Disconnect() orbit4 = nil end
 	if args[1] ~= "nonotify" then notify("Orbit", "Stopped orbiting") end
 end)
 
@@ -12048,10 +12054,12 @@ hugTracks = {}
 
 addcmd("hug", {}, function(args, speaker)
 	execCmd("unhug")
+	local hug_always = parseBoolean(args[1], false)
+
 	if r15(speaker) then
 		return notify("R6 Required", "This command requires the r6 rig type")
 	end
-		
+
 	local Humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
 	local RootPart = speaker.Character and getRoot(speaker.Character)
 	if not Humanoid or not RootPart then return end
@@ -12063,35 +12071,37 @@ addcmd("hug", {}, function(args, speaker)
 		hugTracks[i] = Humanoid:LoadAnimation(anim)
 	end
 
-	hugTracks[1]:Play(0.1, 1, 1)
-	task.wait(0.8)
-	if hugTracks[1] then hugTracks[1]:AdjustSpeed(0) end
+	if hug_always then
+		hugTracks[2]:Play(0.1)
+		hugTracks[3]:Play(0.1)
+		return
+	end
 
 	hugging = task.spawn(function()
-		while hugTracks[1] and (hugTracks[1].IsPlaying or hugTracks[2].IsPlaying) do
+		local isHugging = false
+
+		while hugTracks[1] and speaker.Character and speaker.Character.Parent do
 			local near = false
 			for _, plr in ipairs(Players:GetPlayers()) do
 				if plr == speaker then continue end
 				local pRoot = plr.Character and getRoot(plr.Character)
-				if pRoot and (pRoot.Position - RootPart.Position).Magnitude <= 2 then
+				if pRoot and (pRoot.Position - RootPart.Position).Magnitude <= 3 then
 					near = true
 					break
 				end
 			end
-				
-			if near and hugTracks[1].IsPlaying then
-				hugTracks[1]:Stop()
-				hugTracks[2]:Play()
-				hugTracks[3]:Play()
-			elseif not near and hugTracks[2].IsPlaying then
-				hugTracks[2]:Stop()
-				hugTracks[3]:Stop()
-				hugTracks[1]:Play(0.1, 1, 1)
-				task.wait(0.8)
-				if hugTracks[1] then hugTracks[1]:AdjustSpeed(0) end
+
+			if near and not isHugging then
+				isHugging = true
+				hugTracks[2]:Play(0.1)
+				hugTracks[3]:Play(0.1)
+			elseif not near and isHugging then
+				isHugging = false
+				hugTracks[2]:Stop(0.1)
+				hugTracks[3]:Stop(0.1)
 			end
-				
-			task.wait(0.8)
+
+			task.wait(0.2)
 		end
 	end)
 end)
