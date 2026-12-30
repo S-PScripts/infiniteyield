@@ -11935,26 +11935,38 @@ end)
 
 addcmd("team", {}, function(args, speaker)
 	local teamName = getstring(1, args)
+	if not teamName or teamName == "" then
+		return notify("Invalid Team", "Please specify a team name")
+	end
+
 	local team = nil
-	local root = speaker.Character and getRoot(speaker.Character)
+	local query = teamName:lower()
 	for _, v in ipairs(Teams:GetChildren()) do
-		if v.Name:lower():match(teamName:lower()) then
+		if v:IsA("Team") and v.Name:lower():find(query, 1, true) then
 			team = v
 			break
 		end
 	end
+
 	if not team then
 		return notify("Invalid Team", teamName .. " is not a valid team")
 	end
+
+	local root = speaker.Character and getRoot(speaker.Character)
+	local changedViaSpawn = false
+
 	if root and firetouchinterest then
 		for _, v in ipairs(workspace:GetDescendants()) do
-			if v:IsA("SpawnLocation") and v.BrickColor == team.TeamColor and v.AllowTeamChangeOnTouch == true then
+			if v:IsA("SpawnLocation") and v.BrickColor == team.TeamColor and v.AllowTeamChangeOnTouch then
 				firetouchinterest(v, root, 0)
 				firetouchinterest(v, root, 1)
+				changedViaSpawn = true
 				break
 			end
 		end
-	else
+	end
+
+	if not changedViaSpawn then
 		speaker.Team = team
 	end
 end)
@@ -11968,7 +11980,7 @@ addcmd('nobgui',{'unbgui','nobillboardgui','unbillboardgui','noname','rohg'},fun
 end)
 
 addcmd('loopnobgui',{'loopunbgui','loopnobillboardgui','loopunbillboardgui','loopnoname','looprohg'},function(args, speaker)
-  execCmd("unloopnobgui")
+ 	execCmd("unloopnobgui")
 	for i,v in pairs(speaker.Character:GetDescendants())do
 		if v:IsA("BillboardGui") or v:IsA("SurfaceGui") then
 			v:Destroy()
@@ -11986,7 +11998,7 @@ end)
 addcmd('unloopnobgui',{'unloopunbgui','unloopnobillboardgui','unloopunbillboardgui','unloopnoname','unlooprohg'},function(args, speaker)
 	if charPartTrigger then
 		charPartTrigger:Disconnect()
-    charPartTrigger = nil
+    	charPartTrigger = nil
 	end
 end)
 
@@ -12030,30 +12042,78 @@ addcmd('headthrow',{},function(args, speaker)
 	end
 end)
 
+hugging = nil
+hugAnims = {}
+hugTracks = {}
+
 addcmd("hug", {}, function(args, speaker)
-	if not r15(speaker) then
-		local Anim = Instance.new("Animation")
-		Anim.AnimationId = "rbxassetid://27432686"
-		local Humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid") 
-		if not Humanoid then return end
-		local k = Humanoid:LoadAnimation(Anim)
-		k:Play(0.1, 1, 1)
-		task.wait(0.8)
-		k:AdjustSpeed(0)
-	else
-		notify("R6 Required", "This command requires the r6 rig type")
+	execCmd("unhug")
+	if r15(speaker) then
+		return notify("R6 Required", "This command requires the r6 rig type")
 	end
+		
+	local Humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local RootPart = speaker.Character and getRoot(speaker.Character)
+	if not Humanoid or not RootPart then return end
+
+	for i, id in ipairs({"27432686", "283545583", "225975820"}) do
+		local anim = Instance.new("Animation")
+		anim.AnimationId = "rbxassetid://" .. id
+		hugAnims[i] = anim
+		hugTracks[i] = Humanoid:LoadAnimation(anim)
+	end
+
+	hugTracks[1]:Play(0.1, 1, 1)
+	task.wait(0.8)
+	if hugTracks[1] then hugTracks[1]:AdjustSpeed(0) end
+
+	hugging = task.spawn(function()
+		while hugTracks[1] and (hugTracks[1].IsPlaying or hugTracks[2].IsPlaying) do
+			local near = false
+			for _, plr in ipairs(Players:GetPlayers()) do
+				if plr == speaker then continue end
+				local pRoot = plr.Character and getRoot(plr.Character)
+				if pRoot and (pRoot.Position - RootPart.Position).Magnitude <= 2 then
+					near = true
+					break
+				end
+			end
+				
+			if near and hugTracks[1].IsPlaying then
+				hugTracks[1]:Stop()
+				hugTracks[2]:Play()
+				hugTracks[3]:Play()
+			elseif not near and hugTracks[2].IsPlaying then
+				hugTracks[2]:Stop()
+				hugTracks[3]:Stop()
+				hugTracks[1]:Play(0.1, 1, 1)
+				task.wait(0.8)
+				if hugTracks[1] then hugTracks[1]:AdjustSpeed(0) end
+			end
+				
+			task.wait(0.8)
+		end
+	end)
 end)
 
 addcmd("unhug", {}, function(args, speaker)
-	local Humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	if Humanoid then
-		for _, v in ipairs(Humanoid:GetPlayingAnimationTracks()) do
-			if v.Animation.AnimationId == "rbxassetid://27432686" then
-				v:Stop()
-			end
-		end
+	if hugging then
+		task.cancel(hugging)
+		hugging = nil
 	end
+
+	for _, track in ipairs(hugTracks) do
+		track:Stop()
+		track:Destroy()
+	end
+	table.clear(hugTracks)
+
+	for _, anim in ipairs(hugAnims) do
+		anim:Destroy()
+	end
+	table.clear(hugAnims)
+
+	execCmd("stopanimations")
 end)
 
 function anim2track(asset_id)
