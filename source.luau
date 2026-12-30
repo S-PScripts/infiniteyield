@@ -2990,10 +2990,12 @@ defaultsettings = {
 	StayOpen = false;
 	guiScale = defaultGuiScale;
 	espTransparency = 0.3;
+	partEspColor = "Lime green";
+	espColor = nil;
 	keepIY = true;
 	logsEnabled = false;
 	jLogsEnabled = false;
-  image = "";
+  	image = "";
 	imagetransparency = 0.4;
 	aliases = {};
 	binds = {};
@@ -3016,6 +3018,8 @@ useFactorySettings = function()
 	guiScale = defaultGuiScale
 	KeepInfYield = true
 	espTransparency = 0.3
+	partEspColor = "Lime green"
+	espColor = nil
 	logsEnabled = false
 	jLogsEnabled = false
 	logsWebhook = nil
@@ -3125,10 +3129,12 @@ function saves()
 					if vtype(json.guiScale, "number") then guiScale = json.guiScale else guiScale = defaultGuiScale end
 					if vtype(json.keepIY, "boolean") then KeepInfYield = json.keepIY else KeepInfYield = true end
 					if vtype(json.espTransparency, "number") then espTransparency = json.espTransparency else espTransparency = 0.3 end
+					if vtype(json.partEspColor, "string") then partEspColor = json.partEspColor else partEspColor = "Lime green" end
+					if vtype(json.espColor, "string") then espColor = json.espColor else espColor = nil end
 					if vtype(json.logsEnabled, "boolean") then logsEnabled = json.logsEnabled else logsEnabled = false end
 					if vtype(json.jLogsEnabled, "boolean") then jLogsEnabled = json.jLogsEnabled else jLogsEnabled = false end
 					if vtype(json.logsWebhook, "string") then logsWebhook = json.logsWebhook else logsWebhook = nil end
-          if vtype(json.image, "string") then image = json.image else image = "" end
+         			if vtype(json.image, "string") then image = json.image else image = "" end
 					if vtype(json.imagetransparency, "number") then imagetransparency = json.imagetransparency else imagetransparency = 0.4 end
 					if vtype(json.aliases, "table") then aliases = json.aliases else aliases = {} end
 					if vtype(json.binds, "table") then binds = json.binds else binds = {} end
@@ -3197,10 +3203,12 @@ function updatesaves()
 			guiScale = guiScale;
 			keepIY = KeepInfYield;
 			espTransparency = espTransparency;
+			partEspColor = partEspColor;
+			espColor = espColor;
 			logsEnabled = logsEnabled;
 			jLogsEnabled = jLogsEnabled;
 			logsWebhook = logsWebhook;
-      image = image;
+      		image = image;
 			imagetransparency = imagetransparency;
 			aliases = aliases;
 			binds = binds or {};
@@ -4109,14 +4117,20 @@ if isLegacyChat then
 	end
 end
 
+ESPMode = nil
+ESPTeamLogic = false
+usingHighlights = false
+highLightLimit = 25
+
 Players.PlayerRemoving:Connect(function(player)
-	if ESPenabled or CHMSenabled or COREGUI:FindFirstChild(player.Name..'_LC') then
-		for i,v in pairs(COREGUI:GetChildren()) do
-			if v.Name == player.Name..'_ESP' or v.Name == player.Name..'_LC' or v.Name == player.Name..'_CHMS' then
+	if ESPMode or COREGUI:FindFirstChild(player.Name .. '_LC') then
+		for _, v in COREGUI:GetChildren() do
+			if v.Name == player.Name .. '_ESP' or v.Name == player.Name .. '_LC' then
 				v:Destroy()
 			end
 		end
 	end
+	checkThresholdShift(getPlayerCount() - 1, player)
 	if viewing ~= nil and player == viewing then
 		workspace.CurrentCamera.CameraSubject = Players.LocalPlayer.Character
 		viewing = nil
@@ -4728,21 +4742,45 @@ CMDs[#CMDs + 1] = {NAME = 'mutevc [player]', DESC = 'Mutes the voice chat of a p
 CMDs[#CMDs + 1] = {NAME = 'unmutevc [player]', DESC = 'Unmutes the voice chat of a player'}
 CMDs[#CMDs + 1] = {NAME = 'phonebook / call', DESC = 'Prompts the Roblox phonebook UI to let you call your friends. Needs voice chat enabled'}
 CMDs[#CMDs + 1] = {NAME = '', DESC = ''}
-CMDs[#CMDs + 1] = {NAME = 'esp', DESC = 'View all players and their status'}
-CMDs[#CMDs + 1] = {NAME = 'espteam', DESC = 'ESP but teammates are green and enemies are red'}
+CMDs[#CMDs + 1] = {NAME = 'esp [highlight]', DESC = 'View all players and their status'}
+CMDs[#CMDs + 1] = {NAME = 'espteam [highlight]', DESC = 'ESP but teammates are green and enemies are red'}
 CMDs[#CMDs + 1] = {NAME = 'noesp / unesp / unespteam', DESC = 'Removes ESP'}
-CMDs[#CMDs + 1] = {NAME = 'esptransparency [number]', DESC = 'Changes the transparency of ESP related commands'}
-CMDs[#CMDs + 1] = {NAME = 'partesp [part name]', DESC = 'Highlights a part'}
-CMDs[#CMDs + 1] = {NAME = 'unpartesp / nopartesp [part name]', DESC = 'Removes partesp'}
-CMDs[#CMDs + 1] = {NAME = 'chams', DESC = 'ESP but without text in the way'}
-CMDs[#CMDs + 1] = {NAME = 'nochams / unchams', DESC = 'Removes chams'}
-CMDs[#CMDs + 1] = {NAME = 'locate [player]', DESC = 'View a single player and their status'}
+CMDs[#CMDs + 1] = {NAME = 'chams [highlight]', DESC = 'ESP but without text in the way'}
+CMDs[#CMDs + 1] = {NAME = 'chamsteam [highlight]', DESC = 'Chams but teammates are green and enemies are red'}
+CMDs[#CMDs + 1] = {NAME = 'nochams / unchams / unchamsteam', DESC = 'Removes chams'}
+CMDs[#CMDs + 1] = {NAME = 'locate [player] [highlight]', DESC = 'View a single player and their status'}
 CMDs[#CMDs + 1] = {NAME = 'unlocate / nolocate [player]', DESC = 'Removes locate'}
+CMDs[#CMDs + 1] = {NAME = 'locchams [player] [highlight]', DESC = 'Locate but without text in the way'}
+CMDs[#CMDs + 1] = {NAME = 'nolocchams / unlocchams [player]', DESC = 'Removes locchams'}
+CMDs[#CMDs + 1] = {NAME = 'espcolor / ecolor [color]', DESC = 'Sets the color to be used for ESP'}
+CMDs[#CMDs + 1] = {NAME = 'highlightlimit / hllimit [number]', DESC = 'Sets maximum number of players that highlight is applied before auto-switching to BoxHandleAdornments'}
+CMDs[#CMDs + 1] = {NAME = 'esptransparency [number]', DESC = 'Sets the transparency of ESP related commands'}
 CMDs[#CMDs + 1] = {NAME = 'xray', DESC = 'Makes all parts in workspace transparent'}
 CMDs[#CMDs + 1] = {NAME = 'unxray / noxray', DESC = 'Restores transparency to all parts in workspace'}
 CMDs[#CMDs + 1] = {NAME = 'loopxray', DESC = 'Makes all parts in workspace transparent but looped'}
 CMDs[#CMDs + 1] = {NAME = 'unloopxray', DESC = 'Unloops xray'}
 CMDs[#CMDs + 1] = {NAME = 'togglexray', DESC = 'Toggles xray'}
+CMDs[#CMDs + 1] = {NAME = '', DESC = ''}
+CMDs[#CMDs + 1] = {NAME = 'partesp [part name]', DESC = 'Highlights a part'}
+CMDs[#CMDs + 1] = {NAME = 'cnpartesp / classnamepartesp [class name]', DESC = 'Highlights parts by ClassName'}
+CMDs[#CMDs + 1] = {NAME = 'unpartesp / nopartesp [part name]', DESC = 'Removes partesp'}
+CMDs[#CMDs + 1] = {NAME = 'uncnpartesp / nocnpartesp / unclassnamepartesp [class name]', DESC = 'Removes cnpartesp'}
+CMDs[#CMDs + 1] = {NAME = 'partespcolor / pecolor [color]', DESC = 'Sets the color to be used for partesp'}
+CMDs[#CMDs + 1] = {NAME = 'clickdetectoresp / clickesp / cdesp', DESC = 'Highlights parts with a ClickDetector'}
+CMDs[#CMDs + 1] = {NAME = 'proximityesp / promptesp / ppesp', DESC = 'Highlights parts with a ProximityPrompt'}
+CMDs[#CMDs + 1] = {NAME = 'touchinterestesp / touchesp / tesp', DESC = 'Highlights parts with a TouchTransmitter'}
+CMDs[#CMDs + 1] = {NAME = 'seatesp / sesp', DESC = 'Highlights seats'}
+CMDs[#CMDs + 1] = {NAME = 'unanchoredesp / uesp', DESC = 'Highlights parts that are unanchored'}
+CMDs[#CMDs + 1] = {NAME = 'nocollisionesp / ncesp', DESC = 'Highlights parts without collision'}
+CMDs[#CMDs + 1] = {NAME = 'npcesp', DESC = 'Highlights NPCs'}
+CMDs[#CMDs + 1] = {NAME = 'unclickdetectoresp / unclickesp / uncdesp', DESC = 'Removes ClickDetector ESP'}
+CMDs[#CMDs + 1] = {NAME = 'unproximityesp / unpromptesp / unppesp', DESC = 'Removes ProximityPrompt ESP'}
+CMDs[#CMDs + 1] = {NAME = 'untouchinterestesp / untouchesp / untesp', DESC = 'Removes TouchTransmitter ESP'}
+CMDs[#CMDs + 1] = {NAME = 'unseatesp / unsesp', DESC = 'Removes seat ESP'}
+CMDs[#CMDs + 1] = {NAME = 'nounanchoredesp / nouesp', DESC = 'Removes unanchored ESP'}
+CMDs[#CMDs + 1] = {NAME = 'unnocollisionesp / unncesp', DESC = 'Removes no-collision ESP'}
+CMDs[#CMDs + 1] = {NAME = 'unnpcesp', DESC = 'Removes NPC ESP'}
+CMDs[#CMDs + 1] = {NAME = 'interactablecolor / icolor [type] [color]', DESC = 'Sets the color for an interactable ESP type'}
 CMDs[#CMDs + 1] = {NAME = '', DESC = ''}
 CMDs[#CMDs + 1] = {NAME = 'view / spectate [player]', DESC = 'View a player'}
 CMDs[#CMDs + 1] = {NAME = 'viewpart / viewp [part name]', DESC = 'View a part'}
