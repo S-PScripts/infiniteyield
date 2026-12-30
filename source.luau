@@ -4395,8 +4395,62 @@ Match = function(name,str)
 	return name:lower():find(str:lower()) and true
 end
 
-local canvasPos = Vector2.new(0,0)
+commandSuggestion = Instance.new("TextButton")
+commandSuggestion.Name = "CommandSuggestion"
+commandSuggestion.BackgroundTransparency = 1
+commandSuggestion.BorderSizePixel = 0
+commandSuggestion.AutoButtonColor = false
+commandSuggestion.Font = Cmdbar.Font
+commandSuggestion.TextSize = Cmdbar.TextSize
+commandSuggestion.TextColor3 = Cmdbar.TextColor3:Lerp(Color3.new(0.5, 0.5, 0.5), 0.5)
+commandSuggestion.TextXAlignment = Enum.TextXAlignment.Left
+commandSuggestion.TextYAlignment = Enum.TextYAlignment.Center
+commandSuggestion.ZIndex = Cmdbar.ZIndex + 1
+commandSuggestion.Visible = false
+commandSuggestion.Parent = Cmdbar.Parent
+
 local topCommand = nil
+function updateCommandSuggestion()
+	local typed = Cmdbar.Text
+	local suggestion = topCommand
+
+	if not Cmdbar:IsFocused() or typed == "" or not suggestion then
+		commandSuggestion.Visible = false
+		return
+	end
+
+	local commandName = suggestion:match("^[^%s/%[%%(]+")
+
+	if not commandName or commandName:sub(1, #typed):lower() ~= typed:lower() then
+		commandSuggestion.Visible = false
+		return
+	end
+
+	local remainder = commandName:sub(#typed + 1)
+
+	if remainder == "" then
+		commandSuggestion.Visible = false
+		return
+	end
+
+	local typedWidth = TextService:GetTextSize(
+		typed,
+		Cmdbar.TextSize,
+		Cmdbar.Font,
+		Vector2.new(9999, 9999)
+	).X
+
+	local prefixWidth = Cmdbar.TextBounds.X - typedWidth
+
+	local xPos = Cmdbar.Position.X.Offset + prefixWidth + typedWidth + 5
+
+	commandSuggestion.Position = UDim2.new(0, xPos, Cmdbar.Position.Y.Offset, 0)
+	commandSuggestion.Size = UDim2.new(0, 100, 0, Cmdbar.AbsoluteSize.Y)
+	commandSuggestion.Text = remainder -- .. "  " .. (IsOnMobile and "TAP" or "TAB")
+	commandSuggestion.Visible = true
+end
+
+local canvasPos = Vector2.new(0,0)
 local function updateCommandCanvasSize(frame)
 	local scale = (Scale and Scale.Scale) or 1
 	if scale <= 0 then scale = 1 end
@@ -5964,12 +6018,21 @@ Cmdbar.PlaceholderText = "Command Bar ("..prefix..")"
 Cmdbar:GetPropertyChangedSignal("Text"):Connect(function()
 	if Cmdbar:IsFocused() then
 		IndexContents(Cmdbar.Text,true,true)
+		updateCommandSuggestion()
+	end
+end)
+
+commandSuggestion.MouseButton1Click:Connect(function()
+	if topCommand and Cmdbar:IsFocused() then
+		autoComplete(topCommand)
+		updateCommandSuggestion()
 	end
 end)
 
 local tabComplete = nil
 tabAllowed = true
 Cmdbar.FocusLost:Connect(function(enterpressed)
+	commandSuggestion.Visible = false
 	if enterpressed then
 		local cmdbarText = Cmdbar.Text:gsub("^"..prefix,"")
 		execCmd(cmdbarText,Players.LocalPlayer,true)
@@ -5989,6 +6052,7 @@ Cmdbar.FocusLost:Connect(function(enterpressed)
 end)
 
 Cmdbar.Focused:Connect(function()
+	updateCommandSuggestion()
 	historyCount = 0
 	canvasPos = CMDsF.CanvasPosition
 	if SettingsOpen == true then
