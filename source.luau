@@ -9180,9 +9180,6 @@ function partAdded(v)
 
 		local part = getInteractablePart(v)
 		if not part then return end
-		
-		local pName = part.Name:lower()
-		local cName = part.ClassName:lower()
 
 		for _, query in ipairs(espParts) do
 			if matchesInstancePath(part, query, false) then
