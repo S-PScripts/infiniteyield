@@ -9184,12 +9184,16 @@ function partAdded(v)
 		local pName = part.Name:lower()
 		local cName = part.ClassName:lower()
 
-		if FindInTable(espParts, pName) then
-			createPartEsp(part, pName .. "_PESP")
+		for _, query in ipairs(espParts) do
+			if matchesInstancePath(part, query, false) then
+				createPartEsp(part, query .. "_PESP")
+			end
 		end
 
-		if FindInTable(CNespParts, cName) then
-			createPartEsp(part, cName .. "_PCNESP")
+		for _, query in ipairs(CNespParts) do
+			if matchesInstancePath(part, query, true) then
+				createPartEsp(part, query .. "_PCNESP")
+			end
 		end
 
 		for _, spec in ipairs(interactableTypes) do
@@ -9257,12 +9261,13 @@ end
 
 function togglePartEsp(targetTable, suffix, isClass, args)
 	if not args[1] then return end
-	local query = getstring(1, args):lower()
+	local query = getstring(1, args):match("^%s*(.-)%s*$"):lower():gsub("^game%.", "")
+	if query == "" then return end
 
 	if not FindInTable(targetTable, query) then
 		table.insert(targetTable, query)
 		for _, v in ipairs(workspace:GetDescendants()) do
-			if v:IsA("BasePart") and (isClass and v.ClassName or v.Name):lower() == query then
+			if v:IsA("BasePart") and matchesInstancePath(v, query, isClass) then
 				createPartEsp(v, query .. suffix)
 			end
 		end
@@ -9301,7 +9306,7 @@ end
 
 function removePartEsp(targetTable, suffix, args)
 	if args[1] then
-		local query = getstring(1, args):lower()
+		local query = getstring(1, args):match("^%s*(.-)%s*$"):lower():gsub("^game%.", "")
 		local idx = GetInTable(targetTable, query)
 		if idx then
 			table.remove(targetTable, idx)
@@ -12819,7 +12824,7 @@ end)
 
 addcmd('clickdelete', {"clickdel"}, function(args, speaker)
 	  if speaker ~= Players.LocalPlayer then return end
-		notify('Click Delete', 'Go to Settings > Keybinds > Add to set up click delete')
+	  notify('Click Delete', 'Go to Settings > Keybinds > Add to set up click delete')
 end)
 
 addcmd("mouseteleport", {"mousetp"}, function(args, speaker)
@@ -13940,11 +13945,11 @@ addcmd('unfriend',{},function(args, speaker)
 	end
 end)
 
-function matchesInstancePath(inst, query, useClass)
-	query = query:match("^%s*(.-)%s*$"):gsub("^game%.", "")
+function matchesInstancePath(inst: Instance, query: string, useClass: boolean?): boolean
+	query = query:match("^%s*(.-)%s*$"):lower():gsub("^game%.", "")
 	if query == "" then return false end
 
-	local leaf = useClass and inst.ClassName:lower() or inst.Name:lower()
+	local leaf = (useClass and inst.ClassName or inst.Name):lower()
 	if leaf == query then
 		return true
 	end
@@ -13967,7 +13972,7 @@ function matchesInstancePath(inst, query, useClass)
 		if hasGetChildren then
 			local idx = table.find(parent:GetChildren(), node)
 			if idx then
-				local childExpr = ":getchildren()[" .. idx .. "]"
+				local childExpr = `:getchildren()[{idx}]`
 				local indexedPath = parentLabel .. childExpr .. tail
 
 				if indexedPath == query or indexedPath:sub(-#suffix) == suffix then
@@ -13976,6 +13981,7 @@ function matchesInstancePath(inst, query, useClass)
 
 				if string.find(query, childExpr, 1, true) then
 					path = indexedPath
+					tail = childExpr .. tail
 					matchedIndex = true
 				end
 			end
@@ -13983,12 +13989,12 @@ function matchesInstancePath(inst, query, useClass)
 
 		if not matchedIndex then
 			path = parentLabel .. "." .. path
+			tail = "." .. path:sub(#parentLabel + 2)
 			if #path >= #query and (path == query or path:sub(-#suffix) == suffix) then
 				return true
 			end
 		end
 
-		tail = "." .. path:sub(#parentLabel + 1):gsub("^%.", "")
 		node = parent
 		parent = parent.Parent
 	end
