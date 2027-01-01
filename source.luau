@@ -7985,7 +7985,7 @@ addcmd('swim', {}, function(args, speaker)
 	swimhum:ChangeState(Enum.HumanoidStateType.Swimming)
 	
 	swimbeat = RunService.Heartbeat:Connect(function()
-		local root = speaker.Character and getRoot(speaker.Character)
+		local root = getRoot(speaker.Character)
 		local isMoving = swimhum.MoveDirection.Magnitude > 0
 		local isJumping = UserInputService:IsKeyDown(Enum.KeyCode.Space)
 
@@ -8036,7 +8036,7 @@ addcmd('antichartp', {'antictp'}, function(args, speaker)
 	local lastCFrame, lastRoot
 
 	antitpchr = RunService.RenderStepped:Connect(function()
-		local hrp = speaker.Character and getRoot(speaker.Character)
+		local hrp = getRoot(speaker.Character)
 		if not hrp then return end
 
 		if hrp ~= lastRoot then
@@ -9864,7 +9864,8 @@ function MFreeCam(speaker, pos)
 
 	fcRunning = true
 
-	fc2camera = Instance.new("Part", workspace)
+	fc2camera = Instance.new("Part")
+	fc2camera.Parent = workspace
 	fc2camera.CanCollide = false
 	fc2camera.Anchored = true
 	fc2camera.Transparency = 1
@@ -10519,7 +10520,7 @@ addcmd("featherfall", {"fef"}, function(args, speaker)
 	if swimbeat then
 		execCmd("unswim")
 	end
-	local root = speaker.Character and getRoot(speaker.Character)
+	local root = getRoot(speaker.Character)
 	if not root then return end
 
 	ffloop = RunService.Stepped:Connect(function()
@@ -11051,7 +11052,7 @@ addcmd('loopgoto', {}, function(args, speaker)
 		while #target_players > 0 do
 			local target_plr = target_players[index]
 			if target_plr and target_plr.Parent then
-				local sRoot = speaker.Character and getRoot(speaker.Character)
+				local sRoot = getRoot(speaker.Character)
 				local tRoot = target_plr.Character and getRoot(target_plr.Character)
 				if sRoot and tRoot then
 					sRoot.CFrame = tRoot.CFrame + Vector3.new(distance, 1, 0)
@@ -11085,14 +11086,14 @@ addcmd('pulsetp', {'ptp'}, function(args, speaker)
 	for _, name in ipairs(found_plrs) do
 		local target_plr = Players:FindFirstChild(name)
 		if target_plr and target_plr ~= speaker and target_plr.Character then
-			local sRoot = speaker.Character and getRoot(speaker.Character)
+			local sRoot = getRoot(speaker.Character)
 			local tRoot = getRoot(target_plr.Character)
 			if sRoot and tRoot then
 				local startPos = sRoot.CFrame
 				unsit(speaker, 0.1)
 				sRoot.CFrame = tRoot.CFrame + Vector3.new(3, 1, 0)
 				task.wait(seconds)
-				if speaker.Character and getRoot(speaker.Character) then
+				if getRoot(speaker.Character) then
 					getRoot(speaker.Character).CFrame = startPos
 				end
 			end
@@ -11140,7 +11141,7 @@ addcmd("togglevnoclip", {}, function(args, speaker)
 end)
 
 addcmd('bring', {'clientbring', 'cbring'}, function(args, speaker)
-	local sRoot = speaker.Character and getRoot(speaker.Character)
+	local sRoot = getRoot(speaker.Character)
 
 	local distance = tonumber(args[2]) or 3
 	local players = getPlayer(args[1], speaker)
@@ -11172,7 +11173,7 @@ addcmd('loopbring', {}, function(args, speaker)
 
 			task.spawn(function()
 				while bringT[plr] and plr.Parent do
-					local sRoot = speaker.Character and getRoot(speaker.Character)
+					local sRoot = getRoot(speaker.Character)
 					local tRoot = plr.Character and getRoot(plr.Character)
 
 					if sRoot and tRoot then
@@ -12234,10 +12235,59 @@ addcmd("lay", {"laydown"}, function(args, speaker)
 	end
 end)
 
+function backflip(speaker, bfloop)
+	execCmd("unloopbackflip")
+
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local root = getRoot(speaker.Character)
+	if not (humanoid and root) then return end
+
+	local DURATION, HEIGHT, BACK = 0.7, 7, 3
+
+	backflipping = task.spawn(function()
+		while root.Parent and humanoid.Health > 0 do
+			humanoid.Sit = true
+			local start = root.CFrame
+			local time = 0
+
+			while time < DURATION and root.Parent and humanoid.Health > 0 do
+				time = math.min(time + RunService.Heartbeat:Wait(), DURATION)
+				local alpha = time / DURATION
+				root.CFrame = start * CFrame.new(0, HEIGHT * 4 * alpha * (1 - alpha), BACK * alpha) * CFrame.Angles(math.pi * 2 * alpha, 0, 0)
+				root.AssemblyLinearVelocity = Vector3.zero
+				root.AssemblyAngularVelocity = Vector3.zero
+			end
+
+			humanoid.Sit = false
+			if not bfloop then break end
+			task.wait()
+		end
+		backflipping = nil
+	end)
+end
+
+addcmd("backflip", {}, function(args, speaker)
+	backflip(speaker, false)
+end)
+
+addcmd("loopbackflip", {}, function(args, speaker)
+	backflip(speaker, true)
+end)
+
+addcmd("unloopbackflip", {}, function(args, speaker)
+	if backflipping then
+		task.cancel(backflipping)
+		backflipping = nil
+		breakVelocity(speaker.Character)
+		execCmd("unsit")
+	end
+end)
+
 climbtruss = nil
 addcmd("climb", {"clamber"}, function(args, speaker)
 	execCmd("unclimb")
-	climbtruss = Instance.new("TrussPart", workspace)
+	climbtruss = Instance.new("TrussPart")
+	climbtruss.Parent = workspace
 	climbtruss.Transparency = 0.8
 	climbtruss.Name = "climbtruss"
 	climbtruss.CanCollide = true
@@ -12475,7 +12525,7 @@ addcmd("team", {}, function(args, speaker)
 		return notify("Invalid Team", teamName .. " is not a valid team")
 	end
 
-	local root = speaker.Character and getRoot(speaker.Character)
+	local root = getRoot(speaker.Character)
 	local changedViaSpawn = false
 
 	if root and firetouchinterest then
@@ -12578,7 +12628,7 @@ addcmd("hug", {}, function(args, speaker)
 	end
 
 	local Humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	local RootPart = speaker.Character and getRoot(speaker.Character)
+	local RootPart = getRoot(speaker.Character)
 	if not Humanoid or not RootPart then return end
 
 	for i, id in ipairs({"27432686", "283545583", "225975820"}) do
@@ -12847,7 +12897,7 @@ function parseTriplet(enlist, speaker)
 
 	if not (lcX and lcY and lcZ) then return nil end
 
-	local root = speaker.Character and getRoot(speaker.Character)
+	local root = getRoot(speaker.Character)
 	if not root then return nil end
 
 	return lcX, lcY, lcZ, root
@@ -14488,7 +14538,7 @@ addcmd('viewbackpack', {'viewbp', 'checktools', 'viewtools', 'toolview', 'seetoo
 
 	local t = {}
 	local chartool = pl.Character:FindFirstChildOfClass("Tool")
-	if chartool then -- include the tool the player is holding as well
+	if chartool then
 		table.insert(t, chartool.Name)
 	end
 
@@ -14555,7 +14605,7 @@ addcmd('copytools', {}, function(args, speaker)
 end)
 
 addcmd('spawnpoint',{'spawn'},function(args, speaker)
-	local root = speaker.Character and getRoot(speaker.Character)
+	local root = getRoot(speaker.Character)
 	if not root then return "Wait until your Root loads" end
 	spawnpos = root.CFrame
 	spawnpoint = true
@@ -15466,7 +15516,7 @@ addcmd('invisfling', {}, function(args, speaker)
 		invisflingStepped = nil
 	end
 	invisflingStepped = RunService.Stepped:Connect(function()
-		if speaker.Character and getRoot(speaker.Character) then
+		if getRoot(speaker.Character) then
 			getRoot(speaker.Character).CanCollide = false
 		else
 			invisflingStepped:Disconnect()
@@ -16437,7 +16487,7 @@ end)
 
 function tripov(speaker, tri, state)
 	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	local root = speaker.Character and getRoot(speaker.Character)
+	local root = getRoot(speaker.Character)
 	if not humanoid or not root then return end
 	if not state then
 		humanoid:ChangeState(Enum.HumanoidStateType.FallingDown)
@@ -16499,7 +16549,7 @@ addcmd("scare", {"spook"}, function(args, speaker)
  	local spooktime = tonumber(args[2]) or 0.5
 
 	for _, v in pairs(players) do
-		local root = speaker.Character and getRoot(speaker.Character)
+		local root = getRoot(speaker.Character)
 		local target = Players[v]
 		local targetRoot = target and target.Character and getRoot(target.Character)
 
