@@ -7827,7 +7827,7 @@ addcmd('cframefly', {'cfly'}, function(args, speaker)
 	end
 
 	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	local Head = speaker.Character:FindFirstChild("Head")
+	local Head = getHead(speaker.Character)
 	hum.PlatformStand = true
 	Head.Anchored = true
 
@@ -7862,7 +7862,7 @@ addcmd('uncframefly',{'uncfly'},function(args, speaker)
 	end
 	
 	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	local Head = speaker.Character:FindFirstChild("Head")
+	local Head = getHead(speaker.Character)
 	hum.PlatformStand = false
 	Head.Anchored = false
 end)
@@ -10116,7 +10116,7 @@ addcmd('lookat', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	for i,v in pairs(players) do
 		local target = Players[v].Character
-		if target and target:FindFirstChild('Head') then
+		if target and getHead(target) then
 			workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, target.Head.Position)
 			task.wait(0.1)
 		end
@@ -11503,8 +11503,7 @@ addcmd('loopoof', {'loopsounds'}, function(args, speaker)
 	oofThread = task.spawn(function()
 		while true do
 			for _, v in ipairs(Players:GetPlayers()) do
-				local char = v.Character
-				local head = char and char:FindFirstChild('Head')
+				local head = getHead(v.Character)
 				if head then
 					for _, x in ipairs(head:GetChildren()) do
 						if x:IsA('Sound') then
@@ -12215,7 +12214,7 @@ end)
 
 function makeheadless(speaker, pis)
     local char = speaker.Character
-    local head = char and char:FindFirstChild("Head")
+    local head = getHead(char)
     head.Transparency = (pis and 1) or 0
     local face = head:FindFirstChildOfClass("Decal")
     face.Transparency = (pis and 1) or 0
@@ -13768,15 +13767,18 @@ end)
 parroting = false
 addcmd('parrot', {}, function(args, speaker)
 	parroting = true
+	return "Enabled!"
 end)
 
 addcmd('unparrot', {}, function(args, speaker)
 	parroting = false
+	return "Disabled!"
 end)
 
 addcmd("vsay", {}, function(args, speaker)
-	if speaker.Character and speaker.Character:FindFirstChild("Head") then
-		game.Chat:Chat(speaker.Character.Head, getstring(1, args), Enum.ChatColor.White)
+	local head = getHead(speaker.Character)
+	if head then
+		game.Chat:Chat(head, getstring(1, args), Enum.ChatColor.White)
 	end
 end)
 
@@ -14708,9 +14710,9 @@ addcmd('hatspin',{'spinhats'},function(args, speaker)
 	end
 
 	spinhats = RunService.Stepped:Connect(function()
-		if not speaker.Character or not speaker.Character:FindFirstChild('Head') then return end
+		if not getHead(speaker.Character) then return end
 		for _, ke in pairs(tbofhats) do
-			ke.Position = speaker.Character.Head.Position
+			ke.Position = getHead(speaker.Character).Position
 		end
 	end)
 end)
@@ -16220,11 +16222,11 @@ end)
 addcmd('headsize', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	for i,v in pairs(players) do
-		if Players[v] ~= speaker and Players[v].Character:FindFirstChild('Head') then
+		if Players[v] ~= speaker then
 			local sizeArg = tonumber(args[2])
 			local Size = Vector3.new(sizeArg,sizeArg,sizeArg)
-			local Head = Players[v].Character:FindFirstChild('Head')
-			if Head:IsA("BasePart") then
+			local Head = getHead(Players[v].Character)
+			if Head and Head:IsA("BasePart") then
 				Head.CanCollide = false
 				if not args[2] or sizeArg == 1 then
 					Head.Size = Vector3.new(2,1,1)
