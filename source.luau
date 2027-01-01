@@ -14024,7 +14024,7 @@ addcmd("bang", {"rape"}, function(args, speaker)
 	if args[1] then
 		local bngplr = getPlayer(args[1], speaker)[1]
 		local bngplr_real = bngplr and Players:FindFirstChild(bngplr)
-		if bngplr_real then
+		if bngplr_real and speaker ~= bngplr_real then
 			local bangOffset = CFrame.new(0, 0, 1.1)
 			bangLoop = RunService.Stepped:Connect(function()
 				pcall(function()
