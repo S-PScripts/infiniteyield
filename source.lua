@@ -2248,7 +2248,7 @@ function writefileCooldown(name,data)
 			cooldown = true
 			writefile(name, data, true)
 		else
-			repeat wait() until cooldown == false
+			repeat task.wait() until cooldown == false
 			writefileCooldown(name,data)
 		end
 		wait(3)
@@ -8389,12 +8389,12 @@ addcmd('clearwaypoints', {'cwp','clearpositions','cpos','clearpos'}, function(ar
 	AllWaypoints = {}
 	refreshwaypoints()
 	updatesaves()
-	notify('Modified Waypoints', 'Removed all waypoints')
+	notify('Modified Waypoints', 'Removed all waypoints.')
 end)
 
 addcmd('cleargamewaypoints', {'cgamewp'}, function(args, speaker)
 	wprm(nil, true)
-	notify('Modified Waypoints', 'Deleted game waypoints')
+	notify('Modified Waypoints', 'Deleted game waypoints.')
 end)
 
 coreGuiTypeNames = {
@@ -8497,7 +8497,7 @@ addcmd('guidelete', {}, function(args, speaker)
 			end
 		end
 	end)
-	notify('GUI Delete Enabled','Hover over a GUI and press backspace to delete it')
+	notify('GUI Delete Enabled', 'Hover over a GUI and press backspace to delete it.')
 end)
 
 addcmd('unguidelete',{'noguidelete'},function(args, speaker)
@@ -8505,7 +8505,7 @@ addcmd('unguidelete',{'noguidelete'},function(args, speaker)
 		deleteGuiInput:Disconnect() 
 		deleteGuiInput = nil 
 	end
-	if args[1] ~= "nonotify" then notify('GUI Delete Disabled','GUI backspace delete has been disabled') end
+	if args[1] ~= "nonotify" then notify('GUI Delete Disabled','GUI backspace delete has been disabled.') end
 end)
 
 local wasStayOpen = StayOpen
@@ -8518,7 +8518,9 @@ addcmd('hideiy', {}, function(args, speaker)
 	end
 	minimizeNum = 0
 	minimizeHolder()
-	if not (args[1] and tostring(args[1]) == 'nonotify') then notify('IY Hidden','You can press the prefix key to access the command bar') end
+	if args[1] ~= "nonotify" then
+		notify('IY Hidden', 'You can press the prefix key to access the command bar') 
+	end
 end)
 
 addcmd('showiy',{'unhideiy'},function(args, speaker)
@@ -8586,7 +8588,7 @@ addcmd("savelogs", {"saveclogs", "saveconsolelogs"}, function(args, speaker)
 		return notify('Incompatible Exploit','Your exploit does not support readfile/writefile.')
 	end
 
-    notify("Loading",'Hold on a sec')
+    notify("Loading", 'Hold on a sec')
     for i, v in ipairs(getLogMessages) do
         local logMessage = v.message
         local logMessageName = v.messageType.Name
@@ -8611,7 +8613,7 @@ addcmd("savelogs", {"saveclogs", "saveconsolelogs"}, function(args, speaker)
 	end
         
 	nameFile()
-    notify('Success','Saved console logs to the workspace within your exploit folder.')
+    notify('Success', 'Saved console logs to the workspace within your exploit folder.')
 end)
 
 addcmd("clearerror", {"clearerrors"}, function(args, speaker)
@@ -8619,8 +8621,8 @@ addcmd("clearerror", {"clearerrors"}, function(args, speaker)
 end)
 
 addcmd("antigameplaypaused", {}, function(args, speaker)
-   execCmd("unantigameplaypaused")
-    networkPaused = COREGUI.RobloxGui.ChildAdded:Connect(function(obj)
+    execCmd("unantigameplaypaused")
+	networkPaused = COREGUI.RobloxGui.ChildAdded:Connect(function(obj)
         if obj.Name == "CoreScripts/NetworkPause" then
             obj:Destroy()
         end
@@ -8629,7 +8631,7 @@ addcmd("antigameplaypaused", {}, function(args, speaker)
 end)
 
 addcmd("unantigameplaypaused", {}, function(args, speaker)
-  if networkPaused then
+	if networkPaused then
 		networkPaused:Disconnect()
 		networkPaused = nil
 	end
@@ -8734,7 +8736,7 @@ addcmd("graphicslevel", {"graphiclevel", "glevel"}, function(args, speaker)
 
 	if input == "auto" or tonumber(input) == 0 then
 		settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
-		notify("Graphics Level", "Graphics quality set to Automatic")
+		notify("Graphics Level", "Graphics quality set to Automatic.")
 		return
 	end
 
@@ -10130,8 +10132,7 @@ addcmd('fixcam',{'restorecam'},function(args, speaker)
 	StopFreecam()
 	execCmd('unview')
 	workspace.CurrentCamera:Destroy()
-	wait(.1)
-	repeat wait() until speaker.Character ~= nil
+	repeat task.wait() until speaker.Character ~= nil
 	workspace.CurrentCamera.CameraSubject = speaker.Character:FindFirstChildWhichIsA("Humanoid")
 	workspace.CurrentCamera.CameraType = "Custom"
 	speaker.CameraMinZoomDistance = 0.5
@@ -10249,7 +10250,7 @@ addcmd('delete',{'remove'},function(args, speaker)
 			v:Destroy()
 		end
 	end
-	notify('Item(s) Deleted','Deleted ' ..getstring(1, args))
+	notify('Item(s) Deleted', 'Deleted ' ..getstring(1, args))
 end)
 
 addcmd('deleteclass',{'removeclass','deleteclassname','removeclassname','dc'},function(args, speaker)
@@ -10258,7 +10259,7 @@ addcmd('deleteclass',{'removeclass','deleteclassname','removeclassname','dc'},fu
 			v:Destroy()
 		end
 	end
-	notify('Item(s) Deleted','Deleted items with ClassName ' ..getstring(1, args))
+	notify('Item(s) Deleted', 'Deleted items with ClassName ' ..getstring(1, args))
 end)
 
 addcmd('chardelete',{'charremove','cd'},function(args, speaker)
@@ -10267,7 +10268,7 @@ addcmd('chardelete',{'charremove','cd'},function(args, speaker)
 			v:Destroy()
 		end
 	end
-	notify('Item(s) Deleted','Deleted ' ..getstring(1, args))
+	notify('Item(s) Deleted', 'Deleted ' ..getstring(1, args))
 end)
 
 addcmd('chardeleteclass',{'charremoveclass','chardeleteclassname','charremoveclassname','cdc'},function(args, speaker)
@@ -10276,7 +10277,7 @@ addcmd('chardeleteclass',{'charremoveclass','chardeleteclassname','charremovecla
 			v:Destroy()
 		end
 	end
-	notify('Item(s) Deleted','Deleted items with ClassName ' ..getstring(1, args))
+	notify('Item(s) Deleted', 'Deleted items with ClassName ' ..getstring(1, args))
 end)
 
 addcmd('deletevelocity',{'dv','removevelocity','removeforces'},function(args, speaker)
@@ -10461,7 +10462,7 @@ addcmd("antiafk", {"antiidle"}, function(args, speaker)
     end)
 
     if args[1] ~= "nonotify" then
-		notify("Anti Idle", "Anti idle is enabled")
+		notify("Anti Idle", "Anti idle is enabled.")
 	end
 end)
 
@@ -10477,7 +10478,7 @@ addcmd("unantiafk", {"unantiidle"}, function(args, speaker)
 	end
 
     if args[1] ~= "nonotify" then
-		notify("Anti Idle", "Anti idle is disabled")
+		notify("Anti Idle", "Anti idle is disabled.")
 	end
 end)
 
@@ -10740,7 +10741,7 @@ addcmd('marblecolor', {'colormarble'}, function(args, speaker)
 	if args[1] then
 		if args[1]:lower() == "default" or args[1]:lower() == "reset" then
 			marbColor = nil
-			notify("Marble Visuals", "Color reset to default")
+			notify("Marble Visuals", "Color reset to default.")
 		elseif tonumber(args[1]) and tonumber(args[2]) and tonumber(args[3]) then
 			marbColor = Color3.fromRGB(tonumber(args[1]), tonumber(args[2]), tonumber(args[3]))
 			notify("Marble Visuals", "Color set to RGB(" .. args[1] .. ", " .. args[2] .. ", " .. args[3] .. ")")
@@ -10762,7 +10763,7 @@ addcmd('marblecolor', {'colormarble'}, function(args, speaker)
 			local b = math.round(marbColor.B * 255)
 			notify("Marble Visuals", string.format("Color is currently RGB(%d, %d, %d)", r, g, b))
 		else
-			notify("Marble Visuals", "Color is currently set to default")
+			notify("Marble Visuals", "Color is currently set to default.")
 		end
 	end
 end)
@@ -10784,7 +10785,7 @@ addcmd('age', {}, function(args, speaker)
 		local p = Players[v]
 		table.insert(ages, p.Name.."'s age is: "..p.AccountAge)
 	end
-	notify('Account Age',table.concat(ages, ',\n'))
+	notify('Account Age', table.concat(ages, ',\n'))
 end)
 
 addcmd('chatage', {}, function(args, speaker)
@@ -10810,7 +10811,7 @@ addcmd('joindate',{'jd'},function(args, speaker)
 
 		table.insert(dates, dateJoined)
 	end
-	notify('Join Date (Month/Day/Year)',table.concat(dates, ',\n'))
+	notify('Join Date (Month/Day/Year)', table.concat(dates, ',\n'))
 end)
 
 addcmd('chatjoindate',{'cjd'},function(args, speaker)
@@ -11406,7 +11407,7 @@ function startOrbit(speaker, target, speedArg, distArg, uporbit, successMsg)
 	if orbit(speaker, target, speed, distance, uporbit) then
 		notify("Orbit", successMsg)
 	else
-		notify("Orbit", "Failed to orbit (character missing)")
+		notify("Orbit", "Failed to orbit (character missing).")
 	end
 end
 
@@ -11433,7 +11434,7 @@ function orbitcontroller_pos(speaker, args, upo)
 		return notify("Orbit", "X, Y and/or Z coordinates not submitted.")
 	end
 
-	startOrbit(speaker, Vector3.new(x, y, z), args[4], args[5], upo, "Started orbiting position")
+	startOrbit(speaker, Vector3.new(x, y, z), args[4], args[5], upo, "Started orbiting position.")
 end
 
 addcmd("orbit", {}, function(args, speaker)
@@ -11457,7 +11458,7 @@ addcmd("unorbit", {"unuporbit"}, function(args, speaker)
 	if orbit2 then orbit2:Disconnect() orbit2 = nil end
 	if orbit3 then orbit3:Disconnect() orbit3 = nil end
 	if orbit4 then orbit4:Disconnect() orbit4 = nil end
-	if args[1] ~= "nonotify" then notify("Orbit", "Stopped orbiting") end
+	if args[1] ~= "nonotify" then notify("Orbit", "Stopped orbiting.") end
 end)
 
 addcmd('freeze',{'fr'},function(args, speaker)
@@ -11761,7 +11762,7 @@ function FakeInvisApply()
         return
     end
 
-	notify("Fake Invis", "Enabled")
+	notify("Fake Invis", "Enabled.")
     FakeInvisEnabled = true
     FakeInvisOldCFrame = FakeInvisRootPart.CFrame
 
@@ -11871,7 +11872,7 @@ end)
 
 addcmd("unfakeinvis", {"unfakeinvisibility", "unfinvis", "uninvis", "vis", "uninvisible", "visible"}, function(args, speaker)
     FakeInvisRemove()
-	if args[1] ~= "nonotify" then notify("Fake Invis", "Disabled") end
+	if args[1] ~= "nonotify" then notify("Fake Invis", "Disabled.") end
 end)
 
 addcmd("togglefakeinvis", {"tfinvis", "toggleinvis"}, function(args, speaker)
@@ -11886,7 +11887,7 @@ addcmd("setverticaloffset", {"setvo"}, function(args, speaker)
     local FakeInvisNumber = tonumber(args[1])
 
     if not FakeInvisNumber then
-        notify("Fake Invis", "Number expected")
+        notify("Fake Invis", "Number expected.")
         return
     end
 
@@ -11956,7 +11957,7 @@ addcmd('toolinvisible',{'toolinvis','tinvis'},function(args, speaker)
 			end
 		end
 	end)
-	repeat wait() until Char
+	repeat task.wait() until Char
 	local cleanUp
 	cleanUp = speaker.CharacterAdded:Connect(function(char)
 		boxTouched:Disconnect()
@@ -12105,7 +12106,7 @@ addcmd("setfflag", {"fflag", "setflag"}, function(args, speaker)
 	local fflagset = setfflag or set_fflag
 	if not fflagset then return notify("Incompatible Exploit", "Your exploit does not support this command (missing setfflag)") end
 	if not (args[1] and args[2]) then
-		return notify("FastFlag Error", "You must give the flag and value")
+		return notify("FastFlag Error", "You must give the flag and value.")
 	end
 
 	local val = args[2]
@@ -12121,13 +12122,13 @@ end)
 addcmd("raknetdesync", {"rnd"}, function(args, speaker)
 	if not (raknet and raknet.desync) then return notify("Incompatible Exploit", "Your exploit does not support this command (missing raknet.desync())") end
 	raknet.desync(true)
-	notify("RakNet Desync", "Enabled")
+	notify("RakNet Desync", "Enabled.")
 end)
 
 addcmd("unraknetdesync", {"unrnd"}, function(args, speaker)
 	if not (raknet and raknet.desync) then return notify("Incompatible Exploit", "Your exploit does not support this command (missing raknet.desync())") end
 	raknet.desync(false)
-	notify("RakNet Desync", "Disabled")
+	notify("RakNet Desync", "Disabled.")
 end)
 
 addcmd("dance", {}, function(args, speaker)
@@ -12551,7 +12552,7 @@ end)
 addcmd("team", {}, function(args, speaker)
 	local teamName = getstring(1, args)
 	if not teamName or teamName == "" then
-		return notify("Invalid Team", "Please specify a team name")
+		return notify("Invalid Team", "Please specify a team name.")
 	end
 
 	local team = nil
@@ -12564,7 +12565,7 @@ addcmd("team", {}, function(args, speaker)
 	end
 
 	if not team then
-		return notify("Invalid Team", teamName .. " is not a valid team")
+		return notify("Invalid Team", teamName .. " is not a valid team.")
 	end
 
 	local root = getRoot(speaker.Character)
@@ -12628,7 +12629,7 @@ addcmd('spasm', {}, function(args, speaker)
 		Spasm:Play()
 		Spasm:AdjustSpeed(99)
 	else
-		notify('R6 Required', 'This command requires the r6 rig type')
+		notify('R6 Required', 'This command requires the r6 rig type.')
 	end
 end)
 
@@ -12653,7 +12654,7 @@ addcmd('headthrow', {}, function(args, speaker)
 		k:Play(0)
 		k:AdjustSpeed(1)
 	else
-		notify('R6 Required','This command requires the r6 rig type')
+		notify('R6 Required', 'This command requires the r6 rig type.')
 	end
 end)
 
@@ -12666,7 +12667,7 @@ addcmd("hug", {}, function(args, speaker)
 	local hug_always = parseBoolean(args[1], false)
 
 	if r15(speaker) then
-		return notify("R6 Required", "This command requires the r6 rig type")
+		return notify("R6 Required", "This command requires the r6 rig type.")
 	end
 
 	local Humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
@@ -12869,7 +12870,7 @@ addcmd("copyanimationid", {"copyanimid", "copyemoteid"}, function(args, speaker)
 		if found ~= "" then
 			toClipboard(found)
 		else
-			notify("Animations", "No animations to copy")
+			notify("Animations", "No animations to copy.")
 		end
 	end
 
@@ -13787,7 +13788,7 @@ spamspeed = 1
 addcmd('spam', {}, function(args, speaker)
 	spamming = true
 	local spamstring = getstring(1, args)
-	repeat wait(spamspeed)
+	repeat task.wait(spamspeed)
 		chatMessage(spamstring)
 	until spamming == false
 end)
@@ -15613,12 +15614,12 @@ end)
 
 addcmd("clickfor", {}, function(args, speaker)
 	clickFor = true
-  return "Enabled! Click Type: ".. clickType
+    return "Enabled! Click Type: ".. clickType
 end)
 
 addcmd("unclickfor", {}, function(args, speaker)
 	clickFor = false
-  return "Disabled!"
+    return "Disabled!"
 end)
 
 addcmd("clicktype", {}, function(args, speaker)
@@ -16094,7 +16095,7 @@ addcmd('autoclick', {}, function(args, speaker)
 			end
 		end)
 		notify('Auto Clicker',"Press [backspace] and [=] at the same time to stop")
-		repeat wait(clickDelay)
+		repeat task.wait(clickDelay)
 			mouse1press()
 			wait(releaseDelay)
 			mouse1release()
@@ -17094,7 +17095,7 @@ addcmd('autokeypress',{'keypress'},function(args, speaker)
 			end
 		end)
 		notify("Auto Key Press", "Press [backspace] and [=] at the same time to stop (or type 'unautokeypress')")
-		repeat wait(clickDelay)
+		repeat task.wait(clickDelay)
 			keypress(code)
 			wait(releaseDelay)
 			keyrelease(code)
