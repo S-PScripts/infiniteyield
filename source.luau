@@ -15965,7 +15965,7 @@ addcmd("untoolcircle", {"untc"}, function(args, speaker)
 		tchum:UnequipTools()
 	end
 
-	for item, orig in pairs(tc_grips) do
+	for item, orig in tc_grips do
 		if item and item.Parent then
 			item.Grip = orig
 		end
