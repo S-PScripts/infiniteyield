@@ -4565,6 +4565,7 @@ CMDs[#CMDs + 1] = {NAME = 'autorejoin / autorj', DESC = 'Automatically rejoins t
 CMDs[#CMDs + 1] = {NAME = 'serverhop / shop [small]', DESC = 'Teleports you to a different server. If small = true, tries joining smallest'}
 CMDs[#CMDs + 1] = {NAME = 'gameteleport / gametp [place ID]', DESC = 'Joins a game by ID'}
 CMDs[#CMDs + 1] = {NAME = 'antiidle / antiafk', DESC = 'Prevents the game from kicking you for being idle/AFK'}
+CMDs[#CMDs + 1] = {NAME = 'unantiidle / unantiafk', DESC = 'Disables antiidle'}
 CMDs[#CMDs + 1] = {NAME = 'datalimit [num]', DESC = 'Sets outgoing KBPS limit'}
 CMDs[#CMDs + 1] = {NAME = 'replicationlag / backtrack [num]', DESC = 'Sets IncomingReplicationLag'}
 CMDs[#CMDs + 1] = {NAME = 'creatorid / creator', DESC = 'Notifies you of the creator\'s UserId'}
@@ -10435,14 +10436,14 @@ addcmd("partpath", {"partname"}, function(args, speaker)
 	selectPart()
 end)
 
-local antiAfkCon = nil
-addcmd("antiafk", {"antiidle"}, function(args, speaker)
-    if antiAfkCon then return end
-  
+antiAfkCon = nil
+idleConnections = {}
+addcmd("antiafk", {"antiidle"}, function(args, speaker) 
+	execCmd("unantiafk nonotify")
     if getconnections then
-        for _, c in getconnections(speaker.Idled) do
-            pcall(function() c:Disable() end) -- supposed to "pause" it
-            pcall(function() c:Disconnect() end) -- supposed to disconnect it
+		idleConnections = getconnections(speaker.Idled)
+        for _, c in idleConnections do
+            pcall(function() c:Disable() end)
         end
     end
 
@@ -10453,7 +10454,25 @@ addcmd("antiafk", {"antiidle"}, function(args, speaker)
         VirtualInputManager:Destroy()
     end)
 
-    if not (args[1] and tostring(args[1]) == "nonotify") then notify("Anti Idle", "Anti idle is enabled") end
+    if args[1] ~= "nonotify" then
+		notify("Anti Idle", "Anti idle is enabled")
+	end
+end)
+
+addcmd("unantiafk", {"unantiidle"}, function(args, speaker)
+	for _, c in idleConnections do
+    	pcall(function() c:Enable() end)
+	end
+	table.clear(idleConnections)
+	
+	if antiAfkCon then
+		antiAfkCon:Disconnect()
+		antiAfkCon = nil
+	end
+
+    if args[1] ~= "nonotify" then
+		notify("Anti Idle", "Anti idle is disabled")
+	end
 end)
 
 addcmd("datalimit", {}, function(args, speaker)
