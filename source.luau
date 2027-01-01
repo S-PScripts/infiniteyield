@@ -5389,7 +5389,7 @@ function parseColor(input)
 end
 
 findCmd=function(cmd_name)
-	for i, v in pairs(cmds)do
+	for i, v in pairs(cmds) do
 		if v.NAME:lower()==cmd_name:lower() or FindInTable(v.ALIAS,cmd_name:lower()) then
 			return v
 		end
