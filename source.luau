@@ -8549,8 +8549,9 @@ addcmd('inspect', {'examine'}, function(args, speaker)
 end)
 
 addcmd("savegame", {"saveplace", "saveinstance"}, function(args, speaker)
-	if saveinstance then
-		notify("Loading", "Downloading game. This will take a while")
+	local bypde = parseBoolean(args[1], false)
+	if saveinstance and not bypde then
+		notify("Loading", "Downloading game. This will take a while.")
 		saveinstance()
 		notify("Game Saved", "Saved place to the workspace folder within your exploit folder.")
 		return
