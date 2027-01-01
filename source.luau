@@ -5001,6 +5001,8 @@ CMDs[#CMDs + 1] = {NAME = 'platformstand / stun', DESC = 'Enables PlatformStand'
 CMDs[#CMDs + 1] = {NAME = 'unplatformstand / unstun', DESC = 'Disables PlatformStand'}
 CMDs[#CMDs + 1] = {NAME = 'norotate / noautorotate', DESC = 'Disables AutoRotate'}
 CMDs[#CMDs + 1] = {NAME = 'unnorotate / autorotate', DESC = 'Enables AutoRotate'}
+CMDs[#CMDs + 1] = {NAME = 'fakelag [time anchored] [time between anchor]', DESC = 'Simulates lag by periodically anchoring your character'}
+CMDs[#CMDs + 1] = {NAME = 'unfakelag', DESC = 'Stops the simulated lag'}
 CMDs[#CMDs + 1] = {NAME = 'enablestate [StateType]', DESC = 'Enables a humanoid state type'}
 CMDs[#CMDs + 1] = {NAME = 'disablestate [StateType]', DESC = 'Disables a humanoid state type'}
 CMDs[#CMDs + 1] = {NAME = 'team [team name] (CLIENT)', DESC = 'Changes your team. Sometimes fools LocalScripts.'}
@@ -15143,6 +15145,36 @@ end)
 
 addcmd('unnorotate',{'autorotate'},function(args, speaker)
 	speaker.Character:FindFirstChildWhichIsA('Humanoid').AutoRotate = true
+end)
+
+flagging = nil
+addcmd('fakelag', {}, function(args, speaker)
+	execCmd("unfakelag")      
+	local lagtime = tonumber(args[1]) or 0.75
+	local fdelay = tonumber(args[2]) or 2
+	
+	flagging = task.spawn(function()
+		while true do
+			local character = speaker.Character or speaker.CharacterAdded:Wait()
+			local hrp = getRoot(character) or character:FindFirstChild("HumanoidRootPart")
+			
+			if hrp then
+				hrp.Anchored = true
+				task.wait(lagtime)
+				if hrp then hrp.Anchored = false end
+			end
+			
+			task.wait(fdelay)
+		end
+	end)
+end)
+
+addcmd('unfakelag', {}, function(args, speaker)
+	if flagging then
+		task.cancel(flagging)
+		flagging = nil
+	end
+	execCmd("unanchor")
 end)
 
 function state_change(st, endis, speaker)
