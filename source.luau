@@ -8439,7 +8439,7 @@ end)
 
 invisGUIS = {}
 addcmd('showguis', {}, function(args, speaker)
-	for i,v in pairs(PlayerGui:GetDescendants()) do
+	for _, v in pairs(PlayerGui:GetDescendants()) do
 		if (v:IsA("Frame") or v:IsA("ImageLabel") or v:IsA("ScrollingFrame")) and not v.Visible then
 			v.Visible = true
 			if not FindInTable(invisGUIS,v) then
@@ -8450,7 +8450,7 @@ addcmd('showguis', {}, function(args, speaker)
 end)
 
 addcmd('unshowguis', {}, function(args, speaker)
-	for i,v in pairs(invisGUIS) do
+	for _, v in pairs(invisGUIS) do
 		v.Visible = false
 	end
 	invisGUIS = {}
@@ -8458,7 +8458,7 @@ end)
 
 hiddenGUIS = {}
 addcmd('hideguis', {}, function(args, speaker)
-	for i,v in pairs(PlayerGui:GetDescendants()) do
+	for _, v in pairs(PlayerGui:GetDescendants()) do
 		if (v:IsA("Frame") or v:IsA("ImageLabel") or v:IsA("ScrollingFrame")) and v.Visible then
 			v.Visible = false
 			if not FindInTable(hiddenGUIS,v) then
@@ -8469,7 +8469,7 @@ addcmd('hideguis', {}, function(args, speaker)
 end)
 
 addcmd('unhideguis', {}, function(args, speaker)
-	for i,v in pairs(hiddenGUIS) do
+	for _, v in pairs(hiddenGUIS) do
 		v.Visible = true
 	end
 	hiddenGUIS = {}
@@ -9460,13 +9460,13 @@ addcmd('interactablecolor', {'icolor'}, function(args, speaker)
 end)
 
 viewing = nil
-addcmd('view',{'spectate'},function(args, speaker)
+addcmd('view', {'spectate'}, function(args, speaker)
 	execCmd("unview nonotify")
 	local viewpl = getPlayer(args[1], speaker)[1]
     local realviewpl = viewpl and Players:FindFirstChild(viewpl)
 	viewing = realviewpl
 	workspace.CurrentCamera.CameraSubject = viewing.Character
-	notify('Spectate','Viewing ' .. realviewpl.Name)
+	notify('Spectate', 'Viewing ' .. realviewpl.Name)
 	local function viewDiedFunc()
 		realviewpl.Character:WaitForChild("HumanoidRootPart")
 		workspace.CurrentCamera.CameraSubject = viewing.Character
@@ -9481,14 +9481,14 @@ addcmd('view',{'spectate'},function(args, speaker)
 	viewChanged = workspace.CurrentCamera:GetPropertyChangedSignal("CameraSubject"):Connect(viewChangedFunc)
 end)
 
-addcmd('viewpart',{'viewp'},function(args, speaker)
+addcmd('viewpart', {'viewp'}, function(args, speaker)
     execCmd("unview nonotify")
 	if args[1] then
         local vpname = getstring(1, args):lower() 
-		for i,v in pairs(workspace:GetDescendants()) do
+		for _, v in pairs(workspace:GetDescendants()) do
 			if v.Name:lower() == vpname and v:IsA("BasePart") then
                 viewing = true
-				wait(0.1)
+				task.wait(0.1)
 				workspace.CurrentCamera.CameraSubject = v
                 return
 			end
@@ -10103,8 +10103,8 @@ addcmd('fov', {}, function(args, speaker)
 	end
 end)
 
-local preMaxZoom = Players.LocalPlayer.CameraMaxZoomDistance
-local preMinZoom = Players.LocalPlayer.CameraMinZoomDistance
+preMaxZoom = Players.LocalPlayer.CameraMaxZoomDistance
+preMinZoom = Players.LocalPlayer.CameraMinZoomDistance
 addcmd('lookat', {}, function(args, speaker)
 	if speaker.CameraMaxZoomDistance ~= 0.5 then
 		preMaxZoom = speaker.CameraMaxZoomDistance
@@ -10114,7 +10114,7 @@ addcmd('lookat', {}, function(args, speaker)
 	speaker.CameraMinZoomDistance = 0.5
 	task.wait()
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local target = Players[v].Character
 		if target and getHead(target) then
 			workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, target.Head.Position)
@@ -10227,7 +10227,7 @@ addcmd('camdistance', {}, function(args, speaker)
 end)
 
 addcmd('unlockws',{'unlockworkspace'},function(args, speaker)
-	for i,v in pairs(workspace:GetDescendants()) do
+	for _, v in pairs(workspace:GetDescendants()) do
 		if v:IsA("BasePart") then
 			v.Locked = false
 		end
@@ -10235,7 +10235,7 @@ addcmd('unlockws',{'unlockworkspace'},function(args, speaker)
 end)
 
 addcmd('lockws',{'lockworkspace'},function(args, speaker) 
-	for i,v in pairs(workspace:GetDescendants()) do
+	for _, v in pairs(workspace:GetDescendants()) do
 		if v:IsA("BasePart") then
 			v.Locked = true
 		end
@@ -10243,7 +10243,7 @@ addcmd('lockws',{'lockworkspace'},function(args, speaker)
 end)
 
 addcmd('delete',{'remove'},function(args, speaker)
-	for i,v in pairs(workspace:GetDescendants()) do
+	for _, v in pairs(workspace:GetDescendants()) do
 		if v.Name:lower() == getstring(1, args):lower() then
 			v:Destroy()
 		end
@@ -10252,7 +10252,7 @@ addcmd('delete',{'remove'},function(args, speaker)
 end)
 
 addcmd('deleteclass',{'removeclass','deleteclassname','removeclassname','dc'},function(args, speaker)
-	for i,v in pairs(workspace:GetDescendants()) do
+	for _, v in pairs(workspace:GetDescendants()) do
 		if v.ClassName:lower() == getstring(1, args):lower() then
 			v:Destroy()
 		end
@@ -10261,7 +10261,7 @@ addcmd('deleteclass',{'removeclass','deleteclassname','removeclassname','dc'},fu
 end)
 
 addcmd('chardelete',{'charremove','cd'},function(args, speaker)
-	for i,v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in pairs(speaker.Character:GetDescendants()) do
 		if v.Name:lower() == getstring(1, args):lower() then
 			v:Destroy()
 		end
@@ -10270,7 +10270,7 @@ addcmd('chardelete',{'charremove','cd'},function(args, speaker)
 end)
 
 addcmd('chardeleteclass',{'charremoveclass','chardeleteclassname','charremoveclassname','cdc'},function(args, speaker)
-	for i,v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in pairs(speaker.Character:GetDescendants()) do
 		if v.ClassName:lower() == getstring(1, args):lower() then
 			v:Destroy()
 		end
@@ -10279,24 +10279,25 @@ addcmd('chardeleteclass',{'charremoveclass','chardeleteclassname','charremovecla
 end)
 
 addcmd('deletevelocity',{'dv','removevelocity','removeforces'},function(args, speaker)
-	for i,v in pairs(speaker.Character:GetDescendants()) do
-		if v:IsA("BodyVelocity") or v:IsA("BodyGyro") or v:IsA("RocketPropulsion") or v:IsA("BodyThrust") or v:IsA("BodyAngularVelocity") or v:IsA("AngularVelocity") or v:IsA("BodyForce") or v:IsA("VectorForce") or v:IsA("LineForce") then
+	for _, v in pairs(speaker.Character:GetDescendants()) do
+		if v:IsA("BodyVelocity") or v:IsA("BodyGyro") or v:IsA("RocketPropulsion") or v:IsA("BodyThrust") 
+			or v:IsA("BodyAngularVelocity") or v:IsA("AngularVelocity") or v:IsA("BodyForce") or v:IsA("VectorForce") or v:IsA("LineForce") then
 			v:Destroy()
 		end
 	end
 end)
 
 addcmd('deleteinvisparts',{'deleteinvisibleparts','dip'},function(args, speaker)
-	for i,v in pairs(workspace:GetDescendants()) do
+	for _, v in pairs(workspace:GetDescendants()) do
 		if v:IsA("BasePart") and v.Transparency == 1 and v.CanCollide then
 			v:Destroy()
 		end
 	end
 end)
 
-local shownParts = {}
+shownParts = {}
 addcmd('invisibleparts',{'invisparts'},function(args, speaker)
-	for i,v in pairs(workspace:GetDescendants()) do
+	for _, v in pairs(workspace:GetDescendants()) do
 		if v:IsA("BasePart") and v.Transparency == 1 then
 			if not table.find(shownParts,v) then
 				table.insert(shownParts,v)
@@ -10307,7 +10308,7 @@ addcmd('invisibleparts',{'invisparts'},function(args, speaker)
 end)
 
 addcmd('uninvisibleparts',{'uninvisparts'},function(args, speaker)
-	for i,v in pairs(shownParts) do
+	for _, v in pairs(shownParts) do
 		v.Transparency = 1
 	end
 	shownParts = {}
