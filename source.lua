@@ -2088,10 +2088,10 @@ function isNumber(str)
 	end
 end
 
-function vtype(o, t)
-	if o == nil then return false end
-	if type(o) == "userdata" then return typeof(o) == t end
-	return type(o) == t
+function vtype(object, type_name)
+	if object == nil then return false end
+	if type(object) == "userdata" then return typeof(object) == type_name end
+	return type(object) == type_name
 end
 
 function getRoot(char)
@@ -3239,9 +3239,9 @@ if #AllWaypoints > 0 then
 	end
 end
 
-if type(binds) ~= "table" then binds = {} end
+if vtype(binds, "table") then binds = {} end
 
-if type(PluginsTable) == "table" then
+if vtype(PluginsTable, "table") then
 	for i = #PluginsTable, 1, -1 do
 		if string.sub(PluginsTable[i], -3) ~= ".iy" then
 			table.remove(PluginsTable, i)
@@ -5351,7 +5351,7 @@ COMMON_COLORS = {
 }
 
 function parseColor(input)
-	if type(input) ~= "string" then return nil end
+	if not vtype(input, "string") then return nil end
 
 	local clean = input:match("^%s*(.-)%s*$"):gsub("%s+", " ")
 	if clean == "" then return nil end
@@ -6653,7 +6653,7 @@ function LoadPlugin(val,startup)
 	end
 
 	xpcall(CatchedPluginLoad, handlePluginError)
-  if plugin ~= nil and (type(plugin) ~= "table" or type(plugin.PluginName) ~= "string") then
+    if plugin ~= nil and (not vtype(plugin, "table") or not type(plugin.PluginName, "string")) then
 		handlePluginError("plugin has no valid PluginName")
 		return
 	end
@@ -6702,7 +6702,7 @@ function LoadPlugin(val,startup)
 end
 
 function FindPlugins()
-	if type(PluginsTable) == "table" then
+	if not vtype(PluginsTable, "table") then
 		for _, v in ipairs(table.clone(PluginsTable)) do
 			task.spawn(LoadPlugin, v, true)
 		end
@@ -7206,7 +7206,7 @@ function exploit_info(tbl, indent)
     local spacing = string.rep("  ", indent)
     
     for k, v in pairs(tbl) do
-        if type(v) == "table" then
+        if vtype(v, "table") then
             print(string.format("%s[%s] = {", spacing, tostring(k)))
             exploit_info(v, indent + 1)
             print(string.format("%s}", spacing))
@@ -7255,9 +7255,9 @@ addcmd('execinfo', {'identifyexec', 'iexec', 'identifyexecutor', 'expinfo', 'exp
             if response and response.StatusCode == 200 then
                 local data = HttpService:JSONDecode(response.Body)
                 
-                if type(data) == "table" then
+                if vtype(data, "table") then
                     for _, exploit in pairs(data) do
-                        if type(exploit) == "table" and exploit.title and (string.find(string.lower(nname or ""), string.lower(exploit.title)) or string.find(string.lower(exploit.title), string.lower(nname or ""))) then
+                        if vtype(exploit, "table") and exploit.title and (string.find(string.lower(nname or ""), string.lower(exploit.title)) or string.find(string.lower(exploit.title), string.lower(nname or ""))) then
                             foundex = exploit.title
                             statusText = exploit.updateStatus and "Updated" or "Outdated/Updating"
                             suncText = exploit.suncPercentage and (tostring(exploit.suncPercentage) .. "%") or "N/A"
@@ -7404,7 +7404,7 @@ addcmd("serverhop", {"shop", "hop"}, function(args, speaker)
 
 	if body and body.data then
 		for _, v in body.data do
-			if type(v) == "table" and tonumber(v.playing) and tonumber(v.maxPlayers) and v.playing < v.maxPlayers and v.id ~= JobId then
+			if vtype(v, "table") and tonumber(v.playing) and tonumber(v.maxPlayers) and v.playing < v.maxPlayers and v.id ~= JobId then
 				if findingsmallest then
 					if v.playing < lowestplrcount then
 						lowestplrcount = v.playing
@@ -8676,13 +8676,13 @@ addcmd('clientantiteleport',{'antiteleport'},function(args, speaker)
 		if placeId == nil then
 			error("Argument 1 missing or nil", 2)
 		end
-		if typeof(placeId) ~= "number" and placeId ~= true then
+		if not vtype(placeId, "number") and placeId ~= true then
 			error("Unable to cast " .. typeof(placeId) .. " to int64", 2)
 		elseif placeId == true then
 			-- somehow raise raiseTeleportInitFailedEvent
 			return
 		end
-		if typeof(customLoadingScreen) ~= "Instance" and customLoadingScreen ~= nil then
+		if not vtype(customLoadingScreen, "Instance") and customLoadingScreen ~= nil then
 			error("Unable to cast value to Object", 2)
 		end
 		return nil
@@ -8695,7 +8695,7 @@ addcmd('clientantiteleport',{'antiteleport'},function(args, speaker)
 		if players == nil then
 			error("Argument 2 missing or nil", 2)
 		end
-		if typeof(players) ~= "table" then
+		if not vtype(players, "table") then
 			error("Unable to cast value to Objects", 2)
 		end
 		error("TeleportUnknown must be called from a Server", 2)
@@ -10166,7 +10166,7 @@ function noclipcam(state, speaker)
 	end
 	local pop = speaker.PlayerScripts.PlayerModule.CameraModule.ZoomController.Popper
 	for _, v in pairs(getgc()) do
-		if type(v) == 'function' and getfenv(v).script == pop then
+		if vtype(v, "function") and getfenv(v).script == pop then
 			for i, v1 in pairs(gc(v)) do
 				if state == true and tonumber(v1) == .25 then
 					sc(v, i, 0)
@@ -11008,7 +11008,7 @@ addcmd("tweengoto", {"tgoto", "tto", "tweento"}, function(args, speaker)
 
 	plrtweening.Completed:Once(function()
     	breakVelocity()
-    	if humanoid and type(oldState) == "boolean" then
+    	if humanoid and vtype(oldState, "boolean") then
         	humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, oldState)
     	end
 	end)
@@ -13014,7 +13014,7 @@ addcmd("mousetweentp", {"mousetweenteleport", "mousetwtp"}, function(args, speak
 
     activeTween.Completed:Once(function()
         breakVelocity()
-        if humanoid and type(oldState) == "boolean" then
+        if humanoid and vtype(oldState, "boolean") then
             humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, oldState)
         end
     end)
@@ -13022,7 +13022,7 @@ end)
 
 addcmd('mousewalkto', {'mousewt', 'mousewalktoposition'}, function(args, speaker)
     local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	  unsit(speaker, 0.1)
+	unsit(speaker, 0.1)
     local root = getRoot(speaker.Character)
     local pos = IYMouse.Hit
     if root and pos then
@@ -13077,7 +13077,7 @@ addcmd("tweentptool", {"tweenteleporttool", "ttptool", "twtptool"}, function(arg
 
         activeTween.Completed:Once(function()
             breakVelocity()
-            if humanoid and type(oldState) == "boolean" then
+            if humanoid and vtype(oldState, "boolean") then
                 humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, oldState)
             end
         end)
@@ -13344,7 +13344,7 @@ addcmd('spoofspeed', {'spoofws', 'spoofwalkspeed'}, function(args, speaker)
 
 	local index
 	index = hookmetamethod(game, "__index", function(self, key)
-		if spoofedSpeed and not checkcaller() and typeof(self) == "Instance" and self:IsA("Humanoid") and type(key) == "string" and key:lower() == "walkspeed" and speaker.Character and self:IsDescendantOf(speaker.Character) then
+		if spoofedSpeed and not checkcaller() and vtype(self, "Instance") and self:IsA("Humanoid") and vtype(key, "string") and key:lower() == "walkspeed" and speaker.Character and self:IsDescendantOf(speaker.Character) then
 			return spoofedSpeed
 		end
 		return index(self, key)
@@ -13352,7 +13352,7 @@ addcmd('spoofspeed', {'spoofws', 'spoofwalkspeed'}, function(args, speaker)
 
 	local newindex
 	newindex = hookmetamethod(game, "__newindex", function(self, key, value)
-		if spoofedSpeed and not checkcaller() and typeof(self) == "Instance" and self:IsA("Humanoid") and type(key) == "string" and key:lower() == "walkspeed" and speaker.Character and self:IsDescendantOf(speaker.Character) then
+		if spoofedSpeed and not checkcaller() and vtype(self, "Instance") and self:IsA("Humanoid") and vtype(key, "string") and key:lower() == "walkspeed" and speaker.Character and self:IsDescendantOf(speaker.Character) then
 			spoofedSpeed = tonumber(value)
 		end
 		return newindex(self, key, value)
@@ -13397,7 +13397,7 @@ addcmd('spoofjumppower', {'spoofjp', 'spoofjpower'}, function(args, speaker)
 
 	local index
 	index = hookmetamethod(game, "__index", function(self, key)
-		if spoofedJump and not checkcaller() and typeof(self) == "Instance" and self:IsA("Humanoid") and type(key) == "string" and key:lower() == spoofJumpProp and speaker.Character and self:IsDescendantOf(speaker.Character) then
+		if spoofedJump and not checkcaller() and vtype(self, "Instance") and self:IsA("Humanoid") and vtype(key, "string") and key:lower() == spoofJumpProp and speaker.Character and self:IsDescendantOf(speaker.Character) then
 			return spoofedJump
 		end
 		return index(self, key)
@@ -13405,7 +13405,7 @@ addcmd('spoofjumppower', {'spoofjp', 'spoofjpower'}, function(args, speaker)
 
 	local newindex
 	newindex = hookmetamethod(game, "__newindex", function(self, key, value)
-		if spoofedJump and not checkcaller() and typeof(self) == "Instance" and self:IsA("Humanoid") and type(key) == "string" and key:lower() == spoofJumpProp and speaker.Character and self:IsDescendantOf(speaker.Character) then
+		if spoofedJump and not checkcaller() and vtype(self, "Instance") and self:IsA("Humanoid") and vtype(key, "string") and key:lower() == spoofJumpProp and speaker.Character and self:IsDescendantOf(speaker.Character) then
 			spoofedJump = tonumber(value)
 		end
 		return newindex(self, key, value)
@@ -13671,13 +13671,13 @@ end)
 
 addcmd('oldconsole', {}, function(args, speaker)
 	-- Thanks wally!!
-	notify("Loading",'Hold on a sec')
+	notify("Loading", 'Hold on a sec')
 	local _, str = pcall(function()
 		return game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/console.lua", true)
 	end)
 
 	local s, e = loadstring(str)
-	if typeof(s) ~= "function" then
+	if not vtype(s, "function") then
 		return
 	end
 
@@ -13689,8 +13689,8 @@ addcmd('oldconsole', {}, function(args, speaker)
 			printoutput(message)
 		end
 	end
-	wait(1)
-	notify('Console','Press F9 to open the console')
+	task.wait(1)
+	notify('Console', 'Press F9 to open the console')
 end)
 
 addcmd("explorer", {"dex"}, function(args, speaker)
@@ -16647,7 +16647,7 @@ addcmd("alignmentkeys", {}, function(args, speaker)
 end)
 
 addcmd("unalignmentkeys", {"noalignmentkeys"}, function(args, speaker)
-	if type(alignmentKeysEmotes) == "boolean" then
+	if vtype(alignmentKeysEmotes, "boolean") then
 		StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.EmotesMenu, alignmentKeysEmotes)
 		alignmentKeysEmotes = nil
 	end
@@ -17290,7 +17290,7 @@ function loadImage(newImage)
 				return HttpService:JSONDecode(readfile(jsonPath))
 			end)
 			
-			if success and type(spriteInfo) == "table" then
+			if success and vtype(spriteInfo, "table") then
 				if string.match(spriteInfo.image, "^file://") then
 					local imgPath = string.gsub(spriteInfo.image, "^file://", "")
 					Wallpaper.Image = getcustomasset(imgPath)
