@@ -10114,7 +10114,7 @@ addcmd('lookat', {}, function(args, speaker)
 	speaker.CameraMinZoomDistance = 0.5
 	task.wait()
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		local target = Players[v].Character
 		if target and getHead(target) then
 			workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, target.Head.Position)
@@ -10779,7 +10779,7 @@ end)
 addcmd('age', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local ages = {}
-	for _, v in pairs(players) do
+	for _, v in players do
 		local p = Players[v]
 		table.insert(ages, p.Name.."'s age is: "..p.AccountAge)
 	end
@@ -10789,7 +10789,7 @@ end)
 addcmd('chatage', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local ages = {}
-	for _, v in pairs(players) do
+	for _, v in players do
 		local p = Players[v]
 		table.insert(ages, p.Name.."'s age is: "..p.AccountAge)
 	end
@@ -10800,7 +10800,7 @@ end)
 addcmd('joindate',{'jd'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local dates = {}
-	for _, v in pairs(players) do
+	for _, v in players do
 		local p = Players[v]
 
 		local secondsOld = p.AccountAge * 24 * 60 * 60
@@ -10815,7 +10815,7 @@ end)
 addcmd('chatjoindate',{'cjd'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local dates = {}
-	for _, v in pairs(players) do
+	for _, v in players do
 		local p = Players[v]
 
 		local secondsOld = p.AccountAge * 24 * 60 * 60
@@ -10830,7 +10830,7 @@ end)
 
 addcmd('copyname',{'copyuser'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		local name = tostring(Players[v].Name)
 		toClipboard(name)
 	end
@@ -10838,7 +10838,7 @@ end)
 
 addcmd('userid',{'id'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		local id = tostring(Players[v].UserId)
 		notify('User ID', id)
 	end
@@ -10858,7 +10858,7 @@ end)
 
 addcmd('copyid',{'copyuserid'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		local id = tostring(Players[v].UserId)
 		toClipboard(id)
 	end
@@ -10896,7 +10896,7 @@ end)
 
 addcmd('appearanceid',{'aid'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		local aid = tostring(Players[v].CharacterAppearanceId)
 		notify('Appearance ID',aid)
 	end
@@ -10904,7 +10904,7 @@ end)
 
 addcmd('copyappearanceid',{'caid'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		local aid = tostring(Players[v].CharacterAppearanceId)
 		toClipboard(aid)
 	end
@@ -10925,7 +10925,7 @@ end)
 
 addcmd('plrhealth', {'phealth', 'health'}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		local plr = Players:FindFirstChild(v)
 		local human = plr and plr.Character and plr.Character:FindFirstChildWhichIsA("Humanoid")
 		notify(plr.Name .. "'s Health", math.floor(human.Health) .. " / " .. math.floor(human.MaxHealth))
@@ -11175,7 +11175,7 @@ addcmd('bring', {'clientbring', 'cbring'}, function(args, speaker)
 	local distance = tonumber(args[2]) or 3
 	local players = getPlayer(args[1], speaker)
 
-	for _, name in pairs(players) do
+	for _, name in players do
 		local plr = Players:FindFirstChild(name)
 		local char = plr and plr.Character
 		if plr and plr ~= speaker and char then
@@ -11195,7 +11195,7 @@ addcmd('loopbring', {}, function(args, speaker)
 	local distance = tonumber(args[2]) or 3
 	local lDelay = tonumber(args[3]) or 0
 
-	for _, name in pairs(players) do
+	for _, name in players do
 		local plr = Players:FindFirstChild(name)
 		if plr and plr ~= speaker and not bringT[plr] then
 			bringT[plr] = true
@@ -11224,7 +11224,7 @@ addcmd('unloopbring', {'noloopbring'}, function(args, speaker)
 	end
 
 	local players = getPlayer(args[1], speaker)
-	for _, name in pairs(players) do
+	for _, name in players do
 		local plr = Players:FindFirstChild(name)
 		if plr then
 			bringT[plr] = nil
@@ -11462,7 +11462,7 @@ end)
 addcmd('freeze',{'fr'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	if players ~= nil then
-		for _, v in pairs(players) do
+		for _, v in players do
 			task.spawn(function()
 				for _, x in Players[v].Character:GetDescendants() do
 					if x:IsA("BasePart") and not x.Anchored then
@@ -11477,7 +11477,7 @@ end)
 addcmd('thaw',{'unfreeze','unfr'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	if players ~= nil then
-		for _, v in pairs(players) do
+		for _, v in players do
 			task.spawn(function()
 				for _, x in Players[v].Character:GetDescendants() do
 					if x.Name ~= floatName and x:IsA("BasePart") and x.Anchored then
@@ -11537,7 +11537,7 @@ addcmd('muteboombox',{'mutebb'},function(args, speaker)
 	check_nrf()
 	local players = getPlayer(args[1], speaker)
 	if players ~= nil then
-		for _, v in pairs(players) do
+		for _, v in players do
 			task.spawn(function()
 				for i, x in Players[v].Character:GetDescendants() do
 					if x:IsA("Sound") and x.Playing == true then
@@ -11558,7 +11558,7 @@ addcmd('unmuteboombox',{'unmutebb'},function(args, speaker)
 	check_nrf()
 	local players = getPlayer(args[1], speaker)
 	if players ~= nil then
-		for _, v in pairs(players) do
+		for _, v in players do
 			task.spawn(function()
 				for i, x in Players[v].Character:GetDescendants() do
 					if x:IsA("Sound") and x.Playing == false then
@@ -12828,10 +12828,10 @@ addcmd('copyanimation',{'copyanim','copyemote'},function(args, speaker)
 	local caiplr = caiplrc and Players:FindFirstChild(caiplrc)
 	if caiplr then
 		local caiHumanoid = caiplr.Character and caiplr.Character:FindFirstChildWhichIsA("Humanoid")
-		for _, v1 in pairs(Humanoid:GetPlayingAnimationTracks()) do
+		for _, v1 in Humanoid:GetPlayingAnimationTracks() do
 			v1:Stop()
 		end
-		for _, v1 in pairs(caiHumanoid:GetPlayingAnimationTracks()) do
+		for _, v1 in caiHumanoid:GetPlayingAnimationTracks() do
 			if not string.find(v1.Animation.AnimationId, "507768375") and not string.find(v1.Animation.AnimationId, "180435571") then
 				local ANIM = Humanoid:LoadAnimation(v1.Animation)
 				ANIM:Play(.1, 1, v1.Speed)
@@ -12850,7 +12850,7 @@ addcmd("copyanimationid", {"copyanimid", "copyemoteid"}, function(args, speaker)
 	local copyAnimId = function(player)
 		local found = ""
 		local Humanoid = player.Character and player.Character:FindFirstChildWhichIsA("Humanoid")
-		for _, v in pairs(Humanoid:GetPlayingAnimationTracks()) do
+		for _, v in Humanoid:GetPlayingAnimationTracks() do
 			local animationId = v.Animation.AnimationId
 			local assetId = animationId:find("rbxassetid://") and animationId:match("%d+")
 
@@ -12916,7 +12916,7 @@ addcmd('unallowcustomanim', {'unallowcustomanimations'}, function(args, speaker)
 	execCmd('refreshanimations')
 end)
 
-addcmd('loopanimation', {'loopanim'},function(args, speaker)
+addcmd('loopanimation', {'loopanim'}, function(args, speaker)
 	local Char = speaker.Character
 	local Human = Char and Char:FindFirstChildWhichIsA("Humanoid")
 	for _, v in Hum:GetPlayingAnimationTracks() do
@@ -13294,7 +13294,7 @@ end)
 
 function getposer(arg, speaker, state)
 	local players = getPlayer(arg, speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		local char = Players[v].Character
 		local pos = char and (getRoot(char) or char:FindFirstChildWhichIsA("BasePart"))
 		pos = pos and pos.Position
@@ -13631,9 +13631,9 @@ addcmd('unboostjumppower', {'unboostjp', 'unboostjpower'}, function(args, speake
 	stopHumanMod("bjpLoop", "bjpCA", speaker, "Jump")
 end)
 
-addcmd('tools',{'gears'},function(args, speaker)
+addcmd('tools', {'gears'}, function(args, speaker)
 	local function copy(instance)
-		for i, c in pairs(instance:GetChildren()) do
+		for i, c in instance:GetChildren() do
 			if c:IsA('Tool') or c:IsA('HopperBin') then
 				c:Clone().Parent = speaker:FindFirstChildOfClass("Backpack")
 			end
@@ -13645,8 +13645,8 @@ addcmd('tools',{'gears'},function(args, speaker)
 	notify('Tools','Copied tools from ReplicatedStorage and Lighting')
 end)
 
-addcmd('notools',{'rtools','clrtools','removetools','deletetools','dtools'},function(args, speaker)
-	for _, v in pairs(speaker:FindFirstChildOfClass("Backpack"):GetDescendants()) do
+addcmd('notools', {'rtools','clrtools','removetools','deletetools','dtools'}, function(args, speaker)
+	for _, v in speaker:FindFirstChildOfClass("Backpack"):GetDescendants() do
 		if v:IsA('Tool') or v:IsA('HopperBin') then
 			v:Destroy()
 		end
@@ -13799,7 +13799,7 @@ end)
 
 addcmd('whisper',{'pm'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		task.spawn(function()
 			local plrName = Players[v].Name
 			local pmstring = getstring(2, args)
@@ -13811,7 +13811,7 @@ end)
 pmspamming = {}
 addcmd('pmspam', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		task.spawn(function()
 			local plrName = Players[v].Name
 			if FindInTable(pmspamming, plrName) then return end
@@ -13831,7 +13831,7 @@ end)
 
 addcmd('nopmspam',{'unpmspam'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		task.spawn(function()
 			for a,b in pairs(pmspamming) do
 				if b == Players[v].Name then
@@ -13975,8 +13975,8 @@ addcmd('blockhead', {}, function(args, speaker)
 end)
 
 addcmd('blockhats', {}, function(args, speaker)
-	for _, v in pairs(speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories()) do
-		for i,c in pairs(v:GetDescendants()) do
+	for _, v in speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories() do
+		for i, c in v:GetDescendants() do
 			if c:IsA("SpecialMesh") then
 				c:Destroy()
 			end
@@ -13987,7 +13987,7 @@ end)
 addcmd('blocktool', {}, function(args, speaker)
 	for _, v in speaker.Character:GetChildren() do
 		if v:IsA("Tool") or v:IsA("HopperBin") then
-			for i,c in pairs(v:GetDescendants()) do
+			for i, c in v:GetDescendants() do
 				if c:IsA("SpecialMesh") then
 					c:Destroy()
 				end
@@ -14054,7 +14054,7 @@ addcmd('carpet', {}, function(args, speaker)
 		execCmd('uncarpet')
 		wait()
 		local players = getPlayer(args[1], speaker)
-		for _, v in pairs(players) do
+		for _, v in players do
 			carpetAnim = Instance.new("Animation")
 			carpetAnim.AnimationId = "rbxassetid://282574440"
 			carpet = speaker.Character:FindFirstChildWhichIsA("Humanoid"):LoadAnimation(carpetAnim)
@@ -14074,7 +14074,7 @@ addcmd('carpet', {}, function(args, speaker)
 	end
 end)
 
-addcmd('uncarpet',{'nocarpet'},function(args, speaker)
+addcmd('uncarpet', {'nocarpet'}, function(args, speaker)
 	if carpetLoop then
 		carpetLoop:Disconnect()
 		carpetLoop = nil
@@ -14087,14 +14087,14 @@ end)
 
 addcmd('friend', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		speaker:RequestFriendship(Players[v])
 	end
 end)
 
 addcmd('unfriend', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for _, v in pairs(players) do
+	for _, v in players do
 		speaker:RevokeFriendship(Players[v])
 	end
 end)
@@ -16227,7 +16227,7 @@ addcmd('headsize', {}, function(args, speaker)
 	local sizeArg = tonumber(args[2]) or 1
 	local targetSize = (sizeArg == 1) and Vector3.new(2, 1, 1) or Vector3.new(sizeArg, sizeArg, sizeArg)
 
-	for _, v in pairs(players) do
+	for _, v in players do
 		if Players[v] ~= speaker then
 			local Head = getHead(Players[v].Character)
 			if Head and Head:IsA("BasePart") then
@@ -16244,7 +16244,7 @@ addcmd('hitbox', {}, function(args, speaker)
 	local transparency = tonumber(args[3]) or 0.4
 	local Size = sizeArg == 1 and Vector3.new(2, 2, 1) or Vector3.new(sizeArg, sizeArg, sizeArg)
 
-	for _, v in ipairs(players) do
+	for _, v in players do
 		local target = Players[v]
 		if target and target ~= speaker and target.Character then
 			local Root = getRoot(target.Character)
@@ -16422,7 +16422,7 @@ local function playerGroups()
     local seen = {}
     local groups = {}
 
-    for _, p in ipairs(players) do
+    for _, p in players do
         graph[p] = {}
     end
 
@@ -16453,7 +16453,7 @@ local function playerGroups()
         end
     end
 
-    for _, p in ipairs(players) do
+    for _, p in players do
         if not seen[p] then
             local group = {}
             dfs(p, group)
@@ -16614,7 +16614,7 @@ addcmd("scare", {"spook"}, function(args, speaker)
 	local oldpos = nil
  	local spooktime = tonumber(args[2]) or 0.5
 
-	for _, v in pairs(players) do
+	for _, v in players do
 		local root = getRoot(speaker.Character)
 		local target = Players[v]
 		local targetRoot = target and target.Character and getRoot(target.Character)
