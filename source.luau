@@ -2138,7 +2138,7 @@ end
 
 function breakVelocity(character)
 	character = character or Players.LocalPlayer.Character
-	for _, v in ipairs(character:GetDescendants()) do
+	for _, v in character:GetDescendants() do
 		if v:IsA("BasePart") then
 			v.AssemblyLinearVelocity = Vector3.zero
 			v.AssemblyAngularVelocity = Vector3.zero
@@ -9273,7 +9273,7 @@ function togglePartEsp(targetTable, suffix, isClass, args)
 
 	if not FindInTable(targetTable, query) then
 		table.insert(targetTable, query)
-		for _, v in ipairs(workspace:GetDescendants()) do
+		for _, v in workspace:GetDescendants() do
 			if v:IsA("BasePart") and matchesInstancePath(v, query, isClass) then
 				createPartEsp(v, query .. suffix)
 			end
@@ -9289,7 +9289,7 @@ function toggleInteractableEsp(spec)
 	if not FindInTable(interactableParts, spec.name) then
 		table.insert(interactableParts, spec.name)
 
-		for _, v in ipairs(workspace:GetDescendants()) do
+		for _, v in workspace:GetDescendants() do
 			if spec.matches then
 				if v:IsA("BasePart") then
 					watchPart(v, spec)
@@ -11969,7 +11969,7 @@ addcmd('toolinvisible',{'toolinvis','tinvis'},function(args, speaker)
 end)
 
 addcmd("strengthen", {}, function(args, speaker)
-	for _, child in pairs(speaker.Character:GetDescendants()) do
+	for _, child in speaker.Character:GetDescendants() do
 		if child.ClassName == "Part" then
 			if args[1] then
 				child.CustomPhysicalProperties = PhysicalProperties.new(args[1], 0.3, 0.5)
@@ -11981,7 +11981,7 @@ addcmd("strengthen", {}, function(args, speaker)
 end)
 
 addcmd("weaken", {}, function(args, speaker)
-	for _, child in pairs(speaker.Character:GetDescendants()) do
+	for _, child in speaker.Character:GetDescendants() do
 		if child.ClassName == "Part" then
 			if args[1] then
 				child.CustomPhysicalProperties = PhysicalProperties.new(-args[1], 0.3, 0.5)
@@ -11993,7 +11993,7 @@ addcmd("weaken", {}, function(args, speaker)
 end)
 
 addcmd("unweaken", {"unstrengthen"}, function(args, speaker)
-	for _, child in pairs(speaker.Character:GetDescendants()) do
+	for _, child in speaker.Character:GetDescendants() do
 		if child.ClassName == "Part" then
 			child.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.3, 0.5)
 		end
@@ -12187,7 +12187,7 @@ limbMap = {
 function removeLimbs(speaker, key)
 	local targets = limbMap[key]
 	if not targets or not speaker.Character then return end
-	for _, v in ipairs(speaker.Character:GetChildren()) do
+	for _, v in ispeaker.Character:GetChildren() do
 		if v:IsA("BasePart") and table.find(targets, v.Name) then
 			v:Destroy()
 		end
@@ -12572,7 +12572,7 @@ addcmd("team", {}, function(args, speaker)
 	local changedViaSpawn = false
 
 	if root and firetouchinterest then
-		for _, v in ipairs(workspace:GetDescendants()) do
+		for _, v in workspace:GetDescendants() do
 			if v:IsA("SpawnLocation") and v.BrickColor == team.TeamColor and v.AllowTeamChangeOnTouch then
 				firetouchinterest(v, root, 0)
 				firetouchinterest(v, root, 1)
@@ -14158,7 +14158,7 @@ end
 
 addcmd('bringpart', {}, function(args, speaker)
 	local compa = getstring(1, args):lower()
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") and matchesInstancePath(v, compa, false) then
 			v.CFrame = getRoot(speaker.Character).CFrame
 		end
@@ -14167,7 +14167,7 @@ end)
 
 addcmd('bringpartclass',{'bpc'},function(args, speaker)
 	local compa = getstring(1, args):lower()
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") and matchesInstancePath(v, compa, true) then
 			v.CFrame = getRoot(speaker.Character).CFrame
 		end
@@ -14177,7 +14177,7 @@ end)
 gotopartDelay = 0.1
 addcmd('gotopart',{'topart'},function(args, speaker)
 	local compa = getstring(1, args):lower()
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") and matchesInstancePath(v, compa, false) then
 			unsit(speaker, 0.1)
 			task.wait(gotopartDelay)
@@ -14189,7 +14189,7 @@ end)
 
 addcmd('tweengotopart',{'tgotopart','ttopart'},function(args, speaker)
 	local compa = getstring(1, args):lower()
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") and matchesInstancePath(v, compa, false) then
 			unsit(speaker, 0.1)
 			task.wait(gotopartDelay)
@@ -14201,7 +14201,7 @@ end)
 
 addcmd('gotopartclass',{'gpc'},function(args, speaker)
 	local compa = getstring(1, args):lower()
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") and matchesInstancePath(v, compa, true) then
 			unsit(speaker, 0.1)
 			task.wait(gotopartDelay)
@@ -14213,7 +14213,7 @@ end)
 
 addcmd('tweengotopartclass',{'tgpc'},function(args, speaker)
 	local compa = getstring(1, args):lower()
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") and matchesInstancePath(v, compa, true) then
 			unsit(speaker, 0.1)
 			task.wait(gotopartDelay)
@@ -14225,7 +14225,7 @@ end)
 
 addcmd('gotomodel',{'tomodel'},function(args, speaker)
  	local compa = getstring(1, args):lower()	
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("Model") and matchesInstancePath(v, compa, false) then
 			unsit(speaker, 0.1)
 			task.wait(gotopartDelay)
@@ -14237,7 +14237,7 @@ end)
 
 addcmd('tweengotomodel',{'tgotomodel','ttomodel'},function(args, speaker)
 	local compa = getstring(1, args):lower()
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("Model") and matchesInstancePath(v, compa, false) then
 			unsit(speaker, 0.1)
 			task.wait(gotopartDelay)
@@ -14264,7 +14264,7 @@ addcmd('fireclickdetectors',{'firecd','firecds'}, function(args, speaker)
 		touname = getstring(1, args):lower()
 	end
 	
-	for _, descendant in ipairs(workspace:GetDescendants()) do
+	for _, descendant in workspace:GetDescendants() do
 		if descendant:IsA("ClickDetector") then
 			if not touname or (descendant.Name:lower() == touname or descendant.Parent.Name:lower() == touname) then
 				fireclickdetector(descendant)
@@ -14282,7 +14282,7 @@ addcmd('firenearcds', {'firenearcd'}, function(args, speaker)
 	cdnradius = tonumber(args[1]) or cdnradius
 	local rootPart = speaker.Character and (getRoot(speaker.Character) or speaker.Character:FindFirstChildWhichIsA("BasePart"))
 
-	for _, descendant in ipairs(workspace:GetDescendants()) do
+	for _, descendant in workspace:GetDescendants() do
 		if descendant:IsA("ClickDetector") then
 			local parent = descendant.Parent
 			local targetPos = nil
@@ -14301,7 +14301,7 @@ addcmd('firenearcds', {'firenearcd'}, function(args, speaker)
 end)
 
 addcmd('noclickdetectorlimits',{'nocdlimits','removecdlimits'},function(args, speaker)
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("ClickDetector") then
 			v.MaxActivationDistance = math.huge
 		end
@@ -14320,7 +14320,7 @@ addcmd('touchinterests', {'touchinterest', 'firetouchinterests', 'firetouchinter
 		touname = getstring(1, args):lower()
 	end
 
-	for _, descendant in ipairs(workspace:GetDescendants()) do
+	for _, descendant in workspace:GetDescendants() do
 		if descendant:IsA("TouchTransmitter") then
 			local parent = descendant.Parent
 			if parent and parent:IsA("BasePart") then
@@ -14342,7 +14342,7 @@ addcmd('fireneartouch', {'fireneartouches'}, function(args, speaker)
 	touchradius = tonumber(args[1]) or touchradius
 	local rootPart = speaker.Character and (getRoot(speaker.Character) or speaker.Character:FindFirstChildWhichIsA("BasePart"))
 
-	for _, descendant in ipairs(workspace:GetDescendants()) do
+	for _, descendant in workspace:GetDescendants() do
 		if descendant:IsA("TouchTransmitter") then
 			local parent = descendant.Parent
 			if parent and parent:IsA("BasePart") then
@@ -14365,7 +14365,7 @@ addcmd('fireproximityprompts',{'firepp'},function(args, speaker)
 		proxiname = getstring(1, args):lower()
 	end
 	
-	for _, descendant in ipairs(workspace:GetDescendants()) do
+	for _, descendant in workspace:GetDescendants() do
 		if descendant:IsA("ProximityPrompt") then
 			if not proxiname or (descendant.Name:lower() == proxiname or descendant.Parent.Name:lower() == proxiname) then
 				fireproximityprompt(descendant)
@@ -14383,7 +14383,7 @@ addcmd('firenearpp', {'firenearpps'}, function(args, speaker)
 	proprorad = tonumber(args[1]) or proprorad
 	local rootPart = speaker.Character and (getRoot(speaker.Character) or speaker.Character:FindFirstChildWhichIsA("BasePart"))
 
-	for _, descendant in ipairs(workspace:GetDescendants()) do
+	for _, descendant in workspace:GetDescendants() do
 		if descendant:IsA("ProximityPrompt") then
 			local parent = descendant.Parent
 			if not parent then continue end
@@ -14618,7 +14618,7 @@ addcmd('unlight', {'nolight'}, function(args, speaker)
 end)
 
 addcmd('deletelighting', {'dlighting', 'removelighting'}, function(args, speaker)
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if (v:IsA("Light") and v.Name ~= "AdminLight") or v:IsA("Beam") then
 			v:Destroy()
 		end
@@ -14985,7 +14985,7 @@ addcmd('unantitouch', {'retouch'}, function(args, speaker)
 		tiantiDesc = nil
 	end
 
-	for _, v in ipairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("BasePart") and table.find(anti_touched, v) then
 			v.CanTouch = true
 		end
@@ -15255,7 +15255,7 @@ addcmd('droptools',{'droptool'},function(args, speaker)
 end)
 
 addcmd('droppabletools', {}, function(args, speaker)
-	for _, obj in pairs(speaker.Character:GetChildren()) do
+	for _, obj in speaker.Character:GetChildren() do
 		if obj:IsA("Tool") then
 			obj.CanBeDropped = true
 		end
@@ -16591,7 +16591,7 @@ addcmd("removeads", {"adblock"}, function(args, speaker)
 		end
 	end
 
-	for _, v in ipairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		checkAd(v)
 	end
 
@@ -16897,7 +16897,7 @@ function stopUnanchored(expectedMode)
 end
 
 function uaAdd(keep_watch, handler)
-	for _, desc in ipairs(workspace:GetDescendants()) do
+	for _, desc in workspace:GetDescendants() do
 		handler(desc)
 	end
 	if keep_watch then
