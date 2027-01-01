@@ -16828,20 +16828,20 @@ uaState = {
 	mode = nil,
 	conn = nil,
 	loopThread = nil,
-	parts = setmetatable({}, { __mode = "k" }),
+	movers = {},
 }
 
-badmovers = { "BodyMover", "Constraint" }
+function trackMover(mover, part)
+	uaState.movers[mover] = part
+end
 
-function clearMovers(part)
-	for _, c in part:GetChildren() do
-		for _, mv in badmovers do
-			if c:IsA(mv) then
-				c:Destroy()
-				break
-			end
+function clearTrackedMovers()
+	for mover in uaState.movers do
+		if mover and mover.Parent then
+			mover:Destroy()
 		end
 	end
+	table.clear(uaState.movers)
 end
 
 function isValidUA(part, speaker)
@@ -16861,13 +16861,11 @@ function isValidUA(part, speaker)
 end
 
 function attachBodyPos(part, targetPos)
-	clearMovers(part)
-	uaState.parts[part] = true
-
 	local bodypos = Instance.new("BodyPosition")
 	bodypos.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
 	bodypos.Position = targetPos
 	bodypos.Parent = part
+	trackMover(bodypos, part)
 	return bodypos
 end
 
@@ -16882,17 +16880,13 @@ function stopUnanchored(expectedMode)
 	end
 
 	if uaState.loopThread then
-		task.cancel(uaState.loopThread)
+		if uaState.loopThread ~= coroutine.running() then
+			task.cancel(uaState.loopThread)
+		end
 		uaState.loopThread = nil
 	end
 
-	for part in uaState.parts do
-		if part and part.Parent then
-			clearMovers(part)
-		end
-	end
-
-	uaState.parts = setmetatable({}, { __mode = "k" })
+	clearTrackedMovers()
 	uaState.mode = nil
 end
 
@@ -16918,6 +16912,7 @@ addcmd("freezeunanchored", {"freezeua"}, function(args, speaker)
 		bodygyro.CFrame = part.CFrame
 		bodygyro.MaxTorque = Vector3.new(math.huge, math.huge, math.huge)
 		bodygyro.Parent = part
+		trackMover(bodygyro, part)
 	end
 
 	uaAdd(true, freezePart)
@@ -16961,7 +16956,7 @@ addcmd("followunanchored", {"followua"}, function(args, speaker)
 	uaState.mode = "follow"
 	execCmd("simrad nonotify")
 
-	local activeMovers = setmetatable({}, { __mode = "k" })
+	local activeMovers = {}
 
 	local function followPart(part)
 		if not isValidUA(part, speaker) then return end
@@ -16988,8 +16983,8 @@ addcmd("followunanchored", {"followua"}, function(args, speaker)
 					bp.Position = pos
 				else
 					if bp and bp.Parent then bp:Destroy() end
+					uaState.movers[bp] = nil
 					activeMovers[part] = nil
-					uaState.parts[part] = nil				
 				end
 			end
 		end
