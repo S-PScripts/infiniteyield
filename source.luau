@@ -12245,23 +12245,38 @@ function backflip(speaker, bfloop)
 	local root = getRoot(speaker.Character)
 	if not (humanoid and root) then return end
 
-	local DURATION, HEIGHT, BACK = 0.7, 7, 3
+	local DURATION, HEIGHT = 0.7, 7
 
 	backflipping = task.spawn(function()
 		while root.Parent and humanoid.Health > 0 do
-			humanoid.Sit = true
-			local start = root.CFrame
+			humanoid.PlatformStand = true
+			local baseY = root.Position.Y
+			local _, yaw, _ = root.CFrame:ToEulerAnglesYXZ()
 			local time = 0
 
 			while time < DURATION and root.Parent and humanoid.Health > 0 do
-				time = math.min(time + RunService.Heartbeat:Wait(), DURATION)
+				local dt = RunService.Heartbeat:Wait()
+				time = math.min(time + dt, DURATION)
 				local alpha = time / DURATION
-				root.CFrame = start * CFrame.new(0, HEIGHT * 4 * alpha * (1 - alpha), BACK * alpha) * CFrame.Angles(math.pi * 2 * alpha, 0, 0)
+
+				local move = humanoid.MoveDirection * humanoid.WalkSpeed * dt
+				local currentPos = root.Position + move
+				local hopY = baseY + (HEIGHT * 4 * alpha * (1 - alpha))
+
+				if humanoid.MoveDirection.Magnitude > 0 then
+					local targetYaw = math.atan2(-humanoid.MoveDirection.X, -humanoid.MoveDirection.Z)
+					yaw = targetYaw
+				end
+
+				root.CFrame = CFrame.new(currentPos.X, hopY, currentPos.Z)
+					* CFrame.Angles(0, yaw, 0)
+					* CFrame.Angles(math.pi * 2 * alpha, 0, 0)
+
 				root.AssemblyLinearVelocity = Vector3.zero
 				root.AssemblyAngularVelocity = Vector3.zero
 			end
 
-			humanoid.Sit = false
+			humanoid.PlatformStand = false
 			if not bfloop then break end
 			task.wait()
 		end
@@ -12282,7 +12297,7 @@ addcmd("unloopbackflip", {"unloopbflip"}, function(args, speaker)
 		task.cancel(backflipping)
 		backflipping = nil
 		breakVelocity(speaker.Character)
-		execCmd("unsit")
+		execCmd("unstun")
 	end
 end)
 
