@@ -2099,10 +2099,10 @@ function getRoot(char)
 	return hum and hum.RootPart
 end
 
-function getTorso(plr)
-	local plr = plr or Players.LocalPlayer.Character
-	if not plr then return nil end
-	return plr:FindFirstChild("Torso") or plr:FindFirstChild("UpperTorso") or plr:FindFirstChild("LowerTorso") or plr:FindFirstChild("HumanoidRootPart")
+function getTorso(char)
+	if getRoot(char) then
+		return char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("LowerTorso") or char:FindFirstChild("HumanoidRootPart")
+	end
 end
 
 -- unused
