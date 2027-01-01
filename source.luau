@@ -4742,15 +4742,15 @@ CMDs[#CMDs + 1] = {NAME = 'mutevc [player]', DESC = 'Mutes the voice chat of a p
 CMDs[#CMDs + 1] = {NAME = 'unmutevc [player]', DESC = 'Unmutes the voice chat of a player'}
 CMDs[#CMDs + 1] = {NAME = 'phonebook / call', DESC = 'Prompts the Roblox phonebook UI to let you call your friends. Needs voice chat enabled'}
 CMDs[#CMDs + 1] = {NAME = '', DESC = ''}
-CMDs[#CMDs + 1] = {NAME = 'esp [highlight]', DESC = 'Lets you view all players and their status'}
-CMDs[#CMDs + 1] = {NAME = 'espteam [highlight]', DESC = 'ESP but teammates are green and enemies are red'}
+CMDs[#CMDs + 1] = {NAME = 'esp [highlight?]', DESC = 'Lets you view all players and their status'}
+CMDs[#CMDs + 1] = {NAME = 'espteam [highlight?]', DESC = 'ESP but teammates are green and enemies are red'}
 CMDs[#CMDs + 1] = {NAME = 'noesp / unesp / unespteam', DESC = 'Removes ESP'}
-CMDs[#CMDs + 1] = {NAME = 'chams [highlight]', DESC = 'ESP but without text in the way'}
-CMDs[#CMDs + 1] = {NAME = 'chamsteam [highlight]', DESC = 'Chams but teammates are green and enemies are red'}
+CMDs[#CMDs + 1] = {NAME = 'chams [highlight?]', DESC = 'ESP but without text in the way'}
+CMDs[#CMDs + 1] = {NAME = 'chamsteam [highlight?]', DESC = 'Chams but teammates are green and enemies are red'}
 CMDs[#CMDs + 1] = {NAME = 'nochams / unchams / unchamsteam', DESC = 'Removes chams'}
-CMDs[#CMDs + 1] = {NAME = 'locate [player] [highlight]', DESC = 'View a single player and their status'}
+CMDs[#CMDs + 1] = {NAME = 'locate [player] [highlight?]', DESC = 'View a single player and their status'}
 CMDs[#CMDs + 1] = {NAME = 'unlocate / nolocate [player]', DESC = 'Removes locate'}
-CMDs[#CMDs + 1] = {NAME = 'locchams [player] [highlight]', DESC = 'Locate but without text in the way'}
+CMDs[#CMDs + 1] = {NAME = 'locchams [player] [highlight?]', DESC = 'Locate but without text in the way'}
 CMDs[#CMDs + 1] = {NAME = 'nolocchams / unlocchams [player]', DESC = 'Removes locchams'}
 CMDs[#CMDs + 1] = {NAME = 'espcolor / ecolor [color]', DESC = 'Sets the color to be used for ESP'}
 CMDs[#CMDs + 1] = {NAME = 'highlightlimit / hllimit [number]', DESC = 'Sets maximum number of players that highlight is applied before auto-switching to BoxHandleAdornments'}
