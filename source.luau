@@ -16221,25 +16221,21 @@ end)
 
 addcmd('headsize', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players) do
+	local sizeArg = tonumber(args[2]) or 1
+	local targetSize = (sizeArg == 1) and Vector3.new(2, 1, 1) or Vector3.new(sizeArg, sizeArg, sizeArg)
+
+	for _, v in pairs(players) do
 		if Players[v] ~= speaker then
-			local sizeArg = tonumber(args[2])
-			local Size = Vector3.new(sizeArg,sizeArg,sizeArg)
 			local Head = getHead(Players[v].Character)
 			if Head and Head:IsA("BasePart") then
 				Head.CanCollide = false
-				if not args[2] or sizeArg == 1 then
-					Head.Size = Vector3.new(2,1,1)
-				else
-					Head.Size = Size
-				end
+				Head.Size = targetSize
 			end
 		end
 	end
 end)
 
 addcmd('hitbox', {}, function(args, speaker)
-	if not args[1] then return end
 	local players = getPlayer(args[1], speaker)
 	local sizeArg = tonumber(args[2]) or 1
 	local transparency = tonumber(args[3]) or 0.4
