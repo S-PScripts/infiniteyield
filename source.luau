@@ -12341,6 +12341,56 @@ addcmd("unsitwalk", {}, function(args, speaker)
 	anims.Disabled = false
 end)
 
+addcmd("resetanims", {"defaultanims"}, function(args, speaker)
+	local char = speaker.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local anims = char and char:FindFirstChild("Animate")
+	if not hum or not anims then return end
+
+	if sitWalkBackups[speaker] then
+		hum.HipHeight = sitWalkBackups[speaker].hipHeight
+		sitWalkBackups[speaker] = nil
+	end
+
+	for _, track in ipairs(hum:GetPlayingAnimationTracks()) do
+		track:Stop()
+	end
+
+	local function setAnim(folderName, animName, id)
+		local folder = anims:FindFirstChild(folderName)
+		local anim = folder and folder:FindFirstChild(animName)
+		if anim and anim:IsA("Animation") then
+			anim.AnimationId = "rbxassetid://" .. id
+		end
+	end
+
+	if r15(speaker) then
+		setAnim("idle", "Animation1", "507766666")
+		setAnim("idle", "Animation2", "507766951")
+		setAnim("walk", "WalkAnim", "507777826")
+		setAnim("run", "RunAnim", "507767714")
+		setAnim("jump", "JumpAnim", "507765000")
+		setAnim("fall", "FallAnim", "507767968")
+		setAnim("climb", "ClimbAnim", "507765644")
+		setAnim("swim", "Swim", "507784897")
+		setAnim("swimidle", "SwimIdle", "507785072")
+		setAnim("sit", "SitAnim", "507768133")
+	else
+		setAnim("idle", "Animation1", "180435571")
+		setAnim("idle", "Animation2", "180435792")
+		setAnim("walk", "WalkAnim", "180426354")
+		setAnim("run", "RunAnim", "180426354")
+		setAnim("jump", "JumpAnim", "125750702")
+		setAnim("fall", "FallAnim", "180436148")
+		setAnim("climb", "ClimbAnim", "180436334")
+		setAnim("sit", "SitAnim", "178130996")
+	end
+
+	anims.Disabled = true
+	task.wait()
+	anims.Disabled = false
+end)
+
 addcmd("nosit", {}, function(args, speaker)
 	speaker.Character:FindFirstChildWhichIsA("Humanoid"):SetStateEnabled(Enum.HumanoidStateType.Seated, false)
 end)
@@ -12353,8 +12403,6 @@ addcmd("jump", {}, function(args, speaker)
 	speaker.Character:FindFirstChildWhichIsA("Humanoid"):ChangeState(Enum.HumanoidStateType.Jumping)
 end)
 
-local infJump
-infJumpDebounce = false
 addcmd("infjump", {"infinitejump"}, function(args, speaker)
 	execCmd("uninfjump")
 	infJumpDebounce = false
@@ -12370,10 +12418,8 @@ end)
 
 addcmd("uninfjump", {"uninfinitejump", "noinfjump", "noinfinitejump"}, function(args, speaker)
 	if infJump then infJump:Disconnect() infJump = nil end
-	infJumpDebounce = false
 end)
 
-local flyjump
 addcmd("flyjump", {}, function(args, speaker)
 	execCmd("unflyjump")
 	flyjump = UserInputService.JumpRequest:Connect(function()
