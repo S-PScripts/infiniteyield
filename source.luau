@@ -6685,7 +6685,7 @@ function LoadPlugin(val,startup)
 				if v["ListName"] then
 					local newName = v.ListName
 					local cmdNames = {i,unpack(v.Aliases)}
-					for i,v in pairs(cmdNames) do
+					for _, v in pairs(cmdNames) do
 						newName = newName:gsub(v,v..cmdExt)
 					end
 					addcmdtext(newName,val,v["Description"])
@@ -6749,7 +6749,7 @@ addcmd('addalias', {}, function(args, speaker)
 	if #args < 2 then return end
 	local cmd = string.lower(args[1])
 	local alias = string.lower(args[2])
-	for i,v in pairs(cmds) do
+	for _, v in pairs(cmds) do
 		if v.NAME:lower()==cmd or FindInTable(v.ALIAS,cmd) then
 			customAlias[alias] = v
 			aliases[#aliases + 1] = {CMD = cmd, ALIAS = alias}
@@ -6767,7 +6767,7 @@ addcmd('removealias', {}, function(args, speaker)
 	if customAlias[alias] then
 		local cmd = customAlias[alias].NAME
 		customAlias[alias] = nil
-		for i = #aliases,1,-1 do
+		for i = #aliases, 1, -1 do
 			if aliases[i].ALIAS == tostring(alias) then
 				table.remove(aliases, i)
 			end
@@ -8174,7 +8174,7 @@ addcmd('showwaypoints',{'showwp','showwps'},function(args, speaker)
 	end
 
 	local pwppos
-	for _, v in pairs(pWayPoints) do
+	for i, _ in pairs(pWayPoints) do
 		pwppos = pWayPoints[i].COORD[1] 
 		if not pwppos or not pwppos.Parent then continue end
 		local view = Instance.new("BoxHandleAdornment")
