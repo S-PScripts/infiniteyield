@@ -4671,6 +4671,7 @@ addcmdinfo('uncframefly / uncfly', 'Disables cfly')
 addcmdinfo('cframeflyspeed / cflyspeed [num]', 'Sets cfly speed')
 addcmdinfo('vehiclenoclip / vnoclip', 'Turns off vehicle collision')
 addcmdinfo('vehicleclip / vclip / unvnoclip', 'Enables vehicle collision')
+addcmdinfo('togglevnoclip', 'Toggles vehiclenoclip')
 addcmdinfo('float / platform', 'Spawns a platform beneath you causing you to float')
 addcmdinfo('unfloat / noplatform', 'Removes the platform')
 addcmdinfo('togglefloat', 'Toggles float')
@@ -4754,6 +4755,8 @@ addcmdinfo('unzoom / nozoom', 'Disables zoom and restores FOV')
 addcmdinfo('firstp', 'Forces camera to go into first person')
 addcmdinfo('thirdp', 'Allows camera to go into third person')
 addcmdinfo('noclipcam / nccam', 'Allows camera to go through objects like walls')
+addcmdinfo('unnoclipcam / unnccam', 'Disables noclipcam')
+addcmdinfo('togglenoclipcam / tnccam', 'Toggles noclipcam')
 addcmdinfo('maxzoom [num]', 'Sets maximum camera zoom')
 addcmdinfo('minzoom [num]', 'Sets minimum camera zoom')
 addcmdinfo('camdistance [num]', 'Changes camera distance from your player')
@@ -6503,7 +6506,7 @@ local function clicktpFunc()
 end
 
 clickFor = false
-clickType = "bang"
+clickType = "goto"
 clickTouch = false
 IYMouse.Button1Down:Connect(function()
 	for i, v in pairs(binds) do
@@ -8728,6 +8731,10 @@ addcmd("vehicleclip", {"vclip", "unvnoclip", "unvehiclenoclip"}, function(args, 
 	vnoclipParts = {}
 end)
 
+addcmd("togglevnoclip", {}, function(args, speaker)
+	execCmd(isClipped and "vnoclip" or "vclip")
+end)
+
 floating = false
 local beganListener: RBXScriptConnection
 local endListener: RBXScriptConnection
@@ -10620,6 +10627,15 @@ end
 addcmd('noclipcam', {'nccam'}, function(args, speaker)
 	if cnoclip then return end
 	noclipcam(true, speaker)
+end)
+
+addcmd('unnoclipcam', {'unnccam', 'clipcam'}, function(args, speaker)
+	if not cnoclip then return end
+	noclipcam(false, speaker)
+end)
+
+addcmd('togglenoclipcam', {'tnccam'}, function(args, speaker)
+	execCmd(cnoclip and "clipcam" or "nccam")
 end)
 
 addcmd('maxzoom', {}, function(args, speaker)
@@ -13627,6 +13643,14 @@ addcmd('unfling',{'nofling'},function(args, speaker)
 	end
 end)
 
+addcmd('togglefling',{'tfling'},function(args, speaker)
+	if flinging then
+		execCmd('unfling')
+	else
+		execCmd('fling')
+	end
+end)
+
 addcmd("flyfling", {}, function(args, speaker)
 	execCmd("unvehiclefly\\unwalkfling")
 	task.wait()
@@ -13636,6 +13660,10 @@ end)
 
 addcmd("unflyfling", {}, function(args, speaker)
 	execCmd("unvehiclefly\\unwalkfling\\breakvelocity")
+end)
+
+addcmd("toggleflyfling", {}, function(args, speaker)
+	execCmd(flinging and "unflyfling" or "flyfling")
 end)
 
 walkflinging = nil
@@ -13690,6 +13718,10 @@ addcmd("unwalkfling", {"nowalkfling"}, function(args, speaker)
 		walkflinging = nil
 	end
 	execCmd("unnoclip nonotify")
+end)
+
+addcmd("togglewalkfling", {"twalkfling"}, function(args, speaker)
+	execCmd(walkflinging and "unwalkfling" or "walkfling")
 end)
 
 addcmd('invisfling', {}, function(args, speaker)
@@ -13765,6 +13797,10 @@ addcmd("unantifling", {}, function(args, speaker)
 		antifling:Disconnect()
 		antifling = nil
 	end
+end)
+
+addcmd("toggleantifling", {}, function(args, speaker)
+	execCmd(antifling and "unantifling" or "antifling")
 end)
 
 oofThread = nil
@@ -16376,7 +16412,7 @@ addcmd("unclickfor", {}, function(args, speaker)
 end)
 
 addcmd("clicktype", {}, function(args, speaker)
-	clickType = args[1] and args[1]:lower() or "bang"
+	clickType = args[1] and args[1]:lower() or "goto"
 	return "Assigned as " .. clickType
 end)
 
@@ -17129,21 +17165,8 @@ addcmd("untoolcircle", {"untc"}, function(args, speaker)
 	end
 end)
 
--- Other (not in addcmdinfo)
-
-addcmd('unnoclipcam', {'unnccam', 'clipcam'}, function(args, speaker)
-	if not cnoclip then return end
-	noclipcam(false, speaker)
-end)
-
-addcmd('togglenoclipcam', {'tnccam'}, function(args, speaker)
-	execCmd(cnoclip and "clipcam" or "nccam")
-end)
-
-addcmd("togglevnoclip", {}, function(args, speaker)
-	execCmd(isClipped and "vnoclip" or "vclip")
-end)
-
+pcall(function()
+if getgenv().IY_NSFW then
 addcmd("bang", {"rape"}, function(args, speaker)
 	execCmd("unbang")
 	task.wait()
@@ -17184,27 +17207,11 @@ addcmd("unbang", {"unrape"}, function(args, speaker)
 	if bang then bang:Stop() bang = nil end
 	if bangAnim then bangAnim:Destroy() bangAnim = nil end
 end)
-
-addcmd('togglefling',{'tfling'},function(args, speaker)
-	if flinging then
-		execCmd('unfling')
-	else
-		execCmd('fling')
-	end
+end
 end)
 
-addcmd("toggleflyfling", {}, function(args, speaker)
-	execCmd(flinging and "unflyfling" or "flyfling")
-end)
-
-addcmd("togglewalkfling", {"twalkfling"}, function(args, speaker)
-	execCmd(walkflinging and "unwalkfling" or "walkfling")
-end)
-
-addcmd("toggleantifling", {}, function(args, speaker)
-	execCmd(antifling and "unantifling" or "antifling")
-end)
-
+pcall(function()
+if getgenv().IY_NSFW then
 addcmd("jerk", {}, function(args, speaker)
 	execCmd("unjerk")
 	task.wait()
@@ -17274,6 +17281,8 @@ addcmd("unjerk", {}, function(args, speaker)
 	end
 
 	execCmd("stopanimations")
+end)
+end
 end)
 
 addcmd("debug", {}, function(args, speaker)
