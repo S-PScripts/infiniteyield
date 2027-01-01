@@ -9865,12 +9865,12 @@ function MFreeCam(speaker, pos)
 	fcRunning = true
 
 	fc2camera = Instance.new("Part")
-	fc2camera.Parent = workspace
 	fc2camera.CanCollide = false
 	fc2camera.Anchored = true
 	fc2camera.Transparency = 1
 	fc2camera.Name = randomString()
 	fc2camera.CFrame = pos or (getRoot(char).CFrame + Vector3.new(0, 5, 0))
+	fc2camera.Parent = workspace
 
 	local root = fc2camera
 
@@ -12287,12 +12287,12 @@ climbtruss = nil
 addcmd("climb", {"clamber"}, function(args, speaker)
 	execCmd("unclimb")
 	climbtruss = Instance.new("TrussPart")
-	climbtruss.Parent = workspace
 	climbtruss.Transparency = 0.8
 	climbtruss.Name = "climbtruss"
 	climbtruss.CanCollide = true
 	climbtruss.Anchored = true
 	climbtruss.Size = Vector3.new(0, 10, 0)
+	climbtruss.Parent = workspace
 	climbstep = RunService.RenderStepped:Connect(function()
 		if not speaker.Character or not getRoot(speaker.Character) then return end
 		climbtruss.CFrame = getRoot(speaker.Character).CFrame * CFrame.new(0, 0, -1.5)
