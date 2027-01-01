@@ -8778,7 +8778,7 @@ addcmd("antilag", {"boostfps", "lowgraphics"}, function(args, speaker)
 		end
 	end
 
-	for _, v in ipairs(Lighting:GetDescendants()) do
+	for _, v in Lighting:GetDescendants() do
 		if v:IsA("PostEffect") then
 			v.Enabled = false
 		end
@@ -10330,7 +10330,7 @@ hideable_effects = {
 }
 
 function hide_char(plrs, hide)
-    for _, v in pairs(plrs) do
+    for _, v in plrs do
         local plrvi = Players:FindFirstChild(v)
         if plrvi and plrvi.Character then
             if hide then
@@ -10340,7 +10340,7 @@ function hide_char(plrs, hide)
         				saved_states[v][inst] = nil
     				end
 				end
-                for _, descendant in pairs(plrvi.Character:GetDescendants()) do
+                for _, descendant in plrvi.Character:GetDescendants() do
                     if (descendant:IsA("BasePart") or descendant:IsA("Decal")) and descendant.Name ~= "HumanoidRootPart" then
                         if saved_states[v][descendant] == nil then
                             saved_states[v][descendant] = descendant.Transparency
@@ -10633,7 +10633,7 @@ addcmd('marble', {'ball'}, function(args, speaker)
 	marble_OriginalMaterial = ball.Material
 	marble_OriginalColor = ball.Color
 
-	for _, v in ipairs(character:GetDescendants()) do
+	for _, v in character:GetDescendants() do
 		if v:IsA("BasePart") then
 			v.CanCollide = false
 		end
@@ -11057,7 +11057,7 @@ addcmd('loopgoto', {}, function(args, speaker)
 	execCmd("unloopgoto")
 	local found_plrs = getPlayer(args[1], speaker)
 	local target_players = {}
-	for _, name in ipairs(found_plrs) do
+	for _, name in found_plrs do
 		local plr = Players:FindFirstChild(name)
 		if plr and plr ~= speaker then
 			table.insert(target_players, plr)
@@ -11112,7 +11112,7 @@ addcmd('pulsetp', {'ptp'}, function(args, speaker)
 	local found_plrs = getPlayer(args[1], speaker)
 	local seconds = tonumber(args[2]) or 1
 
-	for _, name in ipairs(found_plrs) do
+	for _, name in found_plrs do
 		local target_plr = Players:FindFirstChild(name)
 		if target_plr and target_plr ~= speaker and target_plr.Character then
 			local sRoot = getRoot(speaker.Character)
@@ -11147,7 +11147,7 @@ addcmd('vehiclenoclip',{'vnoclip'},function(args, speaker)
 	task.wait(0.1)
 	execCmd('noclip')
 
-	for _, v in pairs(vehicleModel:GetDescendants()) do
+	for _, v in vehicleModel:GetDescendants() do
 		if v:IsA("BasePart") and v.CanCollide then
 			table.insert(vnoclipParts, v)
 			v.CanCollide = false
@@ -11157,7 +11157,7 @@ end)
 
 addcmd("vehicleclip", {"vclip", "unvnoclip", "unvehiclenoclip"}, function(args, speaker)
 	execCmd("clip")
-	for _, v in pairs(vnoclipParts) do
+	for _, v in vnoclipParts do
 		if v and v.Parent then
 			v.CanCollide = true
 		end
@@ -11506,7 +11506,7 @@ addcmd('loopoof', {'loopsounds'}, function(args, speaker)
 			for _, v in Players:GetPlayers() do
 				local head = getHead(v.Character)
 				if head then
-					for _, x in ipairs(head:GetChildren()) do
+					for _, x in head:GetChildren() do
 						if x:IsA('Sound') then
 							x.Playing = true
 						end
@@ -11635,16 +11635,14 @@ end)
 
 addcmd('freezeanims', {}, function(args, speaker)
 	local Humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid") or speaker.Character:FindFirstChildOfClass("AnimationController")
-	local ActiveTracks = Humanoid:GetPlayingAnimationTracks()
-	for _, v in pairs(ActiveTracks) do
+	for _, v in Humanoid:GetPlayingAnimationTracks() do
 		v:AdjustSpeed(0)
 	end
 end)
 
 addcmd('unfreezeanims', {}, function(args, speaker)
 	local Humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid") or speaker.Character:FindFirstChildOfClass("AnimationController")
-	local ActiveTracks = Humanoid:GetPlayingAnimationTracks()
-	for _, v in pairs(ActiveTracks) do
+	for _, v in Humanoid:GetPlayingAnimationTracks() do
 		v:AdjustSpeed(1)
 	end
 end)
@@ -12371,11 +12369,11 @@ addcmd("sitwalk", {}, function(args, speaker)
 			hipHeight = hum.HipHeight,
 			anims = {}
 		}
-		for _, state in ipairs({"idle", "walk", "run", "jump"}) do
+		for _, state in {"idle", "walk", "run", "jump"} do
 			local folder = anims:FindFirstChild(state)
 			if folder then
 				sitWalkBackups[speaker].anims[state] = {}
-				for _, anim in ipairs(folder:GetChildren()) do
+				for _, anim in folder:GetChildren() do
 					if anim:IsA("Animation") then
 						sitWalkBackups[speaker].anims[state][anim.Name] = anim.AnimationId
 					end
@@ -12384,10 +12382,10 @@ addcmd("sitwalk", {}, function(args, speaker)
 		end
 	end
 
-	for _, state in ipairs({"idle", "walk", "run", "jump"}) do
+	for _, state in {"idle", "walk", "run", "jump"} do
 		local folder = anims:FindFirstChild(state)
 		if folder then
-			for _, anim in ipairs(folder:GetChildren()) do
+			for _, anim in folder:GetChildren() do
 				if anim:IsA("Animation") then
 					anim.AnimationId = sitAnim.AnimationId
 				end
@@ -12674,7 +12672,7 @@ addcmd("hug", {}, function(args, speaker)
 	local RootPart = getRoot(speaker.Character)
 	if not Humanoid or not RootPart then return end
 
-	for i, id in ipairs({"27432686", "283545583", "225975820"}) do
+	for i, id in {"27432686", "283545583", "225975820"} do
 		local anim = Instance.new("Animation")
 		anim.AnimationId = "rbxassetid://" .. id
 		hugAnims[i] = anim
@@ -12722,13 +12720,13 @@ addcmd("unhug", {}, function(args, speaker)
 		hugging = nil
 	end
 
-	for _, track in ipairs(hugTracks) do
+	for _, track in hugTracks do
 		track:Stop()
 		track:Destroy()
 	end
 	table.clear(hugTracks)
 
-	for _, anim in ipairs(hugAnims) do
+	for _, anim in hugAnims do
 		anim:Destroy()
 	end
 	table.clear(hugAnims)
@@ -15967,7 +15965,7 @@ addcmd("untoolcircle", {"untc"}, function(args, speaker)
 		tchum:UnequipTools()
 	end
 
-	for item, orig in tc_grips do
+	for item, orig in pairs(tc_grips) do
 		if item and item.Parent then
 			item.Grip = orig
 		end
