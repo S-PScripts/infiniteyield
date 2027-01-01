@@ -14804,19 +14804,20 @@ addcmd('unnilchar',{'nonilchar'},function(args, speaker)
 end)
 
 addcmd('noroot',{'removeroot','rroot'},function(args, speaker)
-	if speaker.Character ~= nil then
-		local char = speaker.Character
+	local char = speaker.Character
+	local root = getRoot(char)
+	if root then
 		char.Parent = nil
-		char.Humanoid.RootPart:Destroy()
+		root:Destroy()
 		char.Parent = workspace
 	end
 end)
 
 addcmd('replaceroot',{'replacerootpart'},function(args, speaker)
-	if speaker.Character ~= nil and getRoot(speaker.Character) then
-		local Char = speaker.Character
+	local Char = speaker.Character
+	local HRP = getRoot(Char)
+	if HRP then
 		local OldParent = Char.Parent
-		local HRP = Char and getRoot(Char)
 		local OldPos = HRP.CFrame
 		Char.Parent = game
 		local HRP1 = HRP:Clone()
