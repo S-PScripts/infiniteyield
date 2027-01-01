@@ -15760,7 +15760,7 @@ addcmd("unteleportjump", {"untpjump"}, function(args, speaker)
 end)
 
 infinitypathtool = nil
-addcmd('infpathtools',{},function(args,speaker)
+addcmd("infpathtools", {} , function(args, speaker)
     if tools(speaker) then
         execCmd("uninfpathtools")
 
@@ -15791,7 +15791,7 @@ addcmd('infpathtools',{},function(args,speaker)
     end
 end)
 
-addcmd('uninfpathtools',{},function(args,speaker)
+addcmd("uninfpathtools", {}, function(args, speaker)
 	if infinitypathtool then
     	infinitypathtool:Disconnect()
     	infinitypathtool = nil
@@ -15969,7 +15969,7 @@ addcmd("untoolcircle", {"untc"}, function(args, speaker)
 	end
 end)
 
-addcmd('spin',{},function(args, speaker)
+addcmd("spin", {}, function(args, speaker)
 	local spinSpeed = tonumber(args[1]) or 20
 	local hrp = getRoot(speaker.Character)
 	for i,v in pairs(hrp:GetChildren()) do
@@ -15984,7 +15984,7 @@ addcmd('spin',{},function(args, speaker)
 	Spin.AngularVelocity = Vector3.new(0,spinSpeed,0)
 end)
 
-addcmd('unspin',{},function(args, speaker)
+addcmd("unspin", {}, function(args, speaker)
 	for i,v in pairs(getRoot(speaker.Character):GetChildren()) do
 		if v.Name == "Spinning" then
 			v:Destroy()
@@ -16033,14 +16033,10 @@ addcmd("unloopxray", {}, function(args, speaker)
 	xray()
 end)
 
-local walltpTouch = nil
-addcmd('walltp',{},function(args, speaker)
-	local torso
-	if r15(speaker) then
-		torso = speaker.Character.UpperTorso
-	else
-		torso = speaker.Character.Torso
-	end
+walltpTouch = nil
+addcmd('walltp', {}, function(args, speaker)
+	local torso = getTorso(speaker)
+	if not torso then return end
 	local function touchedFunc(hit)
 		local Root = getRoot(speaker.Character)
 		if hit:IsA("BasePart") and hit.Position.Y > Root.Position.Y - speaker.Character:FindFirstChildWhichIsA("Humanoid").HipHeight then
@@ -16052,11 +16048,11 @@ addcmd('walltp',{},function(args, speaker)
 			end
 		end
 	end
-  execCmd("unwalltp")
+ 	execCmd("unwalltp")
 	walltpTouch = torso.Touched:Connect(touchedFunc)
 end)
 
-addcmd('unwalltp',{'nowalltp'},function(args, speaker)
+addcmd("unwalltp", {"nowalltp"}, function(args, speaker)
 	if walltpTouch then
 		walltpTouch:Disconnect()
 		walltpTouch = nil
