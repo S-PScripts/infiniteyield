@@ -13799,7 +13799,7 @@ end)
 
 addcmd('whisper',{'pm'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players)do
+	for _, v in pairs(players) do
 		task.spawn(function()
 			local plrName = Players[v].Name
 			local pmstring = getstring(2, args)
@@ -13811,7 +13811,7 @@ end)
 pmspamming = {}
 addcmd('pmspam', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players)do
+	for _, v in pairs(players) do
 		task.spawn(function()
 			local plrName = Players[v].Name
 			if FindInTable(pmspamming, plrName) then return end
@@ -13831,7 +13831,7 @@ end)
 
 addcmd('nopmspam',{'unpmspam'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players)do
+	for _, v in pairs(players) do
 		task.spawn(function()
 			for a,b in pairs(pmspamming) do
 				if b == Players[v].Name then
@@ -14054,7 +14054,7 @@ addcmd('carpet', {}, function(args, speaker)
 		execCmd('uncarpet')
 		wait()
 		local players = getPlayer(args[1], speaker)
-		for i,v in pairs(players)do
+		for _, v in pairs(players) do
 			carpetAnim = Instance.new("Animation")
 			carpetAnim.AnimationId = "rbxassetid://282574440"
 			carpet = speaker.Character:FindFirstChildWhichIsA("Humanoid"):LoadAnimation(carpetAnim)
@@ -14087,14 +14087,14 @@ end)
 
 addcmd('friend', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players)do
+	for _, v in pairs(players) do
 		speaker:RequestFriendship(Players[v])
 	end
 end)
 
 addcmd('unfriend', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players)do
+	for _, v in pairs(players) do
 		speaker:RevokeFriendship(Players[v])
 	end
 end)
@@ -14301,7 +14301,7 @@ addcmd('firenearcds', {'firenearcd'}, function(args, speaker)
 end)
 
 addcmd('noclickdetectorlimits',{'nocdlimits','removecdlimits'},function(args, speaker)
-	for i,v in ipairs(workspace:GetDescendants()) do
+	for _, v in ipairs(workspace:GetDescendants()) do
 		if v:IsA("ClickDetector") then
 			v.MaxActivationDistance = math.huge
 		end
@@ -14403,7 +14403,7 @@ addcmd('firenearpp', {'firenearpps'}, function(args, speaker)
 end)
 
 addcmd('noproximitypromptlimits',{'nopplimits','removepplimits'},function(args, speaker)
-	for i,v in pairs(workspace:GetDescendants()) do
+	for _, v in pairs(workspace:GetDescendants()) do
 		if v:IsA("ProximityPrompt") then
 			v.MaxActivationDistance = math.huge
 		end
@@ -14840,7 +14840,7 @@ addcmd('clearcharappearance',{'clearchar','clrchar'},function(args, speaker)
 end)
 
 addcmd('equiptools', {}, function(args, speaker)
-	for i,v in pairs(speaker:FindFirstChildOfClass("Backpack"):GetChildren()) do
+	for _, v in pairs(speaker:FindFirstChildOfClass("Backpack"):GetChildren()) do
 		if v:IsA("Tool") or v:IsA("HopperBin") then
 			v.Parent = speaker.Character
 		end
@@ -15093,7 +15093,7 @@ end)
 
 addcmd('nofog', {}, function(args, speaker)
 	Lighting.FogEnd = 100000
-	for i,v in pairs(Lighting:GetDescendants()) do
+	for _, v in pairs(Lighting:GetDescendants()) do
 		if v:IsA("Atmosphere") then
 			v:Destroy()
 		end
@@ -15227,9 +15227,9 @@ addcmd('drophats',{'drophat'},function(args, speaker)
 end)
 
 addcmd('deletehats',{'nohats','rhats'},function(args, speaker)
-	for i,v in next, speaker.Character:GetDescendants() do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("Accessory") then
-			for i,p in next, v:GetDescendants() do
+			for _, p in next, v:GetDescendants() do
 				if p:IsA("Weld") then
 					p:Destroy()
 				end
@@ -15241,13 +15241,13 @@ end)
 addcmd('droptools',{'droptool'},function(args, speaker)
 	local Character = speaker.Character
 	local Backpack = speaker:FindFirstChildOfClass("Backpack")
-	for i,v in pairs(Backpack:GetChildren()) do
+	for _, v in pairs(Backpack:GetChildren()) do
 		if v:IsA("Tool") then
 			v.Parent = Character
 		end
 	end
 	task.wait()
-	for i,v in pairs(Character:GetChildren()) do
+	for _, v in pairs(Character:GetChildren()) do
 		if v:IsA("Tool") then
 			v.Parent = workspace
 		end
@@ -15332,7 +15332,7 @@ addcmd('grippos', {}, function(args, speaker)
 	local gry = tonumber(args[2])
 	local grz = tonumber(args[3])
 	if not (grx and gry and grz) then return end
-	for i,v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in pairs(speaker.Character:GetDescendants()) do
 		if v:IsA("Tool") then
 			v.Parent = backpack
 			v.GripPos = Vector3.new(grx, gry, grz)
@@ -15980,7 +15980,7 @@ end)
 addcmd("spin", {}, function(args, speaker)
 	local spinSpeed = tonumber(args[1]) or 20
 	local hrp = getRoot(speaker.Character)
-	for i,v in pairs(hrp:GetChildren()) do
+	for _, v in pairs(hrp:GetChildren()) do
 		if v.Name == "Spinning" then
 			v:Destroy()
 		end
@@ -15993,7 +15993,7 @@ addcmd("spin", {}, function(args, speaker)
 end)
 
 addcmd("unspin", {}, function(args, speaker)
-	for i,v in pairs(getRoot(speaker.Character):GetChildren()) do
+	for _, v in pairs(getRoot(speaker.Character):GetChildren()) do
 		if v.Name == "Spinning" then
 			v:Destroy()
 		end
@@ -16495,7 +16495,7 @@ end)
 
 addcmd('clearnilinstances',{'nonilinstances','cni'},function(args, speaker)
 	if getnilinstances then
-		for i,v in pairs(getnilinstances()) do
+		for _, v in pairs(getnilinstances()) do
 			v:Destroy()
 		end
 	else
