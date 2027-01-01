@@ -4112,7 +4112,7 @@ SaveChatlogs.MouseButton1Down:Connect(function()
 end)
 
 if isLegacyChat then
-	for _, plr in pairs(Players:GetPlayers()) do
+	for _, plr in Players:GetPlayers() do
 		ChatLog(plr)
 	end
 end
@@ -5586,7 +5586,7 @@ end
 local GetClosestPlayerFromCursor = function()
 	local found = nil
 	local ClosestDistance = math.huge
-	for i, v in pairs(Players:GetPlayers()) do
+	for i, v in Players:GetPlayers() do
 		if v ~= Players.LocalPlayer and v.Character and v.Character:FindFirstChildWhichIsA("Humanoid") then
 			for k, x in pairs(v.Character:GetChildren()) do
 				if string.find(x.Name, "Torso") then
@@ -5606,7 +5606,7 @@ SpecialPlayerCases = {
 	["all"] = function(speaker) return Players:GetPlayers() end,
 	["others"] = function(speaker)
 		local plrs = {}
-		for i, v in pairs(Players:GetPlayers()) do
+		for i, v in Players:GetPlayers() do
 			if v ~= speaker then
 				table.insert(plrs,v)
 			end
@@ -5635,7 +5635,7 @@ SpecialPlayerCases = {
 	["%%(.+)"] = function(speaker,args)
 		local returns = {}
 		local team = args[1]
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr.Team and string.sub(string.lower(plr.Team.Name),1,#team) == string.lower(team) then
 				table.insert(returns,plr)
 			end
@@ -5645,7 +5645,7 @@ SpecialPlayerCases = {
 	["allies"] = function(speaker)
 		local returns = {}
 		local team = speaker.Team
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr.Team == team then
 				table.insert(returns,plr)
 			end
@@ -5655,7 +5655,7 @@ SpecialPlayerCases = {
 	["enemies"] = function(speaker)
 		local returns = {}
 		local team = speaker.Team
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr.Team ~= team then
 				table.insert(returns,plr)
 			end
@@ -5665,7 +5665,7 @@ SpecialPlayerCases = {
 	["team"] = function(speaker)
 		local returns = {}
 		local team = speaker.Team
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr.Team == team then
 				table.insert(returns,plr)
 			end
@@ -5675,7 +5675,7 @@ SpecialPlayerCases = {
 	["nonteam"] = function(speaker)
 		local returns = {}
 		local team = speaker.Team
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr.Team ~= team then
 				table.insert(returns,plr)
 			end
@@ -5684,7 +5684,7 @@ SpecialPlayerCases = {
 	end,
 	["friends"] = function(speaker,args)
 		local returns = {}
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr:IsFriendsWith(speaker.UserId) and plr ~= speaker then
 				table.insert(returns,plr)
 			end
@@ -5693,7 +5693,7 @@ SpecialPlayerCases = {
 	end,
 	["nonfriends"] = function(speaker,args)
 		local returns = {}
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if not plr:IsFriendsWith(speaker.UserId) and plr ~= speaker then
 				table.insert(returns,plr)
 			end
@@ -5702,7 +5702,7 @@ SpecialPlayerCases = {
 	end,
 	["bacons"] = function(speaker,args)
 		local returns = {}
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr.Character and (plr.Character:FindFirstChild('Pal Hair') or plr.Character:FindFirstChild('Kate Hair')) then
 				table.insert(returns,plr)
 			end
@@ -5713,7 +5713,7 @@ SpecialPlayerCases = {
 		local returns = {}
 		local age = tonumber(args[1])
 		if not age then return end
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr.AccountAge <= age then
 				table.insert(returns,plr)
 			end
@@ -5755,7 +5755,7 @@ SpecialPlayerCases = {
 	["group(%d+)"] = function(speaker,args)
 		local returns = {}
 		local groupID = tonumber(args[1])
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr:IsInGroup(groupID) then  
 				table.insert(returns,plr)
 			end
@@ -5764,7 +5764,7 @@ SpecialPlayerCases = {
 	end,
 	["alive"] = function(speaker,args)
 		local returns = {}
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr.Character and plr.Character:FindFirstChildWhichIsA("Humanoid") and plr.Character:FindFirstChildWhichIsA("Humanoid").Health > 0 then
 				table.insert(returns,plr)
 			end
@@ -5773,7 +5773,7 @@ SpecialPlayerCases = {
 	end,
 	["dead"] = function(speaker,args)
 		local returns = {}
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if (not plr.Character or not plr.Character:FindFirstChildWhichIsA("Humanoid")) or plr.Character:FindFirstChildWhichIsA("Humanoid").Health <= 0 then
 				table.insert(returns,plr)
 			end
@@ -5785,7 +5785,7 @@ SpecialPlayerCases = {
 		local radius = tonumber(args[1])
 		local speakerChar = speaker.Character
 		if not speakerChar or not getRoot(speakerChar) then return end
-		for _,plr in pairs(Players:GetPlayers()) do
+		for _,plr in Players:GetPlayers() do
 			if plr.Character and getRoot(plr.Character) then
 				local magnitude = (getRoot(plr.Character).Position-getRoot(speakerChar).Position).magnitude
 				if magnitude <= radius then table.insert(returns,plr) end
@@ -5839,7 +5839,7 @@ end
 
 function getPlayersByName(Name)
 	local Name,Len,Found = string.lower(Name),#Name,{}
-	for _, v in pairs(Players:GetPlayers()) do
+	for _, v in Players:GetPlayers() do
 		if Name:sub(0,1) == '@' then
 			if string.sub(string.lower(v.Name),1,Len-1) == Name:sub(2) then
 				table.insert(Found,v)
@@ -11503,7 +11503,7 @@ addcmd('loopoof', {'loopsounds'}, function(args, speaker)
 
 	oofThread = task.spawn(function()
 		while true do
-			for _, v in ipairs(Players:GetPlayers()) do
+			for _, v in Players:GetPlayers() do
 				local head = getHead(v.Character)
 				if head then
 					for _, x in ipairs(head:GetChildren()) do
@@ -12187,7 +12187,7 @@ limbMap = {
 function removeLimbs(speaker, key)
 	local targets = limbMap[key]
 	if not targets or not speaker.Character then return end
-	for _, v in ispeaker.Character:GetChildren() do
+	for _, v in speaker.Character:GetChildren() do
 		if v:IsA("BasePart") and table.find(targets, v.Name) then
 			v:Destroy()
 		end
@@ -12258,7 +12258,7 @@ addcmd("lay", {"laydown"}, function(args, speaker)
 	humanoid.Sit = true
 	task.wait(0.1)
 	getRoot(speaker.Character).CFrame = getRoot(speaker.Character).CFrame * CFrame.Angles(math.pi * 0.5, 0, 0)
-	for _, v in ipairs(humanoid:GetPlayingAnimationTracks()) do
+	for _, v in humanoid:GetPlayingAnimationTracks() do
 		v:Stop()
 	end
 end)
@@ -12446,7 +12446,7 @@ addcmd("resetanimations", {"resetanims", "defaultanimations", "defaultanims"}, f
 		sitWalkBackups[speaker] = nil
 	end
 
-	for _, track in ipairs(hum:GetPlayingAnimationTracks()) do
+	for _, track in hum:GetPlayingAnimationTracks() do
 		track:Stop()
 	end
 
@@ -12557,7 +12557,7 @@ addcmd("team", {}, function(args, speaker)
 
 	local team = nil
 	local query = teamName:lower()
-	for _, v in ipairs(Teams:GetChildren()) do
+	for _, v in Teams:GetChildren() do
 		if v:IsA("Team") and v.Name:lower():find(query, 1, true) then
 			team = v
 			break
@@ -12692,7 +12692,7 @@ addcmd("hug", {}, function(args, speaker)
 
 		while hugTracks[1] and speaker.Character and speaker.Character.Parent do
 			local near = false
-			for _, plr in ipairs(Players:GetPlayers()) do
+			for _, plr in Players:GetPlayers() do
 				if plr == speaker then continue end
 				local pRoot = plr.Character and getRoot(plr.Character)
 				if pRoot and (pRoot.Position - RootPart.Position).Magnitude <= 3 then
@@ -12900,7 +12900,7 @@ addcmd('refreshanimations', {'refreshanimation', 'refreshanims', 'refreshanim'},
 	local animate = char:FindFirstChild("Animate")
 
 	animate.Disabled = true
-	for _, v in ipairs(hum:GetPlayingAnimationTracks()) do
+	for _, v in hum:GetPlayingAnimationTracks() do
 		v:Stop()
 	end
 	animate.Disabled = false
@@ -12919,7 +12919,7 @@ end)
 addcmd('loopanimation', {'loopanim'},function(args, speaker)
 	local Char = speaker.Character
 	local Human = Char and Char:FindFirstChildWhichIsA("Humanoid")
-	for _, v in ipairs(Human.GetPlayingAnimationTracks(Human)) do
+	for _, v in Hum:GetPlayingAnimationTracks() do
 		v.Looped = true
 	end
 end)
@@ -14484,7 +14484,7 @@ function grabtools(speaker, new)
 		return
 	end
 
-	for _, child in ipairs(workspace:GetChildren()) do
+	for _, child in workspace:GetChildren() do
 		if child:IsA("BackpackItem") and child:FindFirstChild("Handle") then
 			humanoid:EquipTool(child)
 		end
@@ -14530,7 +14530,7 @@ addcmd('removespecifictool', {}, function(args, speaker)
 
 	local function watch_can(container)
 		if not container then return end
-		for _, item in ipairs(container:GetChildren()) do
+		for _, item in container:GetChildren() do
 			check_dest(item)
 		end
 		table.insert(rstoolconns, container.ChildAdded:Connect(check_dest))
@@ -14630,14 +14630,16 @@ addcmd('copytools', {}, function(args, speaker)
 	if not backpack then return end
 
 	local players = getPlayer(args[1], speaker)
-	for _, player in ipairs(players) do
-		local target = Players:FindFirstChild(player)
+	for _, playerName in players do
+		local target = Players:FindFirstChild(playerName)
 		if target then
 			local containers = {target:FindFirstChildOfClass("Backpack"), target.Character}
-			for _, container in ipairs(containers) do
-				for _, item in ipairs(container:GetChildren()) do
-					if item:IsA("BackpackItem") then
-						item:Clone().Parent = backpack
+			for _, container in pairs(containers) do
+				if container then
+					for _, item in container:GetChildren() do
+						if item:IsA("BackpackItem") then
+							item:Clone().Parent = backpack
+						end
 					end
 				end
 			end
@@ -14752,13 +14754,13 @@ addcmd('clearhats',{'cleanhats'},function(args, speaker)
 		local Old = getRoot(character).CFrame
 		local Hats = {}
 
-		for _, child in ipairs(workspace:GetChildren()) do
+		for _, child in workspace:GetChildren() do
 			if child:IsA("Accessory") then
 				table.insert(Hats, child)
 			end
 		end
 
-		for _, accessory in ipairs(humanoid:GetAccessories()) do
+		for _, accessory in humanoid:GetAccessories() do
 			accessory:Destroy()
 		end
 
@@ -14857,7 +14859,7 @@ function getCharacterAndBackpackTools(player)
 	local bp = player:FindFirstChildOfClass("Backpack")
 
 	if bp then
-		for _, item in ipairs(bp:GetChildren()) do
+		for _, item in bp:GetChildren() do
 			if item:IsA("Tool") then
 				table.insert(found, item)
 			end
@@ -14865,7 +14867,7 @@ function getCharacterAndBackpackTools(player)
 	end
 
 	if char then
-		for _, item in ipairs(char:GetChildren()) do
+		for _, item in char:GetChildren() do
 			if item:IsA("Tool") then
 				table.insert(found, item)
 			end
@@ -15635,7 +15637,7 @@ end)
 addcmd("antifling", {}, function(args, speaker)
 	execCmd("unantifling")
 	antifling = RunService.Stepped:Connect(function()
-		for _, player in pairs(Players:GetPlayers()) do
+		for _, player in Players:GetPlayers() do
 			if player ~= speaker and player.Character then
 				for _, v in pairs(player.Character:GetDescendants()) do
 					if v:IsA("BasePart") then
@@ -16329,7 +16331,7 @@ addcmd("rolewatch", {}, function(args, speaker)
 		RolewatchData.Role = roleName
 		notify("Rolewatch", "Watching Group ID \"" .. tostring(groupId) .. "\" for Role \"" .. roleName .. "\"")
 		
-		for _, player in pairs(Players:GetPlayers()) do
+		for _, player in Players:GetPlayers() do
 			task.spawn(checkRolewatch, player)
 		end
 	end
@@ -16390,7 +16392,7 @@ addcmd("staffwatch", {}, function(args, speaker)
 		end
 	end)
 	
-	for _, player in pairs(Players:GetPlayers()) do
+	for _, player in Players:GetPlayers() do
 		if player ~= Players.LocalPlayer then
 			local result = getStaffRole(player)
 			if result.Staff then
@@ -16848,7 +16850,7 @@ function isValidUA(part, speaker)
 	if not part:IsA("BasePart") or part.Anchored then
 		return false
 	end
-	for _, p in ipairs(Players:GetPlayers()) do
+	for _, p in Players:GetPlayers() do
 		if p.Character and part:IsDescendantOf(p.Character) then
 			return false
 		end
@@ -17440,7 +17442,7 @@ if not isLegacyChat then
 	end)
 end
 
-for _, plr in pairs(Players:GetPlayers()) do
+for _, plr in Players:GetPlayers() do
 	pcall(function()
 		plr.CharacterAdded:Connect(function() eventEditor.FireEvent("OnSpawn", tostring(plr)) hookCharEvents(plr) end)
 		hookCharEvents(plr)
