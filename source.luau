@@ -12915,7 +12915,7 @@ end)
 
 addcmd('loopanimation', {'loopanim'},function(args, speaker)
 	local Char = speaker.Character
-	local Human = Char and Char.FindFirstChildWhichIsA(Char, "Humanoid")
+	local Human = Char and Char:FindFirstChildWhichIsA("Humanoid")
 	for _, v in ipairs(Human.GetPlayingAnimationTracks(Human)) do
 		v.Looped = true
 	end
