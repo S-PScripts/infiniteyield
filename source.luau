@@ -6741,7 +6741,7 @@ Players.LocalPlayer.OnTeleport:Connect(function(State)
 	end
 end)
 
-addcmd('addalias',{},function(args, speaker)
+addcmd('addalias', {}, function(args, speaker)
 	if #args < 2 then return end
 	local cmd = string.lower(args[1])
 	local alias = string.lower(args[2])
@@ -6757,7 +6757,7 @@ addcmd('addalias',{},function(args, speaker)
 	end
 end)
 
-addcmd('removealias',{},function(args, speaker)
+addcmd('removealias', {}, function(args, speaker)
 	if #args < 1 then return end
 	local alias = string.lower(args[1])
 	if customAlias[alias] then
@@ -6774,7 +6774,7 @@ addcmd('removealias',{},function(args, speaker)
 	end
 end)
 
-addcmd('clraliases',{},function(args, speaker)
+addcmd('clraliases', {}, function(args, speaker)
 	customAlias = {}
 	aliases = {}
 	notify('Aliases Modified','Removed all aliases')
@@ -7693,7 +7693,7 @@ function mobilefly(speaker, vfly, flymode)
 	end)
 end
 
-addcmd('fly',{},function(args, speaker)
+addcmd('fly', {}, function(args, speaker)
 	if args[1] and isNumber(args[1]) then
 		iyflyspeed = tonumber(args[1])
 	end
@@ -7713,7 +7713,7 @@ addcmd('flyspeed',{'flysp'},function(args, speaker)
 	end
 end)
 
-addcmd('togglefly',{},function(args, speaker)
+addcmd('togglefly', {}, function(args, speaker)
 	if FLYING then
 		if not IsOnMobile then NOFLY() else unmobilefly(speaker) end
 	else
@@ -7769,7 +7769,7 @@ addcmd('vflyspeed',{'vflysp','vehicleflyspeed','vehicleflysp'},function(args, sp
 	end
 end)
 
-addcmd('togglevfly',{},function(args, speaker)
+addcmd('togglevfly', {}, function(args, speaker)
 	if FLYING then
 		if not IsOnMobile then NOFLY() else unmobilefly(speaker) end
 	else
@@ -7950,7 +7950,7 @@ addcmd('unfloat',{'nofloat','unplatform','noplatform'},function(args, speaker)
 	end
 end)
 
-addcmd('togglefloat',{},function(args, speaker)
+addcmd('togglefloat', {}, function(args, speaker)
 	if floating then
 		execCmd('unfloat')
 	else
@@ -8415,7 +8415,7 @@ function coreguiupd(upw, ttdt)
 	end
 end
 
-addcmd('enable',{},function(args, speaker)
+addcmd('enable', {}, function(args, speaker)
 	local input = args[1] and args[1]:lower()
 	if input then
 		coreguiupd(input, true)
@@ -8424,7 +8424,7 @@ addcmd('enable',{},function(args, speaker)
 	end
 end)
 
-addcmd('disable',{},function(args, speaker)
+addcmd('disable', {}, function(args, speaker)
 	local input = args[1] and args[1]:lower()
 	if input then
 		coreguiupd(input, false)
@@ -8434,7 +8434,7 @@ addcmd('disable',{},function(args, speaker)
 end)
 
 local invisGUIS = {}
-addcmd('showguis',{},function(args, speaker)
+addcmd('showguis', {}, function(args, speaker)
 	for i,v in pairs(PlayerGui:GetDescendants()) do
 		if (v:IsA("Frame") or v:IsA("ImageLabel") or v:IsA("ScrollingFrame")) and not v.Visible then
 			v.Visible = true
@@ -8445,7 +8445,7 @@ addcmd('showguis',{},function(args, speaker)
 	end
 end)
 
-addcmd('unshowguis',{},function(args, speaker)
+addcmd('unshowguis', {}, function(args, speaker)
 	for i,v in pairs(invisGUIS) do
 		v.Visible = false
 	end
@@ -8453,7 +8453,7 @@ addcmd('unshowguis',{},function(args, speaker)
 end)
 
 local hiddenGUIS = {}
-addcmd('hideguis',{},function(args, speaker)
+addcmd('hideguis', {}, function(args, speaker)
 	for i,v in pairs(PlayerGui:GetDescendants()) do
 		if (v:IsA("Frame") or v:IsA("ImageLabel") or v:IsA("ScrollingFrame")) and v.Visible then
 			v.Visible = false
@@ -8464,7 +8464,7 @@ addcmd('hideguis',{},function(args, speaker)
 	end
 end)
 
-addcmd('unhideguis',{},function(args, speaker)
+addcmd('unhideguis', {}, function(args, speaker)
 	for i,v in pairs(hiddenGUIS) do
 		v.Visible = true
 	end
@@ -8483,7 +8483,7 @@ function deleteGuisAtPos()
 end
 
 local deleteGuiInput
-addcmd('guidelete',{},function(args, speaker)
+addcmd('guidelete', {}, function(args, speaker)
   execCmd("unguidelete nonotify")
 	deleteGuiInput = UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)
 		if not gameProcessedEvent then
@@ -8504,7 +8504,7 @@ addcmd('unguidelete',{'noguidelete'},function(args, speaker)
 end)
 
 local wasStayOpen = StayOpen
-addcmd('hideiy',{},function(args, speaker)
+addcmd('hideiy', {}, function(args, speaker)
 	isHidden = true
 	wasStayOpen = StayOpen
 	if StayOpen == true then
@@ -8835,7 +8835,7 @@ addcmd("removefpscap", {"unfpscap"}, function(args, speaker)
 	end
 end)
 
-addcmd('notify',{},function(args, speaker)
+addcmd('notify', {}, function(args, speaker)
 	notify(getstring(1, args))
 end)
 
@@ -10092,7 +10092,7 @@ addcmd("unzoom", {"nozoom"}, function(args, speaker)
 	currentFOV = nil
 end)
 
-addcmd('fov',{},function(args, speaker)
+addcmd('fov', {}, function(args, speaker)
 	local fov = args[1] or 70
 	if isNumber(fov) then
 		workspace.CurrentCamera.FieldOfView = tonumber(fov)
@@ -10101,7 +10101,7 @@ end)
 
 local preMaxZoom = Players.LocalPlayer.CameraMaxZoomDistance
 local preMinZoom = Players.LocalPlayer.CameraMinZoomDistance
-addcmd('lookat',{},function(args, speaker)
+addcmd('lookat', {}, function(args, speaker)
 	if speaker.CameraMaxZoomDistance ~= 0.5 then
 		preMaxZoom = speaker.CameraMaxZoomDistance
 		preMinZoom = speaker.CameraMinZoomDistance
@@ -10144,11 +10144,11 @@ addcmd("enableshiftlock", {"enablesl", "shiftlock"}, function(args, speaker)
 	notify("Shiftlock", "Shift lock should now be available")
 end)
 
-addcmd('firstp',{},function(args, speaker)
+addcmd('firstp', {}, function(args, speaker)
 	speaker.CameraMode = "LockFirstPerson"
 end)
 
-addcmd('thirdp',{},function(args, speaker)
+addcmd('thirdp', {}, function(args, speaker)
 	speaker.CameraMode = "Classic"
 end)
 
@@ -10188,21 +10188,21 @@ addcmd('togglenoclipcam', {'tnccam'}, function(args, speaker)
 	execCmd(cnoclip and "clipcam" or "nccam")
 end)
 
-addcmd('maxzoom',{},function(args, speaker)
+addcmd('maxzoom', {}, function(args, speaker)
 	local mz = args[1]
 	if isNumber(mz) then
 		speaker.CameraMaxZoomDistance = tonumber(mz)
 	end
 end)
 
-addcmd('minzoom',{},function(args, speaker)
+addcmd('minzoom', {}, function(args, speaker)
 	local mz = args[1]
 	if isNumber(mz) then
 		speaker.CameraMinZoomDistance = tonumber(mz)
 	end
 end)
 
-addcmd('camdistance',{},function(args, speaker)
+addcmd('camdistance', {}, function(args, speaker)
 	if not isNumber(args[1]) then return end
 	local camNum = tonumber(args[1])
 
@@ -10771,7 +10771,7 @@ addcmd('marblevis', {'vismarble'}, function(args, speaker)
 	notify("Marble Visuals", "Visibility: " .. tostring(marbvis))
 end)
 
-addcmd('age',{},function(args, speaker)
+addcmd('age', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local ages = {}
 	for i,v in pairs(players) do
@@ -10781,7 +10781,7 @@ addcmd('age',{},function(args, speaker)
 	notify('Account Age',table.concat(ages, ',\n'))
 end)
 
-addcmd('chatage',{},function(args, speaker)
+addcmd('chatage', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local ages = {}
 	for i,v in pairs(players) do
@@ -10905,7 +10905,7 @@ addcmd('copyappearanceid',{'caid'},function(args, speaker)
 	end
 end)
 
-addcmd('agecheck',{},function(args, speaker)
+addcmd('agecheck', {}, function(args, speaker)
 	local plr = getPlayer(args[1], speaker)[1]
 	local target = plr and Players:FindFirstChild(plr)	
 	if target then
@@ -10927,11 +10927,11 @@ addcmd('plrhealth', {'phealth', 'health'}, function(args, speaker)
 	end
 end)
 
-addcmd('norender',{},function(args, speaker)
+addcmd('norender', {}, function(args, speaker)
 	RunService:Set3dRenderingEnabled(false)
 end)
 
-addcmd('render',{},function(args, speaker)
+addcmd('render', {}, function(args, speaker)
 	RunService:Set3dRenderingEnabled(true)
 end)
 
@@ -11593,7 +11593,7 @@ addcmd('unloopkillsounds',{'unlksounds'},function(args, speaker)
 	end
 end)
 
-addcmd('stopsounds',{},function(args, speaker)
+addcmd('stopsounds', {}, function(args, speaker)
 	check_nrf()
 	for _, sound in next, game:GetDescendants() do
 		if sound:IsA("Sound") then
@@ -11602,7 +11602,7 @@ addcmd('stopsounds',{},function(args, speaker)
 	end
 end)
 
-addcmd('pausesounds',{},function(args, speaker)
+addcmd('pausesounds', {}, function(args, speaker)
 	check_nrf()
 	for _, sound in next, game:GetDescendants() do
 		if sound:IsA("Sound") then
@@ -11611,7 +11611,7 @@ addcmd('pausesounds',{},function(args, speaker)
 	end
 end)
 
-addcmd('playsounds',{},function(args, speaker)
+addcmd('playsounds', {}, function(args, speaker)
 	check_nrf()
 	for _, sound in next, game:GetDescendants() do
 		if sound:IsA("Sound") then
@@ -11629,7 +11629,7 @@ addcmd("reset", {}, function(args, speaker)
 	end
 end)
 
-addcmd('freezeanims',{},function(args, speaker)
+addcmd('freezeanims', {}, function(args, speaker)
 	local Humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid") or speaker.Character:FindFirstChildOfClass("AnimationController")
 	local ActiveTracks = Humanoid:GetPlayingAnimationTracks()
 	for _, v in pairs(ActiveTracks) do
@@ -11637,7 +11637,7 @@ addcmd('freezeanims',{},function(args, speaker)
 	end
 end)
 
-addcmd('unfreezeanims',{},function(args, speaker)
+addcmd('unfreezeanims', {}, function(args, speaker)
 	local Humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid") or speaker.Character:FindFirstChildOfClass("AnimationController")
 	local ActiveTracks = Humanoid:GetPlayingAnimationTracks()
 	for _, v in pairs(ActiveTracks) do
@@ -12225,7 +12225,7 @@ addcmd("rehead", {"unheadless"}, function(args, speaker)
     makeheadless(speaker, false)
 end)
 
-addcmd('naked',{},function(args, speaker)
+addcmd('naked', {}, function(args, speaker)
 	for i,v in pairs(speaker.Character:GetDescendants()) do
 		if v:IsA("Clothing") or v:IsA("ShirtGraphic") then
 			v:Destroy()
@@ -12641,7 +12641,7 @@ addcmd('unspasm', {'nospasm'}, function(args, speaker)
 	end
 end)
 
-addcmd('headthrow',{},function(args, speaker)
+addcmd('headthrow', {}, function(args, speaker)
 	if not r15(speaker) then
 		local AnimationId = "35154961"
 		local Anim = Instance.new("Animation")
@@ -12801,15 +12801,15 @@ addcmd("emote", {"em"}, function(args, speaker)
     end
 end)
 
-addcmd('noanim',{},function(args, speaker)
+addcmd('noanim', {}, function(args, speaker)
 	speaker.Character.Animate.Disabled = true
 end)
 
-addcmd('reanim',{},function(args, speaker)
+addcmd('reanim', {}, function(args, speaker)
 	speaker.Character.Animate.Disabled = false
 end)
 
-addcmd('animspeed',{},function(args, speaker)
+addcmd('animspeed', {}, function(args, speaker)
 	local Char = speaker.Character
 	local Hum = Char:FindFirstChildOfClass("AnimationController") or Char:FindFirstChildWhichIsA("Humanoid")
 
@@ -13666,7 +13666,7 @@ addcmd("console", {}, function(args, speaker)
 	StarterGui:SetCore("DevConsoleVisible", true)
 end)
 
-addcmd('oldconsole',{},function(args, speaker)
+addcmd('oldconsole', {}, function(args, speaker)
 	-- Thanks wally!!
 	notify("Loading",'Hold on a sec')
 	local _, str = pcall(function()
@@ -13762,11 +13762,11 @@ addcmd('chat',{'say'},function(args, speaker)
 end)
 
 parroting = false
-addcmd('parrot',{},function(args, speaker)
+addcmd('parrot', {}, function(args, speaker)
 	parroting = true
 end)
 
-addcmd('unparrot',{},function(args, speaker)
+addcmd('unparrot', {}, function(args, speaker)
 	parroting = false
 end)
 
@@ -13778,7 +13778,7 @@ end)
 
 spamming = false
 spamspeed = 1
-addcmd('spam',{},function(args, speaker)
+addcmd('spam', {}, function(args, speaker)
 	spamming = true
 	local spamstring = getstring(1, args)
 	repeat wait(spamspeed)
@@ -13802,7 +13802,7 @@ addcmd('whisper',{'pm'},function(args, speaker)
 end)
 
 pmspamming = {}
-addcmd('pmspam',{},function(args, speaker)
+addcmd('pmspam', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	for i,v in pairs(players)do
 		task.spawn(function()
@@ -13835,14 +13835,14 @@ addcmd('nopmspam',{'unpmspam'},function(args, speaker)
 	end
 end)
 
-addcmd('spamspeed',{},function(args, speaker)
+addcmd('spamspeed', {}, function(args, speaker)
 	local speed = args[1] or 1
 	if isNumber(speed) then
 		spamspeed = speed
 	end
 end)
 
-addcmd('bubblechat',{},function(args, speaker)
+addcmd('bubblechat', {}, function(args, speaker)
 	if isLegacyChat then
 		ChatService.BubbleChatEnabled = true
 	else
@@ -13963,11 +13963,11 @@ addcmd("undarkchat", {"nodarkchat"}, function(args, speaker)
 	end
 end)
 
-addcmd('blockhead',{},function(args, speaker)
+addcmd('blockhead', {}, function(args, speaker)
 	speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
 end)
 
-addcmd('blockhats',{},function(args, speaker)
+addcmd('blockhats', {}, function(args, speaker)
 	for _,v in pairs(speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories()) do
 		for i,c in pairs(v:GetDescendants()) do
 			if c:IsA("SpecialMesh") then
@@ -13977,7 +13977,7 @@ addcmd('blockhats',{},function(args, speaker)
 	end
 end)
 
-addcmd('blocktool',{},function(args, speaker)
+addcmd('blocktool', {}, function(args, speaker)
 	for _,v in pairs(speaker.Character:GetChildren()) do
 		if v:IsA("Tool") or v:IsA("HopperBin") then
 			for i,c in pairs(v:GetDescendants()) do
@@ -13989,7 +13989,7 @@ addcmd('blocktool',{},function(args, speaker)
 	end
 end)
 
-addcmd('creeper',{},function(args, speaker)
+addcmd('creeper', {}, function(args, speaker)
 	if r15(speaker) then
 		speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
 		speaker.Character.LeftUpperArm:Destroy()
@@ -14042,7 +14042,7 @@ addcmd("unbang", {"unrape"}, function(args, speaker)
 	end
 end)
 
-addcmd('carpet',{},function(args, speaker)
+addcmd('carpet', {}, function(args, speaker)
 	if not r15(speaker) then
 		execCmd('uncarpet')
 		wait()
@@ -14078,14 +14078,14 @@ addcmd('uncarpet',{'nocarpet'},function(args, speaker)
 	end
 end)
 
-addcmd('friend',{},function(args, speaker)
+addcmd('friend', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	for i,v in pairs(players)do
 		speaker:RequestFriendship(Players[v])
 	end
 end)
 
-addcmd('unfriend',{},function(args, speaker)
+addcmd('unfriend', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	for i,v in pairs(players)do
 		speaker:RevokeFriendship(Players[v])
@@ -14149,7 +14149,7 @@ function matchesInstancePath(inst: Instance, query: string, useClass: boolean?):
 	return false
 end
 
-addcmd('bringpart',{},function(args, speaker)
+addcmd('bringpart', {}, function(args, speaker)
 	local compa = getstring(1, args):lower()
 	for _, v in ipairs(workspace:GetDescendants()) do
 		if v:IsA("BasePart") and matchesInstancePath(v, compa, false) then
@@ -14240,7 +14240,7 @@ addcmd('tweengotomodel',{'tgotomodel','ttomodel'},function(args, speaker)
 	end
 end)
 
-addcmd('gotopartdelay',{},function(args, speaker)
+addcmd('gotopartdelay', {}, function(args, speaker)
 	local gtpDelay = args[1] or 0.1
 	if isNumber(gtpDelay) then
 		gotopartDelay = tonumber(gtpDelay)
@@ -14791,7 +14791,7 @@ addcmd('split', {'halve'}, function(args, speaker)
 	end
 end)
 
-addcmd('nilchar',{},function(args, speaker)
+addcmd('nilchar', {}, function(args, speaker)
 	if speaker.Character ~= nil then
 		speaker.Character.Parent = nil
 	end
@@ -14831,7 +14831,7 @@ addcmd('clearcharappearance',{'clearchar','clrchar'},function(args, speaker)
 	speaker:ClearCharacterAppearance()
 end)
 
-addcmd('equiptools',{},function(args, speaker)
+addcmd('equiptools', {}, function(args, speaker)
 	for i,v in pairs(speaker:FindFirstChildOfClass("Backpack"):GetChildren()) do
 		if v:IsA("Tool") or v:IsA("HopperBin") then
 			v.Parent = speaker.Character
@@ -14839,7 +14839,7 @@ addcmd('equiptools',{},function(args, speaker)
 	end
 end)
 
-addcmd('unequiptools',{},function(args, speaker)
+addcmd('unequiptools', {}, function(args, speaker)
 	speaker.Character:FindFirstChildWhichIsA("Humanoid"):UnequipTools()
 end)
 
@@ -15068,22 +15068,22 @@ addcmd("unambient", {}, function(args, speaker)
 	end
 end)
 
-addcmd('day',{},function(args, speaker)
+addcmd('day', {}, function(args, speaker)
 	Lighting.ClockTime = 14
 end)
 
-addcmd('night',{},function(args, speaker)
+addcmd('night', {}, function(args, speaker)
 	Lighting.ClockTime = 0
 end)
 
-addcmd('time',{},function(args, speaker)
+addcmd('time', {}, function(args, speaker)
 	local chtime = args[1]
 	if isNumber(chtime) then
 		Lighting.ClockTime = tonumber(chtime)
 	end
 end)
 
-addcmd('nofog',{},function(args, speaker)
+addcmd('nofog', {}, function(args, speaker)
 	Lighting.FogEnd = 100000
 	for i,v in pairs(Lighting:GetDescendants()) do
 		if v:IsA("Atmosphere") then
@@ -15200,13 +15200,13 @@ function state_change(st, endis, speaker)
 	end
 end
 
-addcmd('enablestate',{},function(args, speaker)
+addcmd('enablestate', {}, function(args, speaker)
 	if args[1] then
 		state_change(args[1], true, speaker)
 	end
 end)
 
-addcmd('disablestate',{},function(args, speaker)
+addcmd('disablestate', {}, function(args, speaker)
 	if args[1] then
 		state_change(args[1], false, speaker)
 	end
@@ -15246,7 +15246,7 @@ addcmd('droptools',{'droptool'},function(args, speaker)
 	end
 end)
 
-addcmd('droppabletools',{},function(args, speaker)
+addcmd('droppabletools', {}, function(args, speaker)
 	for _, obj in pairs(speaker.Character:GetChildren()) do
 		if obj:IsA("Tool") then
 			obj.CanBeDropped = true
@@ -15318,7 +15318,7 @@ addcmd('unreach', {'noreach', 'unboxreach'}, function(args, speaker)
 	curtoolsize, curgrippos = nil, nil
 end)
 
-addcmd('grippos',{},function(args, speaker)
+addcmd('grippos', {}, function(args, speaker)
 	local backpack = speaker:FindFirstChildOfClass("Backpack")
 	local grx = tonumber(args[1])
 	local gry = tonumber(args[2])
@@ -15408,7 +15408,7 @@ addcmd("chatlogswebhook", {"logswebhook"}, function(args, speaker)
 end)
 
 flinging = false
-addcmd('fling',{},function(args, speaker)
+addcmd('fling', {}, function(args, speaker)
 	flinging = false
 	for _, child in next, speaker.Character:GetDescendants() do
 		if child:IsA("BasePart") then
@@ -16035,7 +16035,7 @@ end)
 
 walltpTouch = nil
 addcmd('walltp', {}, function(args, speaker)
-	local torso = getTorso(speaker)
+	local torso = getTorso(speaker.Character)
 	if not torso then return end
 	local function touchedFunc(hit)
 		local Root = getRoot(speaker.Character)
@@ -16060,7 +16060,7 @@ addcmd("unwalltp", {"nowalltp"}, function(args, speaker)
 end)
 
 autoclicking = false
-addcmd('autoclick',{},function(args, speaker)
+addcmd('autoclick', {}, function(args, speaker)
 	if mouse1press and mouse1release then
 		execCmd('unautoclick')
 		wait()
@@ -16212,7 +16212,7 @@ addcmd('unhovername', {'nohovername', 'unhoverinv', 'unhoverinventory', 'nohover
 	stopHover()
 end)
 
-addcmd('headsize',{},function(args, speaker)
+addcmd('headsize', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	for i,v in pairs(players) do
 		if Players[v] ~= speaker and Players[v].Character:FindFirstChild('Head') then
@@ -17141,7 +17141,7 @@ addcmd('removeplugin',{'deleteplugin'},function(args, speaker)
 	deletePlugin(getstring(1, args))
 end)
 
-addcmd('reloadplugin',{},function(args, speaker)
+addcmd('reloadplugin', {}, function(args, speaker)
 	local pluginName = getstring(1, args)
 	deletePlugin(pluginName)
 	wait(1)
