@@ -333,14 +333,6 @@ else
     PARENT = Main
 end
 
-if sethidden then
-	pcall(function()
-		sethidden(PARENT, "OnTopOfCoreBlur", true)
-		sethidden(PARENT, "IgnoresTitleBarReservation", true)
-		sethidden(PARENT, "IgnoreGuiInset", true)
-	end)
-end
-
 shade1 = {}
 shade2 = {}
 shade3 = {}
@@ -17166,123 +17158,119 @@ addcmd("untoolcircle", {"untc"}, function(args, speaker)
 end)
 
 pcall(function()
-if getgenv().IY_NSFW then
-addcmd("bang", {}, function(args, speaker)
-	execCmd("unbang")
-	task.wait()
-	local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	bangAnim = Instance.new("Animation")
-	bangAnim.AnimationId = not r15(speaker) and "rbxassetid://148840371" or "rbxassetid://5918726674"
-	bang = humanoid:LoadAnimation(bangAnim)
-	bang:Play(0.1, 1, 1)
-	local bngsp = tonumber(args[2]) or 3
-	bang:AdjustSpeed(bngsp)
-	bangDied = humanoid.Died:Connect(function()
-		execCmd("unbang")
-	end)
-	if args[1] then
-		local bngplr = getPlayer(args[1], speaker)[1]
-		local bngplr_real = bngplr and Players:FindFirstChild(bngplr)
-		if bngplr_real and speaker ~= bngplr_real then
-			local bangOffset = CFrame.new(0, 0, 1.1)
-			bangLoop = RunService.Stepped:Connect(function()
-				pcall(function()
-					local otherRoot = getTorso(bngplr_real.Character)
-					getRoot(speaker.Character).CFrame = otherRoot.CFrame * bangOffset
-				end)
-			end)
-		end
-	end
-end)
-
-addcmd("unbang", {"unrape"}, function(args, speaker)
-	if bangLoop then
-		bangLoop:Disconnect()
-		bangLoop = nil
-	end
-	if bangDied then
-		bangDied:Disconnect()
-		bangDied = nil
-	end
-	if bang then bang:Stop() bang = nil end
-	if bangAnim then bangAnim:Destroy() bangAnim = nil end
-end)
-end
-end)
-
-pcall(function()
-if getgenv().IY_NSFW then
-addcmd("jerk", {}, function(args, speaker)
-	execCmd("unjerk")
-	task.wait()
-	local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	local backpack = speaker:FindFirstChildWhichIsA("Backpack")
-	if not humanoid or not backpack then return end
-
-	local tool = Instance.new("Tool")
-	tool.Name = "Jerk Off"
-	tool.ToolTip = "in the stripped club. straight up \"jorking it\" . and by \"it\" , haha, well. let's justr say. My peanits."
-	tool.RequiresHandle = false
-	tool.Parent = backpack
-
-	local jorkin = false
-	local track = nil
-
-	local function stopTomfoolery()
-		jorkin = false
-		if track then
-			track:Stop()
-			track = nil
-		end
-	end
-
-	tool.Equipped:Connect(function() jorkin = true end)
-	tool.Unequipped:Connect(stopTomfoolery)
-	humanoid.Died:Connect(stopTomfoolery)
-
-	while task.wait() do
-		if not jorkin then continue end
-
-		local isR15 = r15(speaker)
-		if not track then
-			local anim = Instance.new("Animation")
-			anim.AnimationId = not isR15 and "rbxassetid://72042024" or "rbxassetid://698251653"
-			track = humanoid:LoadAnimation(anim)
-		end
-
-		track:Play()
-		track:AdjustSpeed(isR15 and 0.7 or 0.65)
-		track.TimePosition = 0.6
-		task.wait(0.1)
-		while track and track.TimePosition < (not isR15 and 0.65 or 0.7) do task.wait(0.1) end
-		if track then
-			track:Stop()
-			track = nil
-		end
-	end
-end)
-
-addcmd("unjerk", {}, function(args, speaker)
-	local character = speaker.Character
-	local backpack = speaker:FindFirstChildWhichIsA("Backpack")
-
-	if backpack or character then
-		local bpTool = backpack and backpack:FindFirstChild("Jerk Off")
-		if bpTool and bpTool:IsA("Tool") then
-			bpTool:Destroy()
-		end
-
-		local charTool = character and character:FindFirstChild("Jerk Off")
-		if charTool and charTool:IsA("Tool") then
-			charTool.Parent = backpack
+	if not getgenv().IY_NO_NSFW then
+		addcmd("bang", {}, function(args, speaker)
+			execCmd("unbang")
 			task.wait()
-			charTool:Destroy()
-		end
-	end
+			local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+			bangAnim = Instance.new("Animation")
+			bangAnim.AnimationId = not r15(speaker) and "rbxassetid://148840371" or "rbxassetid://5918726674"
+			bang = humanoid:LoadAnimation(bangAnim)
+			bang:Play(0.1, 1, 1)
+			local bngsp = tonumber(args[2]) or 3
+			bang:AdjustSpeed(bngsp)
+			bangDied = humanoid.Died:Connect(function()
+				execCmd("unbang")
+			end)
+			if args[1] then
+				local bngplr = getPlayer(args[1], speaker)[1]
+				local bngplr_real = bngplr and Players:FindFirstChild(bngplr)
+				if bngplr_real and speaker ~= bngplr_real then
+					local bangOffset = CFrame.new(0, 0, 1.1)
+					bangLoop = RunService.Stepped:Connect(function()
+						pcall(function()
+							local otherRoot = getTorso(bngplr_real.Character)
+							getRoot(speaker.Character).CFrame = otherRoot.CFrame * bangOffset
+						end)
+					end)
+				end
+			end
+		end)
 
-	execCmd("stopanimations")
-end)
-end
+		addcmd("unbang", {}, function(args, speaker)
+			if bangLoop then
+				bangLoop:Disconnect()
+				bangLoop = nil
+			end
+			if bangDied then
+				bangDied:Disconnect()
+				bangDied = nil
+			end
+			if bang then bang:Stop() bang = nil end
+			if bangAnim then bangAnim:Destroy() bangAnim = nil end
+		end)
+
+		addcmd("jerk", {}, function(args, speaker)
+			execCmd("unjerk")
+			task.wait()
+			local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+			local backpack = speaker:FindFirstChildWhichIsA("Backpack")
+			if not humanoid or not backpack then return end
+
+			local tool = Instance.new("Tool")
+			tool.Name = "Jerk Off"
+			tool.ToolTip = "in the stripped club. straight up \"jorking it\" . and by \"it\" , haha, well. let's justr say. My peanits."
+			tool.RequiresHandle = false
+			tool.Parent = backpack
+
+			local jorkin = false
+			local track = nil
+
+			local function stopTomfoolery()
+				jorkin = false
+				if track then
+					track:Stop()
+					track = nil
+				end
+			end
+
+			tool.Equipped:Connect(function() jorkin = true end)
+			tool.Unequipped:Connect(stopTomfoolery)
+			humanoid.Died:Connect(stopTomfoolery)
+
+			while task.wait() do
+				if not jorkin then continue end
+
+				local isR15 = r15(speaker)
+				if not track then
+					local anim = Instance.new("Animation")
+					anim.AnimationId = not isR15 and "rbxassetid://72042024" or "rbxassetid://698251653"
+					track = humanoid:LoadAnimation(anim)
+				end
+
+				track:Play()
+				track:AdjustSpeed(isR15 and 0.7 or 0.65)
+				track.TimePosition = 0.6
+				task.wait(0.1)
+				while track and track.TimePosition < (not isR15 and 0.65 or 0.7) do task.wait(0.1) end
+				if track then
+					track:Stop()
+					track = nil
+				end
+			end
+		end)
+
+		addcmd("unjerk", {}, function(args, speaker)
+			local character = speaker.Character
+			local backpack = speaker:FindFirstChildWhichIsA("Backpack")
+
+			if backpack or character then
+				local bpTool = backpack and backpack:FindFirstChild("Jerk Off")
+				if bpTool and bpTool:IsA("Tool") then
+					bpTool:Destroy()
+				end
+
+				local charTool = character and character:FindFirstChild("Jerk Off")
+				if charTool and charTool:IsA("Tool") then
+					charTool.Parent = backpack
+					task.wait()
+					charTool:Destroy()
+				end
+			end
+
+			execCmd("stopanimations")
+		end)
+	end
 end)
 
 addcmd("debug", {}, function(args, speaker)
@@ -17683,3 +17671,11 @@ task.spawn(function()
     IntroBackground:Destroy()
     minimizeHolder()
 end)
+
+if sethidden then
+	pcall(function()
+		sethidden(PARENT, "OnTopOfCoreBlur", true)
+		sethidden(PARENT, "IgnoresTitleBarReservation", true)
+		sethidden(PARENT, "IgnoreGuiInset", true)
+	end)
+end
