@@ -4423,7 +4423,7 @@ IndexContents = function(str,bool,cmdbar,Ianim)
 	end
 	if #chunks > 0 then str = chunks[#chunks] end
 	if str:sub(1,1) == "!" then str = str:sub(2) end
-	for i, v in next, frame:GetChildren() do
+	for i, v in frame:GetChildren() do
 		if v:IsA("TextButton") then
 			if bool then
 				if Match(v.Text,str) then
@@ -7402,7 +7402,7 @@ addcmd("serverhop", {"shop", "hop"}, function(args, speaker)
 	local body = HttpService:JSONDecode(req)
 
 	if body and body.data then
-		for _, v in next, body.data do
+		for _, v in body.data do
 			if type(v) == "table" and tonumber(v.playing) and tonumber(v.maxPlayers) and v.playing < v.maxPlayers and v.id ~= JobId then
 				if findingsmallest then
 					if v.playing < lowestplrcount then
@@ -11464,7 +11464,7 @@ addcmd('freeze',{'fr'},function(args, speaker)
 	if players ~= nil then
 		for _, v in pairs(players) do
 			task.spawn(function()
-				for _, x in next, Players[v].Character:GetDescendants() do
+				for _, x in Players[v].Character:GetDescendants() do
 					if x:IsA("BasePart") and not x.Anchored then
 						x.Anchored = true
 					end
@@ -11479,7 +11479,7 @@ addcmd('thaw',{'unfreeze','unfr'},function(args, speaker)
 	if players ~= nil then
 		for _, v in pairs(players) do
 			task.spawn(function()
-				for _, x in next, Players[v].Character:GetDescendants() do
+				for _, x in Players[v].Character:GetDescendants() do
 					if x.Name ~= floatName and x:IsA("BasePart") and x.Anchored then
 						x.Anchored = false
 					end
@@ -11539,12 +11539,12 @@ addcmd('muteboombox',{'mutebb'},function(args, speaker)
 	if players ~= nil then
 		for _, v in pairs(players) do
 			task.spawn(function()
-				for i, x in next, Players[v].Character:GetDescendants() do
+				for i, x in Players[v].Character:GetDescendants() do
 					if x:IsA("Sound") and x.Playing == true then
 						x.Playing = false
 					end
 				end
-				for i, x in next, Players[v]:FindFirstChildOfClass("Backpack"):GetDescendants() do
+				for i, x in Players[v]:FindFirstChildOfClass("Backpack"):GetDescendants() do
 					if x:IsA("Sound") and x.Playing == true then
 						x.Playing = false
 					end
@@ -11560,7 +11560,7 @@ addcmd('unmuteboombox',{'unmutebb'},function(args, speaker)
 	if players ~= nil then
 		for _, v in pairs(players) do
 			task.spawn(function()
-				for i, x in next, Players[v].Character:GetDescendants() do
+				for i, x in Players[v].Character:GetDescendants() do
 					if x:IsA("Sound") and x.Playing == false then
 						x.Playing = true
 					end
@@ -11572,7 +11572,7 @@ end)
 
 addcmd('killsounds',{'destroysounds', 'nosounds'},function(args, speaker)
 	check_nrf()
-	for _, sound in next, game:GetDescendants() do
+	for _, sound in game:GetDescendants() do
 		if sound:IsA("Sound") then
 			sound:Destroy()
 		end
@@ -11599,7 +11599,7 @@ end)
 
 addcmd('stopsounds', {}, function(args, speaker)
 	check_nrf()
-	for _, sound in next, game:GetDescendants() do
+	for _, sound in game:GetDescendants() do
 		if sound:IsA("Sound") then
 			sound:Stop()
 		end
@@ -11608,7 +11608,7 @@ end)
 
 addcmd('pausesounds', {}, function(args, speaker)
 	check_nrf()
-	for _, sound in next, game:GetDescendants() do
+	for _, sound in game:GetDescendants() do
 		if sound:IsA("Sound") then
 			sound:Pause()
 		end
@@ -11617,7 +11617,7 @@ end)
 
 addcmd('playsounds', {}, function(args, speaker)
 	check_nrf()
-	for _, sound in next, game:GetDescendants() do
+	for _, sound in game:GetDescendants() do
 		if sound:IsA("Sound") then
 			sound:Play()
 		end
@@ -11842,13 +11842,13 @@ end
 FakeInvisRemove = function(FakeInvisRestoreCharacter)
     if not FakeInvisEnabled then return end
 
-    for FakeInvisIndex, FakeInvisConnection in next, FakeInvisConnections do
+    for FakeInvisIndex, FakeInvisConnection in FakeInvisConnections do
         FakeInvisConnection:Disconnect()
     end
 
     table.clear(FakeInvisConnections)
 
-    for FakeInvisIndex, FakeInvisRenderStep in next, FakeInvisBoundRenderSteps do
+    for FakeInvisIndex, FakeInvisRenderStep in FakeInvisBoundRenderSteps do
         RunService:UnbindFromRenderStep(FakeInvisRenderStep)
     end
 
@@ -12817,7 +12817,7 @@ addcmd('animspeed', {}, function(args, speaker)
 	local Char = speaker.Character
 	local Hum = Char:FindFirstChildOfClass("AnimationController") or Char:FindFirstChildWhichIsA("Humanoid")
 
-	for _, v in next, Hum:GetPlayingAnimationTracks() do
+	for _, v in Hum:GetPlayingAnimationTracks() do
 		v:AdjustSpeed(tonumber(args[1] or 1))
 	end
 end)
@@ -12888,7 +12888,7 @@ addcmd('stopanimations', {'stopanims', 'stopanim'}, function(args, speaker)
 	local Hum = Char and (Char:FindFirstChildWhichIsA("Humanoid") or Char:FindFirstChildOfClass("AnimationController"))
 	if not Hum then return end
 
-	for _, v in next, Hum:GetPlayingAnimationTracks() do
+	for _, v in Hum:GetPlayingAnimationTracks() do
 		v:Stop()
 	end
 end)
@@ -15229,7 +15229,7 @@ end)
 addcmd('deletehats',{'nohats','rhats'},function(args, speaker)
 	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("Accessory") then
-			for _, p in next, v:GetDescendants() do
+			for _, p in v:GetDescendants() do
 				if p:IsA("Weld") then
 					p:Destroy()
 				end
@@ -15418,7 +15418,7 @@ end)
 flinging = false
 addcmd('fling', {}, function(args, speaker)
 	flinging = false
-	for _, child in next, speaker.Character:GetDescendants() do
+	for _, child in speaker.Character:GetDescendants() do
 		if child:IsA("BasePart") then
 			child.CustomPhysicalProperties = PhysicalProperties.new(100, 0.3, 0.5)
 		end
@@ -15433,7 +15433,7 @@ addcmd('fling', {}, function(args, speaker)
 	bambam.AngularVelocity = Vector3.new(0,99999,0)
 	bambam.MaxTorque = Vector3.new(0,math.huge,0)
 	bambam.P = math.huge
-	for _, v in next, speaker.Character:GetChildren() do
+	for _, v in speaker.Character:GetChildren() do
 		if v:IsA("BasePart") then
 			v.Massless = true
 			v.Velocity = Vector3.zero
@@ -15458,7 +15458,7 @@ addcmd('unfling',{'nofling'},function(args, speaker)
 	task.wait(.1)
 	local speakerChar = speaker.Character
 	if not speakerChar or not getRoot(speakerChar) then return end
-	for _, v in next, speakerChar:GetDescendants() do
+	for _, v in speakerChar:GetDescendants() do
 		if v:IsA("BasePart") then
 			v.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.3, 0.5)
 			v.Massless = false
