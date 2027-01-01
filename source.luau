@@ -12260,63 +12260,80 @@ addcmd("unclimb", {"unclamber"}, function(args, speaker)
 end)
 
 sitWalkBackups = {}
+
 addcmd("sitwalk", {}, function(args, speaker)
-	local hum = speaker.Character:FindFirstChild("Humanoid")
-	if not hum then return end
-	local anims = speaker.Character:FindFirstChild("Animate")
-	if not anims then return end
+	local char = speaker.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local anims = char and char:FindFirstChild("Animate")
+	if not hum or not anims then return end
 
-	local function getAnim(stateName)
-		local folder = anims:FindFirstChild(stateName)
-		return folder and folder:FindFirstChildWhichIsA("Animation")
-	end
-
-	local sitAnim = getAnim("sit")
+	local sitFolder = anims:FindFirstChild("sit")
+	local sitAnim = sitFolder and sitFolder:FindFirstChildWhichIsA("Animation")
 	if not sitAnim then return end
 
-	if not sitWalkBackups[speaker] then
+	if not sitWalkBackups[speaker] or sitWalkBackups[speaker].char ~= char then
 		sitWalkBackups[speaker] = {
+			char = char,
 			hipHeight = hum.HipHeight,
 			anims = {}
 		}
 		for _, state in ipairs({"idle", "walk", "run", "jump"}) do
-			local anim = getAnim(state)
-			if anim then
-				sitWalkBackups[speaker].anims[state] = anim.AnimationId
+			local folder = anims:FindFirstChild(state)
+			if folder then
+				sitWalkBackups[speaker].anims[state] = {}
+				for _, anim in ipairs(folder:GetChildren()) do
+					if anim:IsA("Animation") then
+						sitWalkBackups[speaker].anims[state][anim.Name] = anim.AnimationId
+					end
+				end
 			end
 		end
 	end
 
 	for _, state in ipairs({"idle", "walk", "run", "jump"}) do
-		local anim = getAnim(state)
-		if anim then
-			anim.AnimationId = sitAnim.AnimationId
+		local folder = anims:FindFirstChild(state)
+		if folder then
+			for _, anim in ipairs(folder:GetChildren()) do
+				if anim:IsA("Animation") then
+					anim.AnimationId = sitAnim.AnimationId
+				end
+			end
 		end
 	end
 
 	hum.HipHeight = not r15(speaker) and -1.5 or 0.5
+
+	anims.Disabled = true
+	task.wait()
+	anims.Disabled = false
 end)
 
 addcmd("unsitwalk", {}, function(args, speaker)
-	local hum = speaker.Character:FindFirstChild("Humanoid")
-	local anims = speaker.Character:FindFirstChild("Animate")
+	local char = speaker.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local anims = char and char:FindFirstChild("Animate")
 	if not hum or not anims then return end
 
 	local backup = sitWalkBackups[speaker]
-	if backup then
+	if backup and backup.char == char then
 		hum.HipHeight = backup.hipHeight
 
-		for state, oldId in pairs(backup.anims) do
+		for state, savedAnims in pairs(backup.anims) do
 			local folder = anims:FindFirstChild(state)
-			local anim = folder and folder:FindFirstChildWhichIsA("Animation")
-			if anim then
-				anim.AnimationId = oldId
+			if folder then
+				for animName, oldId in pairs(savedAnims) do
+					local anim = folder:FindFirstChild(animName)
+					if anim and anim:IsA("Animation") then
+						anim.AnimationId = oldId
+					end
+				end
 			end
 		end
 
 		sitWalkBackups[speaker] = nil
 	else
 		hum.HipHeight = not r15(speaker) and 0 or 2
+		sitWalkBackups[speaker] = nil
 	end
 
 	anims.Disabled = true
