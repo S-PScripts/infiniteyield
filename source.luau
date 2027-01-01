@@ -2105,6 +2105,10 @@ function getTorso(char)
 	end
 end
 
+function getHead(char)
+	return char and char:FindFirstChild("Head")
+end
+
 -- unused
 function getHum(char)
 	return char and char:FindFirstChildWhichIsA("Humanoid")
@@ -16893,14 +16897,6 @@ function stopUnanchored(expectedMode)
 	uaState.mode = nil
 end
 
-function getHead(plr_arg, speaker)
-	local name = getPlayer(plr_arg, speaker)[1]
-	local plr = name and Players:FindFirstChild(name)
-	local char = plr and plr.Character
-	local head = char and char:FindFirstChild("Head")
-	return plr, head
-end
-
 function uaAdd(keep_watch, handler)
 	for _, desc in ipairs(workspace:GetDescendants()) do
 		handler(desc)
@@ -16934,7 +16930,9 @@ end)
 
 addcmd("tpunanchored", {"tpua", "bringunanchored", "bringua"}, function(args, speaker)
 	stopUnanchored()
-	local target_ua_plr, head = getHead(args[1], speaker)
+	local tplr = getPlayer(args[1], speaker)[1]
+	local target_ua_plr = tplr and Players:FindFirstChild(tplr)
+	local head = getHead(target_ua_plr)
 	if not target_ua_plr or not head then return end
 
 	local keep_watch = parseBoolean(args[2], false)
@@ -16957,9 +16955,10 @@ end)
 
 addcmd("followunanchored", {"followua"}, function(args, speaker)
 	stopUnanchored()
-	local target_ua_plr, head = getHead(args[1], speaker)
-	if not target_ua_plr or not head then return end
-
+	local tplr = getPlayer(args[1], speaker)[1]
+	local target_ua_plr = tplr and Players:FindFirstChild(tplr)
+	local head = getHead(target_ua_plr)
+	
 	local keep_watch = parseBoolean(args[2], false)
 	uaState.mode = "follow"
 	execCmd("simrad nonotify")
