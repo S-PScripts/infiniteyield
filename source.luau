@@ -4959,15 +4959,15 @@ CMDs[#CMDs + 1] = {NAME = 'spoofspeed / spoofws [num]', DESC = 'Spoofs your Walk
 CMDs[#CMDs + 1] = {NAME = 'unspoofspeed / unspoofws', DESC = 'Stops spoofing WalkSpeed'}
 CMDs[#CMDs + 1] = {NAME = 'loopspeed / loopws [num]', DESC = 'Loops your WalkSpeed'}
 CMDs[#CMDs + 1] = {NAME = 'unloopspeed / unloopws', DESC = 'Turns off loopspeed'}
-CMDs[#CMDs + 1] = {NAME = 'boostspeed / boostws / boostwalkspeed [boost] [threshold]', DESC = 'Adds to your WalkSpeed when it drops to or below threshold'}
-CMDs[#CMDs + 1] = {NAME = 'unboostspeed / unboostws / unboostwalkspeed', DESC = 'Turns off boostspeed'}
+CMDs[#CMDs + 1] = {NAME = 'boostspeed / boostws [boost] [threshold]', DESC = 'Adds to your WalkSpeed when it drops to or below threshold'}
+CMDs[#CMDs + 1] = {NAME = 'unboostspeed / unboostws', DESC = 'Turns off boostspeed'}
 CMDs[#CMDs + 1] = {NAME = 'jumppower / jpower / jp [num]', DESC = 'Changes your JumpPower/JumpHeight (default is 50/7.2)'}
 CMDs[#CMDs + 1] = {NAME = 'spoofjumppower / spoofjp [num]', DESC = 'Spoofs your JumpPower/JumpHeight on the client'}
 CMDs[#CMDs + 1] = {NAME = 'unspoofjumppower / unspoofjp', DESC = 'Stops spoofing JumpPower/JumpHeight'}
 CMDs[#CMDs + 1] = {NAME = 'loopjumppower / loopjp [num]', DESC = 'Loops your JumpPower/JumpHeight'}
 CMDs[#CMDs + 1] = {NAME = 'unloopjumppower / unloopjp', DESC = 'Turns off loopjumppower'}
 CMDs[#CMDs + 1] = {NAME = 'boostjumppower / boostjp [boost] [threshold]', DESC = 'Adds to your JumpPower/JumpHeight when it drops to or below threshold'}
-CMDs[#CMDs + 1] = {NAME = 'unboostjumppower / unboostjp / unboostjpower', DESC = 'Turns off boostjumppower'}
+CMDs[#CMDs + 1] = {NAME = 'unboostjumppower / unboostjp', DESC = 'Turns off boostjumppower'}
 CMDs[#CMDs + 1] = {NAME = 'maxslopeangle / msa [num]', DESC = 'Adjusts MaxSlopeAngle'}
 CMDs[#CMDs + 1] = {NAME = 'gravity / grav [num] (CLIENT)', DESC = 'Changes your gravity'}
 CMDs[#CMDs + 1] = {NAME = 'hipheight / hheight [num]', DESC = 'Adjusts HipHeight'}
