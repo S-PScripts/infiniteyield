@@ -3239,7 +3239,7 @@ if #AllWaypoints > 0 then
 	end
 end
 
-if vtype(binds, "table") then binds = {} end
+if not vtype(binds, "table") then binds = {} end
 
 if vtype(PluginsTable, "table") then
 	for i = #PluginsTable, 1, -1 do
@@ -6653,7 +6653,7 @@ function LoadPlugin(val,startup)
 	end
 
 	xpcall(CatchedPluginLoad, handlePluginError)
-    if plugin ~= nil and (not vtype(plugin, "table") or not type(plugin.PluginName, "string")) then
+    if plugin ~= nil and (not vtype(plugin, "table") or not vtype(plugin.PluginName, "string")) then
 		handlePluginError("plugin has no valid PluginName")
 		return
 	end
@@ -6702,7 +6702,7 @@ function LoadPlugin(val,startup)
 end
 
 function FindPlugins()
-	if not vtype(PluginsTable, "table") then
+	if vtype(PluginsTable, "table") then
 		for _, v in ipairs(table.clone(PluginsTable)) do
 			task.spawn(LoadPlugin, v, true)
 		end
