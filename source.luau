@@ -15313,8 +15313,8 @@ addcmd('boxreach', {}, function(args, speaker)
 end)
 
 addcmd('unreach', {'noreach', 'unboxreach'}, function(args, speaker)
-	local targettedcomp = {speaker.Character, speaker:FindFirstChildOfClass("Backpack")}
-	for _, c in pairs(targettedcomp) do
+	local containers = {speaker.Character, speaker:FindFirstChildOfClass("Backpack")}
+	for _, c in pairs(containers) do
 		if not c then continue end
 		for _, v in c:GetDescendants() do
 			if v:IsA("Tool") and v:FindFirstChild("Handle") then
@@ -15355,7 +15355,7 @@ addcmd('usetools', {}, function(args, speaker)
 		unequipafter = parseBoolean(args[1], true)
 	end
 
-	for _, v in ipairs(Backpack:GetChildren()) do
+	for _, v in Backpack:GetChildren() do
 		if v:IsA("Tool") then
 			v.Parent = Character
 			task.spawn(function()
@@ -15639,7 +15639,7 @@ addcmd("antifling", {}, function(args, speaker)
 	antifling = RunService.Stepped:Connect(function()
 		for _, player in Players:GetPlayers() do
 			if player ~= speaker and player.Character then
-				for _, v in pairs(player.Character:GetDescendants()) do
+				for _, v in player.Character:GetDescendants() do
 					if v:IsA("BasePart") then
 						v.CanCollide = false
 					end
@@ -15677,7 +15677,7 @@ addcmd("handlekill", {"hkill"}, function(args, speaker)
 		task.wait()
 		if not speaker.Character or tool.Parent ~= speaker.Character then break end
 
-		for _, plr in pairs(totlplrs) do
+		for _, plr in totlplrs do
 			local isrealplr = plr and Players:FindFirstChild(plr)
 			if isrealplr and isrealplr ~= speaker and isrealplr.Character then
 				local hum = isrealplr.Character:FindFirstChildWhichIsA("Humanoid")
@@ -15883,7 +15883,7 @@ addcmd("toolcircle", {"tc"}, function(args, speaker)
 	task.wait()
 
 	local tools = {}
-	for _, item in ipairs(tbp:GetChildren()) do
+	for _, item in tbp:GetChildren() do
 		if item:IsA("Tool") and item:FindFirstChild("Handle") then
 			if not filterName or item.Name == filterName then
 				table.insert(tools, item)
@@ -15909,7 +15909,7 @@ addcmd("toolcircle", {"tc"}, function(args, speaker)
 	end
 
 	table.insert(tc_conns, IYMouse.Button1Down:Connect(function()
-		for _, item in ipairs(tools) do
+		for _, item in tools do
 			if item and item.Parent == char then
 				item:Activate()
 			end
@@ -15920,7 +15920,7 @@ addcmd("toolcircle", {"tc"}, function(args, speaker)
 		execCmd("untoolcircle nonotify")
 	end))
 
-	for i, item in ipairs(tools) do
+	for i, item in tools do
 		if not tc_grips[item] then
 			tc_grips[item] = item.Grip
 		end
@@ -15953,7 +15953,7 @@ end)
 addcmd("untoolcircle", {"untc"}, function(args, speaker)
 	tcActive = false
 
-	for _, c in ipairs(tc_conns) do
+	for _, c in tc_conns do
 		if c and c.Connected then
 			c:Disconnect()
 		end
@@ -15967,7 +15967,7 @@ addcmd("untoolcircle", {"untc"}, function(args, speaker)
 		tchum:UnequipTools()
 	end
 
-	for item, orig in pairs(tc_grips) do
+	for item, orig in tc_grips do
 		if item and item.Parent then
 			item.Grip = orig
 		end
@@ -15982,7 +15982,7 @@ end)
 addcmd("spin", {}, function(args, speaker)
 	local spinSpeed = tonumber(args[1]) or 20
 	local hrp = getRoot(speaker.Character)
-	for _, v in pairs(hrp:GetChildren()) do
+	for _, v in hrp:GetChildren() do
 		if v.Name == "Spinning" then
 			v:Destroy()
 		end
@@ -15995,7 +15995,7 @@ addcmd("spin", {}, function(args, speaker)
 end)
 
 addcmd("unspin", {}, function(args, speaker)
-	for _, v in pairs(getRoot(speaker.Character):GetChildren()) do
+	for _, v in getRoot(speaker.Character):GetChildren() do
 		if v.Name == "Spinning" then
 			v:Destroy()
 		end
@@ -16207,7 +16207,7 @@ addcmd('hoverinv', {'hoverinventory', 'hovertools', 'hoverbp'}, function(args, s
 
 		local bp = pl:FindFirstChildOfClass("Backpack")
 		if bp then
-			for _, v in ipairs(bp:GetChildren()) do
+			for _, v in bp:GetChildren() do
 				if v:IsA("Tool") then
 					table.insert(tools, v.Name)
 				end
@@ -16369,7 +16369,7 @@ getStaffRole = function(player)
 		end)
 		if roleSuccess and playerRole then
 			result.Role = playerRole
-			for _, role in pairs(staffRoles) do
+			for _, role in staffRoles do
 				if string.find(string.lower(playerRole), role) then
 					result.Staff = true
 					break
@@ -16446,7 +16446,7 @@ local function playerGroups()
         seen[player] = true
         table.insert(group, player)
 
-        for _, possible in ipairs(graph[player]) do
+        for _, possible in graph[player] do
             if not seen[possible] then
                 dfs(possible, group)
             end
@@ -16468,17 +16468,17 @@ addcmd("findfriendgroups", {}, function(args, speaker)
     notify("Checking Players", "This might take a while (slow function)")
 
     local groups = playerGroups()
-    local playerList = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
+    local showDisplayNames = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList)
 
     local result = ""
     local index = 1
     local found = 0
 
-    for _, group in ipairs(groups) do
+    for _, group in groups do
         if #group == 1 then continue end
         local names = {}
-        for _, player in ipairs(group) do
-            table.insert(names, playerList and player.DisplayName or player.Name)
+        for _, player in group do
+            table.insert(names, showDisplayNames and player.DisplayName or player.Name)
         end
         result = result .. index .. ". " .. table.concat(names, ", ") .. "\n"
         index = index + 1
@@ -16497,7 +16497,7 @@ end)
 
 addcmd('clearnilinstances',{'nonilinstances','cni'},function(args, speaker)
 	if getnilinstances then
-		for _, v in pairs(getnilinstances()) do
+		for _, v in getnilinstances() do
 			v:Destroy()
 		end
 	else
@@ -16836,8 +16836,8 @@ uaState = {
 badmovers = { "BodyMover", "Constraint" }
 
 function clearMovers(part)
-	for _, c in ipairs(part:GetChildren()) do
-		for _, mv in ipairs(badmovers) do
+	for _, c in part:GetChildren() do
+		for _, mv in badmovers do
 			if c:IsA(mv) then
 				c:Destroy()
 				break
@@ -16888,7 +16888,7 @@ function stopUnanchored(expectedMode)
 		uaState.loopThread = nil
 	end
 
-	for part in pairs(uaState.parts) do
+	for part in uaState.parts do
 		if part and part.Parent then
 			clearMovers(part)
 		end
@@ -16985,7 +16985,7 @@ addcmd("followunanchored", {"followua"}, function(args, speaker)
 			if not plr_cur_head then continue end
 
 			local pos = plr_cur_head.Position
-			for part, bp in pairs(activeMovers) do
+			for part, bp in activeMovers do
 				if part.Parent and bp.Parent and not part.Anchored then
 					bp.Position = pos
 				else
