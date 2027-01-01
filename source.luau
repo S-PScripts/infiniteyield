@@ -5078,6 +5078,7 @@ CMDs[#CMDs + 1] = {NAME = 'copyanimationid / copyanimid / copyemoteid [player]',
 CMDs[#CMDs + 1] = {NAME = 'loopanimation / loopanim', DESC = 'Loops your current animation'}
 CMDs[#CMDs + 1] = {NAME = 'stopanimations / stopanims', DESC = 'Stops running animations'}
 CMDs[#CMDs + 1] = {NAME = 'refreshanimations / refreshanims', DESC = 'Refreshes animations'}
+CMDs[#CMDs + 1] = {NAME = 'resetanimations / resetanims', DESC = 'Resets animations to Roblox defaults'}
 CMDs[#CMDs + 1] = {NAME = 'allowcustomanim / allowcustomanimations', DESC = 'Allows the use of custom animation packs'}
 CMDs[#CMDs + 1] = {NAME = 'unallowcustomanim / unallowcustomanimations', DESC = 'Disables the use of custom animation packs'}
 CMDs[#CMDs + 1] = {NAME = '', DESC = ''}
@@ -12341,7 +12342,7 @@ addcmd("unsitwalk", {}, function(args, speaker)
 	anims.Disabled = false
 end)
 
-addcmd("resetanims", {"defaultanims"}, function(args, speaker)
+addcmd("resetanimations", {"resetanims", "defaultanimations", "defaultanims"}, function(args, speaker)
 	local char = speaker.Character
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	local anims = char and char:FindFirstChild("Animate")
