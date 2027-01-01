@@ -14779,7 +14779,7 @@ end)
 
 addcmd('split', {'halve'}, function(args, speaker)
 	if r15(speaker) then
-		local lptorso = speaker.Character and speaker.Character:FindFirstChild("UpperTorso")
+		local lptorso = getTorso(speaker.Character)
 		if not lptorso then return end
 		local waist = lptorso:FindFirstChild("Waist")
 		if waist then waist:Destroy() end
