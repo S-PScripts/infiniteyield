@@ -2095,20 +2095,19 @@ function vtype(o, t)
 end
 
 function getRoot(char)
-	if char and char:FindFirstChildWhichIsA("Humanoid") then
-		return char:FindFirstChildWhichIsA("Humanoid").RootPart
-	else
-		return nil
-	end
+	local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+	return hum and hum.RootPart
+end
+
+function getTorso(plr)
+	local plr = plr or Players.LocalPlayer.Character
+	if not plr then return nil end
+	return plr:FindFirstChild("Torso") or plr:FindFirstChild("UpperTorso") or plr:FindFirstChild("LowerTorso") or plr:FindFirstChild("HumanoidRootPart")
 end
 
 -- unused
 function getHum(char)
-	if char and char:FindFirstChildWhichIsA("Humanoid") then
-		return char:FindFirstChildWhichIsA("Humanoid")
-	else
-		return nil
-	end
+	return char and char:FindFirstChildWhichIsA("Humanoid")
 end
 
 function unsit(speaker, delay)
@@ -14004,31 +14003,27 @@ addcmd('creeper',{},function(args, speaker)
 	end
 end)
 
-function getTorso(x)
-	x = x or Players.LocalPlayer.Character
-	return x:FindFirstChild("Torso") or x:FindFirstChild("UpperTorso") or x:FindFirstChild("LowerTorso") or x:FindFirstChild("HumanoidRootPart")
-end
-
 addcmd("bang", {"rape"}, function(args, speaker)
 	execCmd("unbang")
-	wait()
+	task.wait()
 	local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
 	bangAnim = Instance.new("Animation")
 	bangAnim.AnimationId = not r15(speaker) and "rbxassetid://148840371" or "rbxassetid://5918726674"
 	bang = humanoid:LoadAnimation(bangAnim)
 	bang:Play(0.1, 1, 1)
-	bang:AdjustSpeed(args[2] or 3)
+	local bngsp = tonumber(args[2]) or 3
+	bang:AdjustSpeed(bngsp)
 	bangDied = humanoid.Died:Connect(function()
 		execCmd("unbang")
 	end)
 	if args[1] then
-		local players = getPlayer(args[1], speaker)
-		for _, v in pairs(players) do
-			local bangplr = Players[v].Name
+		local bngplr = getPlayer(args[1], speaker)[1]
+		local bngplr_real = bngplr and Players:FindFirstChild(bngplr)
+		if bngplr_real then
 			local bangOffset = CFrame.new(0, 0, 1.1)
 			bangLoop = RunService.Stepped:Connect(function()
 				pcall(function()
-					local otherRoot = getTorso(Players[bangplr].Character)
+					local otherRoot = getTorso(bngplr_real.Character)
 					getRoot(speaker.Character).CFrame = otherRoot.CFrame * bangOffset
 				end)
 			end)
@@ -14059,7 +14054,7 @@ addcmd('carpet',{},function(args, speaker)
 			carpet = speaker.Character:FindFirstChildWhichIsA("Humanoid"):LoadAnimation(carpetAnim)
 			carpet:Play(.1, 1, 1)
 			local carpetplr = Players[v].Name
-			carpetDied = speaker.Character:FindFirstChildOfClass"Humanoid".Died:Connect(function()
+			carpetDied = speaker.Character:FindFirstChildWhichIsA("Humanoid").Died:Connect(function()
 				execCmd("uncarpet")
 			end)
 			carpetLoop = RunService.Heartbeat:Connect(function()
