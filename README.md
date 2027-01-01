@@ -1,6 +1,6 @@
 # Infinite Yield X
 
-FORK OF INFINITE YIELD TO ADD ALL OF THE FEATURES I MADE IN MY PRS, UNTIL TOON OR ATP MERGES THEM.
+FORK OF INFINITE YIELD TO ADD ALL OF THE FEATURES I MADE IN MY PRS (AND A BUNCH MORE), UNTIL TOON OR ATP MERGES THEM.
 
 ```lua
 loadstring(game:HttpGet("https://raw.githubusercontent.com/S-PScripts/infiniteyield/refs/heads/master/source.luau"))()
