@@ -16932,8 +16932,7 @@ addcmd("tpunanchored", {"tpua", "bringunanchored", "bringua"}, function(args, sp
 	stopUnanchored()
 	local tplr = getPlayer(args[1], speaker)[1]
 	local target_ua_plr = tplr and Players:FindFirstChild(tplr)
-	local head = getHead(target_ua_plr)
-	if not target_ua_plr or not head then return end
+	if not target_ua_plr or not getHead(target_ua_plr.Character) then return end
 
 	local keep_watch = parseBoolean(args[2], false)
 	uaState.mode = "tp"
@@ -16941,7 +16940,7 @@ addcmd("tpunanchored", {"tpua", "bringunanchored", "bringua"}, function(args, sp
 
 	local function tpPart(part)
 		if not isValidUA(part, speaker) then return end
-		local plr_cur_head = target_ua_plr.Character and target_ua_plr.Character:FindFirstChild("Head")
+		local plr_cur_head = getHead(target_ua_plr.Character)
 		if not plr_cur_head then return end
 		attachBodyPos(part, plr_cur_head.Position)
 	end
@@ -16957,8 +16956,8 @@ addcmd("followunanchored", {"followua"}, function(args, speaker)
 	stopUnanchored()
 	local tplr = getPlayer(args[1], speaker)[1]
 	local target_ua_plr = tplr and Players:FindFirstChild(tplr)
-	local head = getHead(target_ua_plr)
-	
+	if not target_ua_plr or not getHead(target_ua_plr.Character) then return end
+
 	local keep_watch = parseBoolean(args[2], false)
 	uaState.mode = "follow"
 	execCmd("simrad nonotify")
@@ -16967,7 +16966,7 @@ addcmd("followunanchored", {"followua"}, function(args, speaker)
 
 	local function followPart(part)
 		if not isValidUA(part, speaker) then return end
-		local plr_cur_head = target_ua_plr.Character and target_ua_plr.Character:FindFirstChild("Head")
+		local plr_cur_head = getHead(target_ua_plr.Character)
 		if not plr_cur_head then return end
 		activeMovers[part] = attachBodyPos(part, plr_cur_head.Position)
 	end
@@ -16981,7 +16980,7 @@ addcmd("followunanchored", {"followua"}, function(args, speaker)
 				break
 			end
 			local char = target_ua_plr.Character
-			local plr_cur_head = char and char:FindFirstChild("Head")
+			local plr_cur_head = getHead(char)
 			if not plr_cur_head then continue end
 
 			local pos = plr_cur_head.Position
