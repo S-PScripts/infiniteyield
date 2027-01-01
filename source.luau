@@ -12919,7 +12919,7 @@ end)
 addcmd('loopanimation', {'loopanim'}, function(args, speaker)
 	local Char = speaker.Character
 	local Human = Char and Char:FindFirstChildWhichIsA("Humanoid")
-	for _, v in Hum:GetPlayingAnimationTracks() do
+	for _, v in Human:GetPlayingAnimationTracks() do
 		v.Looped = true
 	end
 end)
@@ -14556,7 +14556,7 @@ addcmd('unremovespecifictool', {}, function(args, speaker)
 	local tool = string.lower(getstring(1, args))
 
 	if specificToolRemoval[tool] then
-		for _, conn in ipairs(specificToolRemoval[tool]) do
+		for _, conn in specificToolRemoval[tool] do
 			conn:Disconnect()
 		end
 		specificToolRemoval[tool] = nil
@@ -14564,7 +14564,7 @@ addcmd('unremovespecifictool', {}, function(args, speaker)
 end)
 
 addcmd('clearremovespecifictool', {}, function(args, speaker)
-	for tool in pairs(specificToolRemoval) do
+	for tool in specificToolRemoval do
 		execCmd('unremovespecifictool ' .. tool)
 	end
 end)
@@ -14690,7 +14690,7 @@ addcmd('hatspin',{'spinhats'},function(args, speaker)
 	task.wait(.5)
 
 	local tbofhats = {}
-	for _, v in pairs(humanoid:GetAccessories()) do
+	for _, v in humanoid:GetAccessories() do
 		if not v:FindFirstChild("Handle") then continue end
 		local keep = Instance.new("BodyPosition") 
 		keep.Name = randomString()
@@ -14714,7 +14714,7 @@ addcmd('hatspin',{'spinhats'},function(args, speaker)
 
 	spinhats = RunService.Stepped:Connect(function()
 		if not getHead(speaker.Character) then return end
-		for _, ke in pairs(tbofhats) do
+		for _, ke in tbofhats do
 			ke.Position = getHead(speaker.Character).Position
 		end
 	end)
@@ -14729,10 +14729,10 @@ addcmd('unhatspin',{'unspinhats'},function(args, speaker)
 	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
 	if not humanoid then return end
 
-	for _, v in pairs(humanoid:GetAccessories()) do
+	for _, v in humanoid:GetAccessories() do
 		if not v:FindFirstChild("Handle") then continue end
 		v.Parent = workspace
-		for i,c in pairs(v.Handle:GetChildren()) do
+		for i,c in v.Handle:GetChildren() do
 			if c:IsA("BodyPosition") or c:IsA("BodyAngularVelocity") then
 				c:Destroy()
 			end
@@ -14842,7 +14842,7 @@ addcmd('clearcharappearance',{'clearchar','clrchar'},function(args, speaker)
 end)
 
 addcmd('equiptools', {}, function(args, speaker)
-	for _, v in pairs(speaker:FindFirstChildOfClass("Backpack"):GetChildren()) do
+	for _, v in speaker:FindFirstChildOfClass("Backpack"):GetChildren() do
 		if v:IsA("Tool") or v:IsA("HopperBin") then
 			v.Parent = speaker.Character
 		end
@@ -14900,12 +14900,12 @@ addcmd("dupetools", {"clonetools"}, function(args, speaker)
 		local toolsToDrop = getCharacterAndBackpackTools(speaker)
 		local droppedTools = {}
 
-		for _, tool in ipairs(toolsToDrop) do
+		for _, tool in toolsToDrop do
 			tool.Parent = char
 		end
 		task.wait()
 
-		for _, tool in ipairs(toolsToDrop) do
+		for _, tool in toolsToDrop do
 			if tool.Parent == char then
 				tool.Parent = workspace
 				table.insert(droppedTools, tool)
@@ -14923,7 +14923,7 @@ addcmd("dupetools", {"clonetools"}, function(args, speaker)
 		newChar:MoveTo(tempPos)
 		task.wait(0.1)
 
-		for _, tool in ipairs(droppedTools) do
+		for _, tool in droppedTools do
 			if tool and tool.Parent == workspace then
 				local handle = tool:FindFirstChild("Handle")
 				if handle and handle:IsA("BasePart") then
@@ -14956,7 +14956,7 @@ addcmd('antitouch', {'notouch'}, function(args, speaker)
 
 		table.clear(anti_touched)
 
-		for _, v in ipairs(char:GetDescendants()) do
+		for _, v in char:GetDescendants() do
 			if v:IsA("BasePart") and v.CanTouch and not v:FindFirstAncestorWhichIsA("Tool") then
 				v.CanTouch = false
 				table.insert(anti_touched, v)
@@ -15095,7 +15095,7 @@ end)
 
 addcmd('nofog', {}, function(args, speaker)
 	Lighting.FogEnd = 100000
-	for _, v in pairs(Lighting:GetDescendants()) do
+	for _, v in Lighting:GetDescendants() do
 		if v:IsA("Atmosphere") then
 			v:Destroy()
 		end
@@ -15223,7 +15223,7 @@ addcmd('disablestate', {}, function(args, speaker)
 end)
 
 addcmd('drophats',{'drophat'},function(args, speaker)
-	for _, v in pairs(speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories()) do
+	for _, v in speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories() do
 		v.Parent = workspace
 	end
 end)
@@ -15243,13 +15243,13 @@ end)
 addcmd('droptools',{'droptool'},function(args, speaker)
 	local Character = speaker.Character
 	local Backpack = speaker:FindFirstChildOfClass("Backpack")
-	for _, v in pairs(Backpack:GetChildren()) do
+	for _, v in Backpack:GetChildren() do
 		if v:IsA("Tool") then
 			v.Parent = Character
 		end
 	end
 	task.wait()
-	for _, v in pairs(Character:GetChildren()) do
+	for _, v in Character:GetChildren() do
 		if v:IsA("Tool") then
 			v.Parent = workspace
 		end
@@ -15262,7 +15262,7 @@ addcmd('droppabletools', {}, function(args, speaker)
 			obj.CanBeDropped = true
 		end
 	end
-	for _, obj in pairs(speaker:FindFirstChildOfClass("Backpack"):GetChildren()) do
+	for _, obj in speaker:FindFirstChildOfClass("Backpack"):GetChildren() do
 		if obj:IsA("Tool") then
 			obj.CanBeDropped = true
 		end
@@ -15316,7 +15316,7 @@ addcmd('unreach', {'noreach', 'unboxreach'}, function(args, speaker)
 	local targettedcomp = {speaker.Character, speaker:FindFirstChildOfClass("Backpack")}
 	for _, c in pairs(targettedcomp) do
 		if not c then continue end
-		for _, v in pairs(c:GetDescendants()) do
+		for _, v in c:GetDescendants() do
 			if v:IsA("Tool") and v:FindFirstChild("Handle") then
 				v.Handle.Size = curtoolsize or v.Handle.Size
 				v.GripPos = curgrippos or v.GripPos
