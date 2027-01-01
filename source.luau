@@ -14027,7 +14027,6 @@ addcmd("bang", {"rape"}, function(args, speaker)
 					getRoot(speaker.Character).CFrame = otherRoot.CFrame * bangOffset
 				end)
 			end)
-			break
 		end
 	end
 end)
