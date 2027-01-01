@@ -17500,7 +17500,7 @@ task.spawn(function()
 	end)
 
 	if success then
-		if currentVersion ~= latestVersionInfo.Version then
+		if tonumber(currentVersion) < tonumber(latestVersionInfo.Version) then
 			notify("Outdated", "Get the new version at infyiff.github.io")
 		end
 
