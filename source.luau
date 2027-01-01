@@ -6733,7 +6733,7 @@ Close_4.MouseButton1Click:Connect(function()
 	PluginsFrame:TweenPosition(UDim2.new(0, 0, 0, 175), "InOut", "Quart", 0.5, true, nil)
 end)
 
-local TeleportCheck = false
+TeleportCheck = false
 Players.LocalPlayer.OnTeleport:Connect(function(State)
 	if KeepInfYield and (not TeleportCheck) and queueteleport then
 		TeleportCheck = true
@@ -8433,7 +8433,7 @@ addcmd('disable', {}, function(args, speaker)
 	end
 end)
 
-local invisGUIS = {}
+invisGUIS = {}
 addcmd('showguis', {}, function(args, speaker)
 	for i,v in pairs(PlayerGui:GetDescendants()) do
 		if (v:IsA("Frame") or v:IsA("ImageLabel") or v:IsA("ScrollingFrame")) and not v.Visible then
@@ -8452,7 +8452,7 @@ addcmd('unshowguis', {}, function(args, speaker)
 	invisGUIS = {}
 end)
 
-local hiddenGUIS = {}
+hiddenGUIS = {}
 addcmd('hideguis', {}, function(args, speaker)
 	for i,v in pairs(PlayerGui:GetDescendants()) do
 		if (v:IsA("Frame") or v:IsA("ImageLabel") or v:IsA("ScrollingFrame")) and v.Visible then
@@ -8475,14 +8475,14 @@ function deleteGuisAtPos()
 	pcall(function()
 		local guisAtPosition = PlayerGui:GetGuiObjectsAtPosition(IYMouse.X, IYMouse.Y)
 		for _, gui in pairs(guisAtPosition) do
-			if gui.Visible == true then
+			if gui.Visible then
 				gui:Destroy()
 			end
 		end
 	end)
 end
 
-local deleteGuiInput
+deleteGuiInput = nil
 addcmd('guidelete', {}, function(args, speaker)
   execCmd("unguidelete nonotify")
 	deleteGuiInput = UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)
