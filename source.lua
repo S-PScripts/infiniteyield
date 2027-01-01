@@ -10,7 +10,7 @@ end
 pcall(function() getgenv().IY_LOADED = true end)
 if not game:IsLoaded() then game.Loaded:Wait() end
 
-currentVersion = "6.7.1"
+currentVersion = "6.7.2"
 
 function missing(t, f, fallback)
 	if type(f) == t then return f end
@@ -4550,6 +4550,7 @@ addcmdinfo('addplugin / plugin [name]', 'Adds a plugin via command')
 addcmdinfo('removeplugin / deleteplugin [name]', 'Removes a plugin via command')
 addcmdinfo('reloadplugin [name]', 'Reloads a plugin')
 addcmdinfo('addallplugins / loadallplugins', 'Adds all available plugins from the workspace folder')
+addcmdinfo('debug [true/false]', 'Enables or disables debug mode')
 addcmdinfo('', '')
 -- GUI
 addcmdinfo('guiscale [number]', 'Changes the size of the GUI. [number] accepts decimals and whole numbers. Min is 0.4 and Max is 2')
@@ -4645,7 +4646,7 @@ addcmdinfo('fly [speed]', 'Makes you fly')
 addcmdinfo('unfly', 'Disables fly')
 addcmdinfo('flyspeed [num]', 'Sets fly speed (default is 1)')
 addcmdinfo('togglefly', 'Toggles fly')
-addcmdinfo('qefly [true / false]', 'Enables or disables the Q and E hotkeys for fly')
+addcmdinfo('qefly [true/false]', 'Enables or disables the Q and E hotkeys for fly')
 addcmdinfo('vehiclefly / vfly [speed]', 'Makes you fly in a vehicle')
 addcmdinfo('unvehiclefly / unvfly', 'Disables vehicle fly')
 addcmdinfo('vehicleflyspeed / vflyspeed [num]', 'Sets vehicle fly speed')
@@ -5097,6 +5098,14 @@ addcmdinfo('unspasm', 'Stops spasm')
 addcmdinfo('headthrow', 'Simply makes you throw your head')
 addcmdinfo('hug [always hug]', 'Makes you hug')
 addcmdinfo('unhug', 'Stops hugging')
+pcall(function()
+	if not getgenv().IY_NO_NSFW then
+		addcmdinfo('bang [player] [speed]', 'owo')
+		addcmdinfo('unbang', 'uwu')
+		addcmdinfo('jerk', 'Makes you jork it')
+		addcmdinfo('unjerk', 'Removes jerk tool from inventory')
+	end
+end)
 addcmdinfo('noanim', 'Disables your animations')
 addcmdinfo('reanim', 'Restores your animations')
 addcmdinfo('animspeed [num]', 'Changes the speed of your current animation')
@@ -17654,6 +17663,14 @@ task.spawn(function()
 	end
 end)
 
+if sethidden then
+	pcall(function()
+		sethidden(PARENT, "OnTopOfCoreBlur", true)
+		sethidden(PARENT, "IgnoresTitleBarReservation", true)
+		sethidden(PARENT, "IgnoreGuiInset", true)
+	end)
+end
+
 task.spawn(function()
     task.wait()
     pcall(function()
@@ -17671,11 +17688,3 @@ task.spawn(function()
     IntroBackground:Destroy()
     minimizeHolder()
 end)
-
-if sethidden then
-	pcall(function()
-		sethidden(PARENT, "OnTopOfCoreBlur", true)
-		sethidden(PARENT, "IgnoresTitleBarReservation", true)
-		sethidden(PARENT, "IgnoreGuiInset", true)
-	end)
-end
