@@ -8519,7 +8519,7 @@ addcmd('hideiy', {}, function(args, speaker)
 	minimizeNum = 0
 	minimizeHolder()
 	if args[1] ~= "nonotify" then
-		notify('IY Hidden', 'You can press the prefix key to access the command bar') 
+		notify('IY Hidden', 'You can press the prefix key to access the command bar.') 
 	end
 end)
 
