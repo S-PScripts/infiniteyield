@@ -5026,6 +5026,7 @@ CMDs[#CMDs + 1] = {NAME = 'blocktool', DESC = 'Turns the currently selected tool
 CMDs[#CMDs + 1] = {NAME = 'creeper', DESC = 'Makes you look like a creeper'}
 CMDs[#CMDs + 1] = {NAME = 'drophats', DESC = 'Drops your hats'}
 CMDs[#CMDs + 1] = {NAME = 'nohats / deletehats / rhats', DESC = 'Deletes your hats'}
+CMDs[#CMDs + 1] = {NAME = 'noaccessories / deleteaccessories', DESC = 'Deletes your accessories'}
 CMDs[#CMDs + 1] = {NAME = 'hatspin / spinhats [speed]', DESC = 'Spins your character\'s accessories'}
 CMDs[#CMDs + 1] = {NAME = 'unhatspin / unspinhats', DESC = 'Undoes spinhats'}
 CMDs[#CMDs + 1] = {NAME = 'clearhats / cleanhats', DESC = 'Clears hats in the workspace'}
@@ -13968,46 +13969,6 @@ addcmd("undarkchat", {"nodarkchat"}, function(args, speaker)
 	end
 end)
 
-addcmd('blockhead', {}, function(args, speaker)
-	speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
-end)
-
-addcmd('blockhats', {}, function(args, speaker)
-	for _, v in speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories() do
-		for i, c in v:GetDescendants() do
-			if c:IsA("SpecialMesh") then
-				c:Destroy()
-			end
-		end
-	end
-end)
-
-addcmd('blocktool', {}, function(args, speaker)
-	for _, v in speaker.Character:GetChildren() do
-		if v:IsA("Tool") or v:IsA("HopperBin") then
-			for i, c in v:GetDescendants() do
-				if c:IsA("SpecialMesh") then
-					c:Destroy()
-				end
-			end
-		end
-	end
-end)
-
-addcmd('creeper', {}, function(args, speaker)
-	if r15(speaker) then
-		speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
-		speaker.Character.LeftUpperArm:Destroy()
-		speaker.Character.RightUpperArm:Destroy()
-		speaker.Character:FindFirstChildWhichIsA("Humanoid"):RemoveAccessories()
-	else
-		speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
-		speaker.Character["Left Arm"]:Destroy()
-		speaker.Character["Right Arm"]:Destroy()
-		speaker.Character:FindFirstChildWhichIsA("Humanoid"):RemoveAccessories()
-	end
-end)
-
 addcmd("bang", {"rape"}, function(args, speaker)
 	execCmd("unbang")
 	task.wait()
@@ -14037,36 +13998,37 @@ addcmd("bang", {"rape"}, function(args, speaker)
 end)
 
 addcmd("unbang", {"unrape"}, function(args, speaker)
-	if bangDied then
-		bangDied:Disconnect()
-		bangDied = nil
-		bang:Stop()
-		bangAnim:Destroy()
+	if bangLoop then
 		bangLoop:Disconnect()
 		bangLoop = nil
 	end
+	if bangDied then
+		bangDied:Disconnect()
+		bangDied = nil
+	end
+	if bang then bang:Stop() bang = nil end
+	if bangAnim then bangAnim:Destroy() bangAnim = nil end
 end)
 
 addcmd('carpet', {}, function(args, speaker)
 	if not r15(speaker) then
 		execCmd('uncarpet')
-		wait()
-		local players = getPlayer(args[1], speaker)
-		for _, v in players do
-			carpetAnim = Instance.new("Animation")
-			carpetAnim.AnimationId = "rbxassetid://282574440"
-			carpet = speaker.Character:FindFirstChildWhichIsA("Humanoid"):LoadAnimation(carpetAnim)
-			carpet:Play(.1, 1, 1)
-			local carpetplr = Players[v].Name
-			carpetDied = speaker.Character:FindFirstChildWhichIsA("Humanoid").Died:Connect(function()
-				execCmd("uncarpet")
+		task.wait()
+		local carper = getPlayer(args[1], speaker)[1]
+		local carpersfr = carper and Players:FindFirstChild(carper)
+		local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+		carpetAnim = Instance.new("Animation")
+		carpetAnim.AnimationId = "rbxassetid://282574440"
+		carpet = humanoid:LoadAnimation(carpetAnim)
+		carpet:Play(.1, 1, 1)
+		carpetDied = speaker.Character:FindFirstChildWhichIsA("Humanoid").Died:Connect(function()
+			execCmd("uncarpet")
+		end)
+		carpetLoop = RunService.Heartbeat:Connect(function()
+			pcall(function()
+				getRoot(speaker.Character).CFrame = getRoot(carpersfr.Character).CFrame
 			end)
-			carpetLoop = RunService.Heartbeat:Connect(function()
-				pcall(function()
-					getRoot(speaker.Character).CFrame = getRoot(Players[carpetplr].Character).CFrame
-				end)
-			end)
-		end
+		end)
 	else
 		notify('R6 Required','This command requires the r6 rig type')
 	end
@@ -14076,11 +14038,13 @@ addcmd('uncarpet', {'nocarpet'}, function(args, speaker)
 	if carpetLoop then
 		carpetLoop:Disconnect()
 		carpetLoop = nil
+	end
+	if carpetDied then
 		carpetDied:Disconnect()
 		carpetDied = nil
-		carpet:Stop()
-		carpetAnim:Destroy()
 	end
+	if carpet then carpet:Stop() carpet = nil end
+	if carpetAnim then carpetAnim:Destroy() carpetAnim = nil end
 end)
 
 addcmd('friend', {}, function(args, speaker)
@@ -14677,272 +14641,6 @@ addcmd('unautoflashback',{'unautodiedtp'},function(args, speaker)
 	notify("Auto Flash Back", "Disabled")
 end)
 
-spinhats = nil
-addcmd('hatspin',{'spinhats'},function(args, speaker)
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	if not humanoid then return end
-
-	local hatspinsp = tonumber(args[1]) or 100
-
-	execCmd('unhatspin')
-	task.wait(.5)
-
-	local tbofhats = {}
-	for _, v in humanoid:GetAccessories() do
-		if not v:FindFirstChild("Handle") then continue end
-		local keep = Instance.new("BodyPosition") 
-		keep.Name = randomString()
-		keep.Parent = v.Handle
-
-		local spin = Instance.new("BodyAngularVelocity") 
-		spin.Name = randomString() 
-		spin.Parent = v.Handle
-		
-		local desny = v.Handle:FindFirstChildOfClass("Weld")
-		if desny then desny:Destroy() end
-
-		spin.AngularVelocity = Vector3.new(0, hatspinsp, 0)
-		spin.MaxTorque = Vector3.new(0, hatspinsp * 2, 0)
-
-		keep.P = 30000
-		keep.D = 50
-
-		table.insert(tbofhats, keep)
-	end
-
-	spinhats = RunService.Stepped:Connect(function()
-		if not getHead(speaker.Character) then return end
-		for _, ke in tbofhats do
-			ke.Position = getHead(speaker.Character).Position
-		end
-	end)
-end)
-
-addcmd('unhatspin',{'unspinhats'},function(args, speaker)
-	if spinhats then
-		spinhats:Disconnect()
-		spinhats = nil
-	end
-
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
-	if not humanoid then return end
-
-	for _, v in humanoid:GetAccessories() do
-		if not v:FindFirstChild("Handle") then continue end
-		v.Parent = workspace
-		for i,c in v.Handle:GetChildren() do
-			if c:IsA("BodyPosition") or c:IsA("BodyAngularVelocity") then
-				c:Destroy()
-			end
-		end
-		wait()
-		v.Parent = speaker.Character
-	end
-end)
-
-addcmd('clearhats',{'cleanhats'},function(args, speaker)
-	if firetouchinterest then
-		local character = speaker.Character
-		if not character then return end
-
-		local humanoid = character:FindFirstChildWhichIsA("Humanoid")
-		if not humanoid then return end
-
-		if not getRoot(character) then return end
-		local Old = getRoot(character).CFrame
-		local Hats = {}
-
-		for _, child in workspace:GetChildren() do
-			if child:IsA("Accessory") then
-				table.insert(Hats, child)
-			end
-		end
-
-		for _, accessory in humanoid:GetAccessories() do
-			accessory:Destroy()
-		end
-
-		for i = 1, #Hats do
-			repeat RunService.Heartbeat:Wait() until Hats[i]
-			firetouchinterest(Hats[i].Handle,getRoot(character),0)
-			repeat RunService.Heartbeat:Wait() until character:FindFirstChildOfClass("Accessory")
-			character:FindFirstChildOfClass("Accessory"):Destroy()
-			repeat RunService.Heartbeat:Wait() until not character:FindFirstChildOfClass("Accessory")
-		end
-
-		execCmd("reset")
-
-		character = speaker.CharacterAdded:Wait()
-		
-		for i = 1,20 do 
-			RunService.Heartbeat:Wait()
-			local htroot = getRoot(character)
-			if htroot then htroot.CFrame = Old end
-		end
-	else
-		notify("Incompatible Exploit","Your exploit does not support this command (missing firetouchinterest)")
-	end
-end)
-
-addcmd('split', {'halve'}, function(args, speaker)
-	if r15(speaker) then
-		local lptorso = getTorso(speaker.Character)
-		if not lptorso then return end
-		local waist = lptorso:FindFirstChild("Waist")
-		if waist then waist:Destroy() end
-		if args[1] and (args[1]:lower() == 'float' or args[1]:lower() == 'anchor') then
-			lptorso.Anchored = true
-		end
-	else
-		notify('R15 Required', 'This command requires the r15 rig type')
-	end
-end)
-
-addcmd('nilchar', {}, function(args, speaker)
-	if speaker.Character ~= nil then
-		speaker.Character.Parent = nil
-	end
-end)
-
-addcmd('unnilchar',{'nonilchar'},function(args, speaker)
-	if speaker.Character ~= nil then
-		speaker.Character.Parent = workspace
-	end
-end)
-
-addcmd('noroot',{'removeroot','rroot'},function(args, speaker)
-	local char = speaker.Character
-	local root = getRoot(char)
-	if root then
-		char.Parent = nil
-		root:Destroy()
-		char.Parent = workspace
-	end
-end)
-
-addcmd('replaceroot',{'replacerootpart'},function(args, speaker)
-	local Char = speaker.Character
-	local HRP = getRoot(Char)
-	if HRP then
-		local OldParent = Char.Parent
-		local OldPos = HRP.CFrame
-		Char.Parent = game
-		local HRP1 = HRP:Clone()
-		HRP1.Parent = Char
-		HRP = HRP:Destroy()
-		HRP1.CFrame = OldPos
-		Char.Parent = OldParent
-	end
-end)
-
-addcmd('clearcharappearance',{'clearchar','clrchar'},function(args, speaker)
-	speaker:ClearCharacterAppearance()
-end)
-
-addcmd('equiptools', {}, function(args, speaker)
-	for _, v in speaker:FindFirstChildOfClass("Backpack"):GetChildren() do
-		if v:IsA("Tool") or v:IsA("HopperBin") then
-			v.Parent = speaker.Character
-		end
-	end
-end)
-
-addcmd('unequiptools', {}, function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid"):UnequipTools()
-end)
-
-function getCharacterAndBackpackTools(player)
-	local found = {}
-	local char = player.Character
-	local bp = player:FindFirstChildOfClass("Backpack")
-
-	if bp then
-		for _, item in bp:GetChildren() do
-			if item:IsA("Tool") then
-				table.insert(found, item)
-			end
-		end
-	end
-
-	if char then
-		for _, item in char:GetChildren() do
-			if item:IsA("Tool") then
-				table.insert(found, item)
-			end
-		end
-	end
-
-	return found
-end
-
-addcmd("dupetools", {"clonetools"}, function(args, speaker)
-	local loopNum = math.max(1, tonumber(args[1]) or 1)
-
-	local char = speaker.Character
-	if not char then return end
-	local hum = char:FindFirstChildWhichIsA("Humanoid")
-	local hrp = getRoot(char)
-	if not hum or not hrp then return end
-
-	local origCFrame = hrp.CFrame
-	local tempPos = Vector3.new(math.random(-2e5, 2e5), 2e5, math.random(-2e5, 2e5))
-
-	for i = 1, loopNum do
-		char = speaker.Character or speaker.CharacterAdded:Wait()
-		hum = char:WaitForChild("Humanoid")
-		hrp = hum.RootPart or char:WaitForChild("HumanoidRootPart")
-
-		char:MoveTo(tempPos)
-		task.wait(0.1)
-
-		local toolsToDrop = getCharacterAndBackpackTools(speaker)
-		local droppedTools = {}
-
-		for _, tool in toolsToDrop do
-			tool.Parent = char
-		end
-		task.wait()
-
-		for _, tool in toolsToDrop do
-			if tool.Parent == char then
-				tool.Parent = workspace
-				table.insert(droppedTools, tool)
-			end
-		end
-
-		hum.Health = 0
-
-		local newChar = speaker.CharacterAdded:Wait()
-		local newHum = newChar:WaitForChild("Humanoid")
-		local newHrp = newHum.RootPart or newChar:WaitForChild("HumanoidRootPart")
-		local newBp = speaker:WaitForChild("Backpack")
-
-		task.wait(0.15)
-		newChar:MoveTo(tempPos)
-		task.wait(0.1)
-
-		for _, tool in droppedTools do
-			if tool and tool.Parent == workspace then
-				local handle = tool:FindFirstChild("Handle")
-				if handle and handle:IsA("BasePart") then
-					firetouchinterest(newHrp, handle, 0)
-					firetouchinterest(newHrp, handle, 1)
-				end
-				tool.Parent = newBp
-			end
-		end
-
-		newHum:UnequipTools()
-		newHrp.CFrame = (i == loopNum) and origCFrame or CFrame.new(tempPos)
-
-		if i < loopNum then
-			task.wait(0.3)
-		end
-
-		tempPos = tempPos + Vector3.new(10, math.random(-5, 5), 0)
-	end
-end)
-
 anti_touched = {}
 addcmd('antitouch', {'notouch'}, function(args, speaker)
 	execCmd("unantitouch")
@@ -15220,13 +14918,53 @@ addcmd('disablestate', {}, function(args, speaker)
 	end
 end)
 
-addcmd('drophats',{'drophat'},function(args, speaker)
+addcmd('blockhead', {}, function(args, speaker)
+	speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
+end)
+
+addcmd('blockhats', {}, function(args, speaker)
+	for _, v in speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories() do
+		for i, c in v:GetDescendants() do
+			if c:IsA("SpecialMesh") then
+				c:Destroy()
+			end
+		end
+	end
+end)
+
+addcmd('blocktool', {}, function(args, speaker)
+	for _, v in speaker.Character:GetChildren() do
+		if v:IsA("Tool") or v:IsA("HopperBin") then
+			for i, c in v:GetDescendants() do
+				if c:IsA("SpecialMesh") then
+					c:Destroy()
+				end
+			end
+		end
+	end
+end)
+
+addcmd('creeper', {}, function(args, speaker)
+	if r15(speaker) then
+		speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
+		speaker.Character.LeftUpperArm:Destroy()
+		speaker.Character.RightUpperArm:Destroy()
+		speaker.Character:FindFirstChildWhichIsA("Humanoid"):RemoveAccessories()
+	else
+		speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
+		speaker.Character["Left Arm"]:Destroy()
+		speaker.Character["Right Arm"]:Destroy()
+		speaker.Character:FindFirstChildWhichIsA("Humanoid"):RemoveAccessories()
+	end
+end)
+
+addcmd('drophats', {'drophat'}, function(args, speaker)
 	for _, v in speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories() do
 		v.Parent = workspace
 	end
 end)
 
-addcmd('deletehats',{'nohats','rhats'},function(args, speaker)
+addcmd('deletehats', {'nohats', 'rhats'}, function(args, speaker)
 	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("Accessory") then
 			for _, p in v:GetDescendants() do
@@ -15238,7 +14976,277 @@ addcmd('deletehats',{'nohats','rhats'},function(args, speaker)
 	end
 end)
 
-addcmd('droptools',{'droptool'},function(args, speaker)
+addcmd('deleteaccessories', {'noaccessories', 'noaccessory'}, function(args, speaker)
+	speaker.Character:FindFirstChildWhichIsA("Humanoid"):RemoveAccessories()
+end)
+
+spinhats = nil
+addcmd('hatspin',{'spinhats'},function(args, speaker)
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	if not humanoid then return end
+
+	local hatspinsp = tonumber(args[1]) or 100
+
+	execCmd('unhatspin')
+	task.wait(.5)
+
+	local tbofhats = {}
+	for _, v in humanoid:GetAccessories() do
+		if not v:FindFirstChild("Handle") then continue end
+		local keep = Instance.new("BodyPosition") 
+		keep.Name = randomString()
+		keep.Parent = v.Handle
+
+		local spin = Instance.new("BodyAngularVelocity") 
+		spin.Name = randomString() 
+		spin.Parent = v.Handle
+		
+		local desny = v.Handle:FindFirstChildOfClass("Weld")
+		if desny then desny:Destroy() end
+
+		spin.AngularVelocity = Vector3.new(0, hatspinsp, 0)
+		spin.MaxTorque = Vector3.new(0, hatspinsp * 2, 0)
+
+		keep.P = 30000
+		keep.D = 50
+
+		table.insert(tbofhats, keep)
+	end
+
+	spinhats = RunService.Stepped:Connect(function()
+		if not getHead(speaker.Character) then return end
+		for _, ke in tbofhats do
+			ke.Position = getHead(speaker.Character).Position
+		end
+	end)
+end)
+
+addcmd('unhatspin',{'unspinhats'},function(args, speaker)
+	if spinhats then
+		spinhats:Disconnect()
+		spinhats = nil
+	end
+
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	if not humanoid then return end
+
+	for _, v in humanoid:GetAccessories() do
+		if not v:FindFirstChild("Handle") then continue end
+		v.Parent = workspace
+		for i,c in v.Handle:GetChildren() do
+			if c:IsA("BodyPosition") or c:IsA("BodyAngularVelocity") then
+				c:Destroy()
+			end
+		end
+		wait()
+		v.Parent = speaker.Character
+	end
+end)
+
+addcmd('clearhats',{'cleanhats'},function(args, speaker)
+	if firetouchinterest then
+		local character = speaker.Character
+		if not character then return end
+
+		local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+		if not humanoid then return end
+
+		if not getRoot(character) then return end
+		local Old = getRoot(character).CFrame
+		local Hats = {}
+
+		for _, child in workspace:GetChildren() do
+			if child:IsA("Accessory") then
+				table.insert(Hats, child)
+			end
+		end
+
+		for _, accessory in humanoid:GetAccessories() do
+			accessory:Destroy()
+		end
+
+		for i = 1, #Hats do
+			repeat RunService.Heartbeat:Wait() until Hats[i]
+			firetouchinterest(Hats[i].Handle,getRoot(character),0)
+			repeat RunService.Heartbeat:Wait() until character:FindFirstChildOfClass("Accessory")
+			character:FindFirstChildOfClass("Accessory"):Destroy()
+			repeat RunService.Heartbeat:Wait() until not character:FindFirstChildOfClass("Accessory")
+		end
+
+		execCmd("reset")
+
+		character = speaker.CharacterAdded:Wait()
+		
+		for i = 1,20 do 
+			RunService.Heartbeat:Wait()
+			local htroot = getRoot(character)
+			if htroot then htroot.CFrame = Old end
+		end
+	else
+		notify("Incompatible Exploit","Your exploit does not support this command (missing firetouchinterest)")
+	end
+end)
+
+addcmd('split', {'halve'}, function(args, speaker)
+	if r15(speaker) then
+		local lptorso = getTorso(speaker.Character)
+		if not lptorso then return end
+		local waist = lptorso:FindFirstChild("Waist")
+		if waist then waist:Destroy() end
+		if args[1] and (args[1]:lower() == 'float' or args[1]:lower() == 'anchor') then
+			lptorso.Anchored = true
+		end
+	else
+		notify('R15 Required', 'This command requires the r15 rig type')
+	end
+end)
+
+addcmd('nilchar', {}, function(args, speaker)
+	if speaker.Character ~= nil then
+		speaker.Character.Parent = nil
+	end
+end)
+
+addcmd('unnilchar',{'nonilchar'},function(args, speaker)
+	if speaker.Character ~= nil then
+		speaker.Character.Parent = workspace
+	end
+end)
+
+addcmd('noroot',{'removeroot','rroot'},function(args, speaker)
+	local char = speaker.Character
+	local root = getRoot(char)
+	if root then
+		char.Parent = nil
+		root:Destroy()
+		char.Parent = workspace
+	end
+end)
+
+addcmd('replaceroot',{'replacerootpart'},function(args, speaker)
+	local Char = speaker.Character
+	local HRP = getRoot(Char)
+	if HRP then
+		local OldParent = Char.Parent
+		local OldPos = HRP.CFrame
+		Char.Parent = game
+		local HRP1 = HRP:Clone()
+		HRP1.Parent = Char
+		HRP = HRP:Destroy()
+		HRP1.CFrame = OldPos
+		Char.Parent = OldParent
+	end
+end)
+
+addcmd('clearcharappearance',{'clearchar','clrchar'},function(args, speaker)
+	speaker:ClearCharacterAppearance()
+end)
+
+addcmd('equiptools', {}, function(args, speaker)
+	for _, v in speaker:FindFirstChildOfClass("Backpack"):GetChildren() do
+		if v:IsA("Tool") or v:IsA("HopperBin") then
+			v.Parent = speaker.Character
+		end
+	end
+end)
+
+addcmd('unequiptools', {}, function(args, speaker)
+	speaker.Character:FindFirstChildWhichIsA("Humanoid"):UnequipTools()
+end)
+
+function getCharacterAndBackpackTools(player)
+	local found = {}
+	local char = player.Character
+	local bp = player:FindFirstChildOfClass("Backpack")
+
+	if bp then
+		for _, item in bp:GetChildren() do
+			if item:IsA("Tool") then
+				table.insert(found, item)
+			end
+		end
+	end
+
+	if char then
+		for _, item in char:GetChildren() do
+			if item:IsA("Tool") then
+				table.insert(found, item)
+			end
+		end
+	end
+
+	return found
+end
+
+addcmd("dupetools", {"clonetools"}, function(args, speaker)
+	local loopNum = math.max(1, tonumber(args[1]) or 1)
+
+	local char = speaker.Character
+	if not char then return end
+	local hum = char:FindFirstChildWhichIsA("Humanoid")
+	local hrp = getRoot(char)
+	if not hum or not hrp then return end
+
+	local origCFrame = hrp.CFrame
+	local tempPos = Vector3.new(math.random(-2e5, 2e5), 2e5, math.random(-2e5, 2e5))
+
+	for i = 1, loopNum do
+		char = speaker.Character or speaker.CharacterAdded:Wait()
+		hum = char:WaitForChild("Humanoid")
+		hrp = hum.RootPart or char:WaitForChild("HumanoidRootPart")
+
+		char:MoveTo(tempPos)
+		task.wait(0.1)
+
+		local toolsToDrop = getCharacterAndBackpackTools(speaker)
+		local droppedTools = {}
+
+		for _, tool in toolsToDrop do
+			tool.Parent = char
+		end
+		task.wait()
+
+		for _, tool in toolsToDrop do
+			if tool.Parent == char then
+				tool.Parent = workspace
+				table.insert(droppedTools, tool)
+			end
+		end
+
+		hum.Health = 0
+
+		local newChar = speaker.CharacterAdded:Wait()
+		local newHum = newChar:WaitForChild("Humanoid")
+		local newHrp = newHum.RootPart or newChar:WaitForChild("HumanoidRootPart")
+		local newBp = speaker:WaitForChild("Backpack")
+
+		task.wait(0.15)
+		newChar:MoveTo(tempPos)
+		task.wait(0.1)
+
+		for _, tool in droppedTools do
+			if tool and tool.Parent == workspace then
+				local handle = tool:FindFirstChild("Handle")
+				if handle and handle:IsA("BasePart") then
+					firetouchinterest(newHrp, handle, 0)
+					firetouchinterest(newHrp, handle, 1)
+				end
+				tool.Parent = newBp
+			end
+		end
+
+		newHum:UnequipTools()
+		newHrp.CFrame = (i == loopNum) and origCFrame or CFrame.new(tempPos)
+
+		if i < loopNum then
+			task.wait(0.3)
+		end
+
+		tempPos = tempPos + Vector3.new(10, math.random(-5, 5), 0)
+	end
+end)
+
+addcmd('droptools', {'droptool'}, function(args, speaker)
 	local Character = speaker.Character
 	local Backpack = speaker:FindFirstChildOfClass("Backpack")
 	for _, v in Backpack:GetChildren() do
