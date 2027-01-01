@@ -10,7 +10,7 @@ end
 pcall(function() getgenv().IY_LOADED = true end)
 if not game:IsLoaded() then game.Loaded:Wait() end
 
-currentVersion = "6.6"
+currentVersion = "6.7"
 
 function missing(t, f, fallback)
 	if type(f) == t then return f end
