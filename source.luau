@@ -8154,7 +8154,7 @@ waypointParts = {}
 addcmd('showwaypoints',{'showwp','showwps'},function(args, speaker)
 	execCmd('hidewaypoints')
 	wait()
-	for i,_ in pairs(WayPoints) do
+	for i, _ in pairs(WayPoints) do
 		local x = WayPoints[i].COORD[1]
 		local y = WayPoints[i].COORD[2]
 		local z = WayPoints[i].COORD[3]
@@ -8174,7 +8174,7 @@ addcmd('showwaypoints',{'showwp','showwps'},function(args, speaker)
 	end
 
 	local pwppos
-	for i,v in pairs(pWayPoints) do
+	for _, v in pairs(pWayPoints) do
 		pwppos = pWayPoints[i].COORD[1] 
 		if not pwppos or not pwppos.Parent then continue end
 		local view = Instance.new("BoxHandleAdornment")
@@ -8188,7 +8188,7 @@ addcmd('showwaypoints',{'showwp','showwps'},function(args, speaker)
 end)
 
 addcmd('hidewaypoints',{'hidewp','hidewps'},function(args, speaker)
-	for i,v in pairs(waypointParts) do
+	for _, v in pairs(waypointParts) do
 		v:Destroy()
 	end
 	waypointParts = {}
@@ -10779,7 +10779,7 @@ end)
 addcmd('age', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local ages = {}
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local p = Players[v]
 		table.insert(ages, p.Name.."'s age is: "..p.AccountAge)
 	end
@@ -10789,7 +10789,7 @@ end)
 addcmd('chatage', {}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local ages = {}
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local p = Players[v]
 		table.insert(ages, p.Name.."'s age is: "..p.AccountAge)
 	end
@@ -10800,7 +10800,7 @@ end)
 addcmd('joindate',{'jd'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local dates = {}
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local p = Players[v]
 
 		local secondsOld = p.AccountAge * 24 * 60 * 60
@@ -10815,7 +10815,7 @@ end)
 addcmd('chatjoindate',{'cjd'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local dates = {}
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local p = Players[v]
 
 		local secondsOld = p.AccountAge * 24 * 60 * 60
@@ -10830,7 +10830,7 @@ end)
 
 addcmd('copyname',{'copyuser'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local name = tostring(Players[v].Name)
 		toClipboard(name)
 	end
@@ -10838,9 +10838,9 @@ end)
 
 addcmd('userid',{'id'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local id = tostring(Players[v].UserId)
-		notify('User ID',id)
+		notify('User ID', id)
 	end
 end)
 
@@ -10858,7 +10858,7 @@ end)
 
 addcmd('copyid',{'copyuserid'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local id = tostring(Players[v].UserId)
 		toClipboard(id)
 	end
@@ -10896,7 +10896,7 @@ end)
 
 addcmd('appearanceid',{'aid'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local aid = tostring(Players[v].CharacterAppearanceId)
 		notify('Appearance ID',aid)
 	end
@@ -10904,7 +10904,7 @@ end)
 
 addcmd('copyappearanceid',{'caid'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
-	for i,v in pairs(players) do
+	for _, v in pairs(players) do
 		local aid = tostring(Players[v].CharacterAppearanceId)
 		toClipboard(aid)
 	end
@@ -11147,9 +11147,9 @@ addcmd('vehiclenoclip',{'vnoclip'},function(args, speaker)
 	task.wait(0.1)
 	execCmd('noclip')
 
-	for i,v in pairs(vehicleModel:GetDescendants()) do
+	for _, v in pairs(vehicleModel:GetDescendants()) do
 		if v:IsA("BasePart") and v.CanCollide then
-			table.insert(vnoclipParts,v)
+			table.insert(vnoclipParts, v)
 			v.CanCollide = false
 		end
 	end
@@ -11157,7 +11157,7 @@ end)
 
 addcmd("vehicleclip", {"vclip", "unvnoclip", "unvehiclenoclip"}, function(args, speaker)
 	execCmd("clip")
-	for i, v in pairs(vnoclipParts) do
+	for _, v in pairs(vnoclipParts) do
 		if v and v.Parent then
 			v.CanCollide = true
 		end
@@ -11462,9 +11462,9 @@ end)
 addcmd('freeze',{'fr'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	if players ~= nil then
-		for i,v in pairs(players) do
+		for _, v in pairs(players) do
 			task.spawn(function()
-				for i, x in next, Players[v].Character:GetDescendants() do
+				for _, x in next, Players[v].Character:GetDescendants() do
 					if x:IsA("BasePart") and not x.Anchored then
 						x.Anchored = true
 					end
@@ -11477,9 +11477,9 @@ end)
 addcmd('thaw',{'unfreeze','unfr'},function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	if players ~= nil then
-		for i,v in pairs(players) do
+		for _, v in pairs(players) do
 			task.spawn(function()
-				for i, x in next, Players[v].Character:GetDescendants() do
+				for _, x in next, Players[v].Character:GetDescendants() do
 					if x.Name ~= floatName and x:IsA("BasePart") and x.Anchored then
 						x.Anchored = false
 					end
@@ -11537,7 +11537,7 @@ addcmd('muteboombox',{'mutebb'},function(args, speaker)
 	check_nrf()
 	local players = getPlayer(args[1], speaker)
 	if players ~= nil then
-		for i,v in pairs(players) do
+		for _, v in pairs(players) do
 			task.spawn(function()
 				for i, x in next, Players[v].Character:GetDescendants() do
 					if x:IsA("Sound") and x.Playing == true then
@@ -11558,7 +11558,7 @@ addcmd('unmuteboombox',{'unmutebb'},function(args, speaker)
 	check_nrf()
 	local players = getPlayer(args[1], speaker)
 	if players ~= nil then
-		for i,v in pairs(players) do
+		for _, v in pairs(players) do
 			task.spawn(function()
 				for i, x in next, Players[v].Character:GetDescendants() do
 					if x:IsA("Sound") and x.Playing == false then
@@ -12230,7 +12230,7 @@ addcmd("rehead", {"unheadless"}, function(args, speaker)
 end)
 
 addcmd('naked', {}, function(args, speaker)
-	for i,v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in pairs(speaker.Character:GetDescendants()) do
 		if v:IsA("Clothing") or v:IsA("ShirtGraphic") then
 			v:Destroy()
 		end
@@ -12238,7 +12238,7 @@ addcmd('naked', {}, function(args, speaker)
 end)
 
 addcmd('noface',{'removeface'},function(args, speaker)
-	for i,v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in pairs(speaker.Character:GetDescendants()) do
 		if v:IsA("Decal") and v.Name == 'face' then
 			v:Destroy()
 		end
@@ -12588,7 +12588,7 @@ addcmd("team", {}, function(args, speaker)
 end)
 
 addcmd('nobgui',{'unbgui','nobillboardgui','unbillboardgui','noname','rohg'},function(args, speaker)
-	for i,v in pairs(speaker.Character:GetDescendants())do
+	for _, v in pairs(speaker.Character:GetDescendants()) do
 		if v:IsA("BillboardGui") or v:IsA("SurfaceGui") then
 			v:Destroy()
 		end
@@ -12597,7 +12597,7 @@ end)
 
 addcmd('loopnobgui',{'loopunbgui','loopnobillboardgui','loopunbillboardgui','loopnoname','looprohg'},function(args, speaker)
  	execCmd("unloopnobgui")
-	for i,v in pairs(speaker.Character:GetDescendants())do
+	for _, v in pairs(speaker.Character:GetDescendants()) do
 		if v:IsA("BillboardGui") or v:IsA("SurfaceGui") then
 			v:Destroy()
 		end
@@ -12817,7 +12817,7 @@ addcmd('animspeed', {}, function(args, speaker)
 	local Char = speaker.Character
 	local Hum = Char:FindFirstChildOfClass("AnimationController") or Char:FindFirstChildWhichIsA("Humanoid")
 
-	for i,v in next, Hum:GetPlayingAnimationTracks() do
+	for _, v in next, Hum:GetPlayingAnimationTracks() do
 		v:AdjustSpeed(tonumber(args[1] or 1))
 	end
 end)
@@ -13646,12 +13646,12 @@ addcmd('tools',{'gears'},function(args, speaker)
 end)
 
 addcmd('notools',{'rtools','clrtools','removetools','deletetools','dtools'},function(args, speaker)
-	for i,v in pairs(speaker:FindFirstChildOfClass("Backpack"):GetDescendants()) do
+	for _, v in pairs(speaker:FindFirstChildOfClass("Backpack"):GetDescendants()) do
 		if v:IsA('Tool') or v:IsA('HopperBin') then
 			v:Destroy()
 		end
 	end
-	for i,v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in pairs(speaker.Character:GetDescendants()) do
 		if v:IsA('Tool') or v:IsA('HopperBin') then
 			v:Destroy()
 		end
@@ -13659,7 +13659,7 @@ addcmd('notools',{'rtools','clrtools','removetools','deletetools','dtools'},func
 end)
 
 addcmd('deleteselectedtool',{'dst'},function(args, speaker)
-	for i,v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in pairs(speaker.Character:GetDescendants()) do
 		if v:IsA('Tool') or v:IsA('HopperBin') then
 			v:Destroy()
 		end
