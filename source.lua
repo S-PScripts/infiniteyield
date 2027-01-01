@@ -17167,7 +17167,7 @@ end)
 
 pcall(function()
 if getgenv().IY_NSFW then
-addcmd("bang", {"rape"}, function(args, speaker)
+addcmd("bang", {}, function(args, speaker)
 	execCmd("unbang")
 	task.wait()
 	local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
