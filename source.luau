@@ -1977,9 +1977,9 @@ table.insert(text1,selectJoin)
 
 function create(data)
 	local insts = {}
-	for i,v in pairs(data) do insts[v[1]] = Instance.new(v[2]) end
+	for i, v in pairs(data) do insts[v[1]] = Instance.new(v[2]) end
 
-	for _,v in pairs(data) do
+	for _, v in pairs(data) do
 		for prop,val in pairs(v[3]) do
 			if type(val) == "table" then
 				insts[v[1]][prop] = insts[val[1]]
@@ -2451,7 +2451,7 @@ eventEditor = (function()
 	local function resizeList()
 		local size = 0
 
-		for i,v in pairs(eventListHolder:GetChildren()) do
+		for i, v in pairs(eventListHolder:GetChildren()) do
 			if v.Name == "EventTemplate" then
 				size = size + 20
 				if v.Expand.Rotation == 90 then
@@ -2472,7 +2472,7 @@ eventEditor = (function()
 	local function resizeSettingsList()
 		local size = 0
 
-		for i,v in pairs(settingsList:GetChildren()) do
+		for i, v in pairs(settingsList:GetChildren()) do
 			if v:IsA("Frame") then
 				size = size + v.AbsoluteSize.Y
 			end
@@ -2511,7 +2511,7 @@ eventEditor = (function()
 	local function openSettingsEditor(event,cmd)
 		currentlyEditingCmd = cmd
 
-		for i,v in pairs(settingsList:GetChildren()) do if v:IsA("Frame") then v:Destroy() end end
+		for i, v in pairs(settingsList:GetChildren()) do if v:IsA("Frame") then v:Destroy() end end
 
 		local delayEditor = settingsTemplates.DelayEditor:Clone()
 		delayEditor.Secs.FocusLost:Connect(function()
@@ -2526,7 +2526,7 @@ eventEditor = (function()
 		table.insert(text1,delayEditor.Secs.Label)
 		delayEditor.Parent = settingsList
 
-		for i,v in pairs(event.sets) do
+		for i, v in pairs(event.sets) do
 			if v.Type == "Player" then
 				local template = settingsTemplates.Players:Clone()
 				template.Title.Text = v.Name or "Player"
@@ -2680,7 +2680,7 @@ eventEditor = (function()
 	local function defaultSettings(ev)
 		local res = {}
 
-		for i,v in pairs(ev.sets) do
+		for i, v in pairs(ev.sets) do
 			if v.Type == "Player" then
 				res[#res+1] = v.Default or 0
 			elseif v.Type == "String" then
@@ -2694,7 +2694,7 @@ eventEditor = (function()
 	end
 
 	local function refreshList()
-		for i,v in pairs(eventListHolder:GetChildren()) do if v:IsA("Frame") then v:Destroy() end end
+		for i, v in pairs(eventListHolder:GetChildren()) do if v:IsA("Frame") then v:Destroy() end end
 
 		for name,event in pairs(events) do
 			local eventF = eventTemplate:Clone()
@@ -2714,7 +2714,7 @@ eventEditor = (function()
 			end)
 
 			local function refreshCommands()
-				for i,v in pairs(eventF.Cmds.Holder:GetChildren()) do
+				for i, v in pairs(eventF.Cmds.Holder:GetChildren()) do
 					if v.Name == "CmdTemplate" then
 						v:Destroy()
 					end
@@ -2783,7 +2783,7 @@ eventEditor = (function()
 
 	local function saveData()
 		local result = {}
-		for i,v in pairs(events) do
+		for i, v in pairs(events) do
 			result[i] = v.commands
 		end
 		return HttpService:JSONEncode(result)
@@ -2791,7 +2791,7 @@ eventEditor = (function()
 
 	local function loadData(str)
 		local data = HttpService:JSONDecode(str)
-		for i,v in pairs(data) do
+		for i, v in pairs(data) do
 			if events[i] then
 				events[i].commands = v
 			end
@@ -2942,7 +2942,7 @@ reference = (function()
 		{115,"Frame",{BackgroundColor3=Color3.new(0.1803921610117,0.1803921610117,0.1843137294054),BorderSizePixel=0,Name="Line",Parent={112},Position=UDim2.new(0,10,1,-1),Size=UDim2.new(1,-20,0,1),Visible=false,ZIndex=10,}},
 		{116,"TextButton",{BackgroundColor3=Color3.new(0.48627451062202,0.61960786581039,0.85098040103912),BorderColor3=Color3.new(0.1803921610117,0.1803921610117,0.1843137294054),Font=4,Name="InviteButton",Parent={112},Position=UDim2.new(0,5,0,75),Size=UDim2.new(1,-10,0,25),Text="Copy Discord Invite Link (https://discord.gg/78ZuWSq)",TextColor3=Color3.new(0.1803921610117,0.1803921610117,0.1843137294054),TextSize=16,ZIndex=10,}},
 	})
-	for i,v in pairs(main.Content.List:GetDescendants()) do
+	for i, v in pairs(main.Content.List:GetDescendants()) do
 		if v:IsA("TextLabel") then
 			table.insert(text1,v)
 		end
@@ -3363,7 +3363,7 @@ function CreateLabel(Name, Text)
 			scroll_2:ClearAllChildren()
 		end
 		local alls = 0
-		for i,v in pairs(scroll_2:GetChildren()) do
+		for i, v in pairs(scroll_2:GetChildren()) do
 			if v then
 				alls = v.Size.Y.Offset + alls
 			end
@@ -3482,22 +3482,22 @@ end)
 
 function updateColors(color,ctype)
 	if ctype == shade1 then
-		for i,v in pairs(shade1) do
+		for i, v in pairs(shade1) do
 			v.BackgroundColor3 = color
 		end
 		currentShade1 = color
 	elseif ctype == shade2 then
-		for i,v in pairs(shade2) do
+		for i, v in pairs(shade2) do
 			v.BackgroundColor3 = color
 		end
 		currentShade2 = color
 	elseif ctype == shade3 then
-		for i,v in pairs(shade3) do
+		for i, v in pairs(shade3) do
 			v.BackgroundColor3 = color
 		end
 		currentShade3 = color
 	elseif ctype == text1 then
-		for i,v in pairs(text1) do
+		for i, v in pairs(text1) do
 			v.TextColor3 = color
 			if v:IsA("TextBox") then
 				v.PlaceholderColor3 = color	
@@ -3505,12 +3505,12 @@ function updateColors(color,ctype)
 		end
 		currentText1 = color
 	elseif ctype == text2 then
-		for i,v in pairs(text2) do
+		for i, v in pairs(text2) do
 			v.TextColor3 = color
 		end
 		currentText2 = color
 	elseif ctype == scroll then
-		for i,v in pairs(scroll) do
+		for i, v in pairs(scroll) do
 			v.ScrollBarImageColor3 = color
 		end
 		currentScroll = color
@@ -3828,7 +3828,7 @@ ColorsButton.MouseButton1Click:Connect(function()
 
 				local row = 0
 				local column = 0
-				for i,v in pairs(basicColors) do
+				for i, v in pairs(basicColors) do
 					local newColor = colorChoice:Clone()
 					newColor.BackgroundColor3 = v
 					newColor.Position = UDim2.new(0,1 + 30*column,0,21 + 23*row)
@@ -4266,7 +4266,7 @@ ChoosePart.MouseButton1Click:Connect(function()
 		local tpNameExt = ''
 		local function handleWpNames()
 			local FoundDupe = false
-			for i,v in pairs(pWayPoints) do
+			for i, v in pairs(pWayPoints) do
 				if v.NAME:lower() == selected.Adornee.Name:lower()..tpNameExt then
 					FoundDupe = true
 				end
@@ -4423,7 +4423,7 @@ IndexContents = function(str,bool,cmdbar,Ianim)
 	end
 	if #chunks > 0 then str = chunks[#chunks] end
 	if str:sub(1,1) == "!" then str = str:sub(2) end
-	for i,v in next, frame:GetChildren() do
+	for i, v in next, frame:GetChildren() do
 		if v:IsA("TextButton") then
 			if bool then
 				if Match(v.Text,str) then
@@ -5211,7 +5211,7 @@ end
 
 function FindInTable(tbl,val)
 	if tbl == nil then return false end
-	for _,v in pairs(tbl) do
+	for _, v in pairs(tbl) do
 		if v == val then return true end
 	end 
 	return false
@@ -5389,7 +5389,7 @@ function parseColor(input)
 end
 
 findCmd=function(cmd_name)
-	for i,v in pairs(cmds)do
+	for i, v in pairs(cmds)do
 		if v.NAME:lower()==cmd_name:lower() or FindInTable(v.ALIAS,cmd_name:lower()) then
 			return v
 		end
@@ -5606,7 +5606,7 @@ SpecialPlayerCases = {
 	["all"] = function(speaker) return Players:GetPlayers() end,
 	["others"] = function(speaker)
 		local plrs = {}
-		for i,v in pairs(Players:GetPlayers()) do
+		for i, v in pairs(Players:GetPlayers()) do
 			if v ~= speaker then
 				table.insert(plrs,v)
 			end
@@ -5824,22 +5824,22 @@ end
 function onlyIncludeInTable(tab,matches)
 	local matchTable = {}
 	local resultTable = {}
-	for i,v in pairs(matches) do matchTable[v.Name] = true end
-	for i,v in pairs(tab) do if matchTable[v.Name] then table.insert(resultTable,v) end end
+	for i, v in pairs(matches) do matchTable[v.Name] = true end
+	for i, v in pairs(tab) do if matchTable[v.Name] then table.insert(resultTable,v) end end
 	return resultTable
 end
 
 function removeTableMatches(tab,matches)
 	local matchTable = {}
 	local resultTable = {}
-	for i,v in pairs(matches) do matchTable[v.Name] = true end
-	for i,v in pairs(tab) do if not matchTable[v.Name] then table.insert(resultTable,v) end end
+	for i, v in pairs(matches) do matchTable[v.Name] = true end
+	for i, v in pairs(tab) do if not matchTable[v.Name] then table.insert(resultTable,v) end end
 	return resultTable
 end
 
 function getPlayersByName(Name)
 	local Name,Len,Found = string.lower(Name),#Name,{}
-	for _,v in pairs(Players:GetPlayers()) do
+	for _, v in pairs(Players:GetPlayers()) do
 		if Name:sub(0,1) == '@' then
 			if string.sub(string.lower(v.Name),1,Len-1) == Name:sub(2) then
 				table.insert(Found,v)
@@ -5864,7 +5864,7 @@ function getPlayer(list,speaker)
 		local tokens = toTokens(name)
 		local initialPlayers = Players:GetPlayers()
 
-		for i,v in pairs(tokens) do
+		for i, v in pairs(tokens) do
 			if v.Operator == "+" then
 				local tokenContent = v.Name
 				local foundCase = false
@@ -5894,11 +5894,11 @@ function getPlayer(list,speaker)
 			end
 		end
 
-		for i,v in pairs(initialPlayers) do table.insert(foundList,v) end
+		for i, v in pairs(initialPlayers) do table.insert(foundList,v) end
 	end
 
 	local foundNames = {}
-	for i,v in pairs(foundList) do table.insert(foundNames,v.Name) end
+	for i, v in pairs(foundList) do table.insert(foundNames,v.Name) end
 
 	return foundNames
 end
@@ -6402,7 +6402,7 @@ function onInputBegan(input,gameProcessed)
 		keySelected = true
 	end
 	if not gameProcessed and #binds > 0 then
-		for i,v in pairs(binds) do
+		for i, v in pairs(binds) do
 			if not v.ISKEYUP then
 				if (input.UserInputType == Enum.UserInputType.Keyboard and v.KEY:lower()==tostring(input.KeyCode):lower()) or (input.UserInputType == Enum.UserInputType.MouseButton1 and v.KEY:lower()=='leftclick') or (input.UserInputType == Enum.UserInputType.MouseButton2 and v.KEY:lower()=='rightclick') then
 					if v.TOGGLE then
@@ -6424,7 +6424,7 @@ end
 
 function onInputEnded(input,gameProcessed)
 	if not gameProcessed and #binds > 0 then
-		for i,v in pairs(binds) do
+		for i, v in pairs(binds) do
 			if v.ISKEYUP then
 				if (input.UserInputType == Enum.UserInputType.Keyboard and v.KEY:lower()==tostring(input.KeyCode):lower()) or (input.UserInputType == Enum.UserInputType.MouseButton1 and v.KEY:lower()=='leftclick') or (input.UserInputType == Enum.UserInputType.MouseButton2 and v.KEY:lower()=='rightclick') then
 					execCmd(v.COMMAND,Players.LocalPlayer)
@@ -6487,7 +6487,7 @@ clickFor = false
 clickType = "bang"
 clickTouch = false
 IYMouse.Button1Down:Connect(function()
-	for i,v in pairs(binds) do
+	for i, v in pairs(binds) do
 		if v.COMMAND == 'clicktp' then
 			local input = v.KEY
 			if input == 'RightClick' and UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2) and Players.LocalPlayer.Character then
@@ -6577,12 +6577,12 @@ function deletePlugin(name)
 			table.remove(cmds, i)
 		end
 	end
-	for i,v in pairs(CMDsF:GetChildren()) do
+	for i, v in pairs(CMDsF:GetChildren()) do
 		if v.Name == 'PLUGIN_'..pName then
 			v:Destroy()
 		end
 	end
-	for i,v in pairs(PluginsTable) do
+	for i, v in pairs(PluginsTable) do
 		if v == pName then
 			table.remove(PluginsTable, i)
 			notify('Removed Plugin',pName..' was removed')
@@ -6599,7 +6599,7 @@ function refreshplugins(dontSave)
 	if Holder_5 then
 		Holder_5:ClearAllChildren()
 		Holder_5.CanvasSize = UDim2.new(0, 0, 0, 10)
-		for i,v in pairs(PluginsTable) do
+		for i, v in pairs(PluginsTable) do
 			local pName = v
 			local YSize = 25
 			local Position = ((i * YSize) - YSize)
@@ -6635,7 +6635,7 @@ function LoadPlugin(val,startup)
 	local function handlePluginError(plerror)
 		notify('Plugin Error','An error occurred with the plugin, "'..val..'" and it could not be loaded')
 		if FindInTable(PluginsTable,val) then
-			for i,v in pairs(PluginsTable) do
+			for i, v in pairs(PluginsTable) do
 				if v == val then
 					table.remove(PluginsTable,i)
 				end
@@ -6664,7 +6664,7 @@ function LoadPlugin(val,startup)
 		addcmdtext('',val)
 		addcmdtext(string.upper('--'..plugin["PluginName"]),val,plugin["PluginDescription"])
 		if plugin["Commands"] then
-			for i,v in pairs(plugin["Commands"]) do 
+			for i, v in pairs(plugin["Commands"]) do 
 				local cmdExt = ''
 				local cmdName = i
 				local function handleNames()
@@ -7402,7 +7402,7 @@ addcmd("serverhop", {"shop", "hop"}, function(args, speaker)
 	local body = HttpService:JSONDecode(req)
 
 	if body and body.data then
-		for i, v in next, body.data do
+		for _, v in next, body.data do
 			if type(v) == "table" and tonumber(v.playing) and tonumber(v.maxPlayers) and v.playing < v.maxPlayers and v.id ~= JobId then
 				if findingsmallest then
 					if v.playing < lowestplrcount then
@@ -7987,7 +7987,7 @@ addcmd('swim', {}, function(args, speaker)
 		
 	local enums = Enum.HumanoidStateType:GetEnumItems()
 	table.remove(enums, table.find(enums, Enum.HumanoidStateType.None))
-	for i, v in pairs(enums) do
+	for _, v in pairs(enums) do
 		swimhum:SetStateEnabled(v, false)
 	end
 		
@@ -8021,7 +8021,7 @@ addcmd('unswim', {'noswim'}, function(args, speaker)
 	local enums = Enum.HumanoidStateType:GetEnumItems()
 	table.remove(enums, table.find(enums, Enum.HumanoidStateType.None))
 	if not swimhum then return end
-	for i, v in pairs(enums) do
+	for _, v in pairs(enums) do
 		swimhum:SetStateEnabled(v, true)
 	end
 end)
@@ -12888,7 +12888,7 @@ addcmd('stopanimations', {'stopanims', 'stopanim'}, function(args, speaker)
 	local Hum = Char and (Char:FindFirstChildWhichIsA("Humanoid") or Char:FindFirstChildOfClass("AnimationController"))
 	if not Hum then return end
 
-	for i, v in next, Hum:GetPlayingAnimationTracks() do
+	for _, v in next, Hum:GetPlayingAnimationTracks() do
 		v:Stop()
 	end
 end)
@@ -13294,7 +13294,7 @@ end)
 
 function getposer(arg, speaker, state)
 	local players = getPlayer(arg, speaker)
-	for i, v in pairs(players) do
+	for _, v in pairs(players) do
 		local char = Players[v].Character
 		local pos = char and (getRoot(char) or char:FindFirstChildWhichIsA("BasePart"))
 		pos = pos and pos.Position
@@ -13975,7 +13975,7 @@ addcmd('blockhead', {}, function(args, speaker)
 end)
 
 addcmd('blockhats', {}, function(args, speaker)
-	for _,v in pairs(speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories()) do
+	for _, v in pairs(speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories()) do
 		for i,c in pairs(v:GetDescendants()) do
 			if c:IsA("SpecialMesh") then
 				c:Destroy()
@@ -13985,7 +13985,7 @@ addcmd('blockhats', {}, function(args, speaker)
 end)
 
 addcmd('blocktool', {}, function(args, speaker)
-	for _,v in pairs(speaker.Character:GetChildren()) do
+	for _, v in pairs(speaker.Character:GetChildren()) do
 		if v:IsA("Tool") or v:IsA("HopperBin") then
 			for i,c in pairs(v:GetDescendants()) do
 				if c:IsA("SpecialMesh") then
@@ -14688,7 +14688,7 @@ addcmd('hatspin',{'spinhats'},function(args, speaker)
 	task.wait(.5)
 
 	local tbofhats = {}
-	for _,v in pairs(humanoid:GetAccessories()) do
+	for _, v in pairs(humanoid:GetAccessories()) do
 		if not v:FindFirstChild("Handle") then continue end
 		local keep = Instance.new("BodyPosition") 
 		keep.Name = randomString()
@@ -14727,7 +14727,7 @@ addcmd('unhatspin',{'unspinhats'},function(args, speaker)
 	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
 	if not humanoid then return end
 
-	for _,v in pairs(humanoid:GetAccessories()) do
+	for _, v in pairs(humanoid:GetAccessories()) do
 		if not v:FindFirstChild("Handle") then continue end
 		v.Parent = workspace
 		for i,c in pairs(v.Handle:GetChildren()) do
@@ -15221,7 +15221,7 @@ addcmd('disablestate', {}, function(args, speaker)
 end)
 
 addcmd('drophats',{'drophat'},function(args, speaker)
-	for _,v in pairs(speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories()) do
+	for _, v in pairs(speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories()) do
 		v.Parent = workspace
 	end
 end)
@@ -15433,7 +15433,7 @@ addcmd('fling', {}, function(args, speaker)
 	bambam.AngularVelocity = Vector3.new(0,99999,0)
 	bambam.MaxTorque = Vector3.new(0,math.huge,0)
 	bambam.P = math.huge
-	for i, v in next, speaker.Character:GetChildren() do
+	for _, v in next, speaker.Character:GetChildren() do
 		if v:IsA("BasePart") then
 			v.Massless = true
 			v.Velocity = Vector3.zero
@@ -15576,7 +15576,7 @@ addcmd('invisfling', {}, function(args, speaker)
 	z2:Clone()
 	Hum.Parent = speaker.Character
 	local root = getRoot(speaker.Character)
-	for i, v in pairs(speaker.Character:GetChildren()) do
+	for _, v in pairs(speaker.Character:GetChildren()) do
 		if v ~= root and v.Name ~= "Humanoid" then
 			v:Destroy()
 		end
@@ -15782,7 +15782,7 @@ addcmd("infpathtools", {} , function(args, speaker)
 
         infinitypathtool = RunService.Heartbeat:Connect(function()
 			if not speaker.Character or not speaker:FindFirstChildOfClass("Backpack") then return end
-            for i, v in pairs(speaker.Character:GetChildren()) do
+            for _, v in pairs(speaker.Character:GetChildren()) do
                 if v:IsA("Tool") then
                     theta = theta + 0.02
 
@@ -17448,7 +17448,7 @@ for _, plr in pairs(Players:GetPlayers()) do
 end
 
 if spawnCmds and #spawnCmds > 0 then
-	for i,v in pairs(spawnCmds) do
+	for i, v in pairs(spawnCmds) do
 		eventEditor.AddCmd("OnSpawn",{v.COMMAND or "",{0},v.DELAY or 0})
 	end
 	updatesaves()
@@ -17462,7 +17462,7 @@ eventEditor.FireEvent("OnExecute")
 
 if aliases and #aliases > 0 then
 	local cmdMap = {}
-	for i,v in pairs(cmds) do
+	for i, v in pairs(cmds) do
 		cmdMap[v.NAME:lower()] = v
 		for _,alias in pairs(v.ALIAS) do
 			cmdMap[alias:lower()] = v
