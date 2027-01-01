@@ -5801,7 +5801,7 @@ SpecialPlayerCases = {
 	end,
 	["npcs"] = function(speaker,args)
 		local returns = {}
-		for _, v in pairs(workspace:GetDescendants()) do
+		for _, v in workspace:GetDescendants() do
 			if v:IsA("Model") and getRoot(v) and v:FindFirstChildWhichIsA("Humanoid") and Players:GetPlayerFromCharacter(v) == nil then
 				local clone = Instance.new("Player")
 				clone.Name = v.Name .. " - " .. v:FindFirstChildWhichIsA("Humanoid").DisplayName
@@ -8764,7 +8764,7 @@ addcmd("antilag", {"boostfps", "lowgraphics"}, function(args, speaker)
 
 	settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
 
-	for _, v in pairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") then
 			v.CastShadow = false
 			v.Material = Enum.Material.Plastic
@@ -9485,7 +9485,7 @@ addcmd('viewpart', {'viewp'}, function(args, speaker)
     execCmd("unview nonotify")
 	if args[1] then
         local vpname = getstring(1, args):lower() 
-		for _, v in pairs(workspace:GetDescendants()) do
+		for _, v in workspace:GetDescendants() do
 			if v.Name:lower() == vpname and v:IsA("BasePart") then
                 viewing = true
 				task.wait(0.1)
@@ -10227,7 +10227,7 @@ addcmd('camdistance', {}, function(args, speaker)
 end)
 
 addcmd('unlockws',{'unlockworkspace'},function(args, speaker)
-	for _, v in pairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") then
 			v.Locked = false
 		end
@@ -10235,7 +10235,7 @@ addcmd('unlockws',{'unlockworkspace'},function(args, speaker)
 end)
 
 addcmd('lockws',{'lockworkspace'},function(args, speaker) 
-	for _, v in pairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") then
 			v.Locked = true
 		end
@@ -10243,7 +10243,7 @@ addcmd('lockws',{'lockworkspace'},function(args, speaker)
 end)
 
 addcmd('delete',{'remove'},function(args, speaker)
-	for _, v in pairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v.Name:lower() == getstring(1, args):lower() then
 			v:Destroy()
 		end
@@ -10252,7 +10252,7 @@ addcmd('delete',{'remove'},function(args, speaker)
 end)
 
 addcmd('deleteclass',{'removeclass','deleteclassname','removeclassname','dc'},function(args, speaker)
-	for _, v in pairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v.ClassName:lower() == getstring(1, args):lower() then
 			v:Destroy()
 		end
@@ -10261,7 +10261,7 @@ addcmd('deleteclass',{'removeclass','deleteclassname','removeclassname','dc'},fu
 end)
 
 addcmd('chardelete',{'charremove','cd'},function(args, speaker)
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v.Name:lower() == getstring(1, args):lower() then
 			v:Destroy()
 		end
@@ -10270,7 +10270,7 @@ addcmd('chardelete',{'charremove','cd'},function(args, speaker)
 end)
 
 addcmd('chardeleteclass',{'charremoveclass','chardeleteclassname','charremoveclassname','cdc'},function(args, speaker)
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v.ClassName:lower() == getstring(1, args):lower() then
 			v:Destroy()
 		end
@@ -10279,7 +10279,7 @@ addcmd('chardeleteclass',{'charremoveclass','chardeleteclassname','charremovecla
 end)
 
 addcmd('deletevelocity',{'dv','removevelocity','removeforces'},function(args, speaker)
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("BodyVelocity") or v:IsA("BodyGyro") or v:IsA("RocketPropulsion") or v:IsA("BodyThrust") 
 			or v:IsA("BodyAngularVelocity") or v:IsA("AngularVelocity") or v:IsA("BodyForce") or v:IsA("VectorForce") or v:IsA("LineForce") then
 			v:Destroy()
@@ -10288,7 +10288,7 @@ addcmd('deletevelocity',{'dv','removevelocity','removeforces'},function(args, sp
 end)
 
 addcmd('deleteinvisparts',{'deleteinvisibleparts','dip'},function(args, speaker)
-	for _, v in pairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") and v.Transparency == 1 and v.CanCollide then
 			v:Destroy()
 		end
@@ -10297,7 +10297,7 @@ end)
 
 shownParts = {}
 addcmd('invisibleparts',{'invisparts'},function(args, speaker)
-	for _, v in pairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") and v.Transparency == 1 then
 			if not table.find(shownParts,v) then
 				table.insert(shownParts,v)
@@ -12230,7 +12230,7 @@ addcmd("rehead", {"unheadless"}, function(args, speaker)
 end)
 
 addcmd('naked', {}, function(args, speaker)
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("Clothing") or v:IsA("ShirtGraphic") then
 			v:Destroy()
 		end
@@ -12238,7 +12238,7 @@ addcmd('naked', {}, function(args, speaker)
 end)
 
 addcmd('noface',{'removeface'},function(args, speaker)
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("Decal") and v.Name == 'face' then
 			v:Destroy()
 		end
@@ -12588,7 +12588,7 @@ addcmd("team", {}, function(args, speaker)
 end)
 
 addcmd('nobgui',{'unbgui','nobillboardgui','unbillboardgui','noname','rohg'},function(args, speaker)
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("BillboardGui") or v:IsA("SurfaceGui") then
 			v:Destroy()
 		end
@@ -12597,7 +12597,7 @@ end)
 
 addcmd('loopnobgui',{'loopunbgui','loopnobillboardgui','loopunbillboardgui','loopnoname','looprohg'},function(args, speaker)
  	execCmd("unloopnobgui")
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("BillboardGui") or v:IsA("SurfaceGui") then
 			v:Destroy()
 		end
@@ -13651,7 +13651,7 @@ addcmd('notools',{'rtools','clrtools','removetools','deletetools','dtools'},func
 			v:Destroy()
 		end
 	end
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA('Tool') or v:IsA('HopperBin') then
 			v:Destroy()
 		end
@@ -13659,7 +13659,7 @@ addcmd('notools',{'rtools','clrtools','removetools','deletetools','dtools'},func
 end)
 
 addcmd('deleteselectedtool',{'dst'},function(args, speaker)
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA('Tool') or v:IsA('HopperBin') then
 			v:Destroy()
 		end
@@ -13985,7 +13985,7 @@ addcmd('blockhats', {}, function(args, speaker)
 end)
 
 addcmd('blocktool', {}, function(args, speaker)
-	for _, v in pairs(speaker.Character:GetChildren()) do
+	for _, v in speaker.Character:GetChildren() do
 		if v:IsA("Tool") or v:IsA("HopperBin") then
 			for i,c in pairs(v:GetDescendants()) do
 				if c:IsA("SpecialMesh") then
@@ -14403,7 +14403,7 @@ addcmd('firenearpp', {'firenearpps'}, function(args, speaker)
 end)
 
 addcmd('noproximitypromptlimits',{'nopplimits','removepplimits'},function(args, speaker)
-	for _, v in pairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("ProximityPrompt") then
 			v.MaxActivationDistance = math.huge
 		end
@@ -14609,7 +14609,7 @@ addcmd('light', {}, function(args, speaker)
 end)
 
 addcmd('unlight', {'nolight'}, function(args, speaker)
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("PointLight") then
 			if v.Name ~= "AdminLight" and not parseBoolean(args[1]) then continue end
 			v:Destroy()
@@ -15275,7 +15275,7 @@ function updreach(speaker, sizeX, sizeY, sizeZ)
 	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
 	if not humanoid then return end
 
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("Tool") and v:FindFirstChild("Handle") then
 			curtoolsize = v.Handle.Size
 			curgrippos = v.GripPos
@@ -15332,7 +15332,7 @@ addcmd('grippos', {}, function(args, speaker)
 	local gry = tonumber(args[2])
 	local grz = tonumber(args[3])
 	if not (grx and gry and grz) then return end
-	for _, v in pairs(speaker.Character:GetDescendants()) do
+	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("Tool") then
 			v.Parent = backpack
 			v.GripPos = Vector3.new(grx, gry, grz)
@@ -15576,7 +15576,7 @@ addcmd('invisfling', {}, function(args, speaker)
 	z2:Clone()
 	Hum.Parent = speaker.Character
 	local root = getRoot(speaker.Character)
-	for _, v in pairs(speaker.Character:GetChildren()) do
+	for _, v in speaker.Character:GetChildren() do
 		if v ~= root and v.Name ~= "Humanoid" then
 			v:Destroy()
 		end
@@ -15782,7 +15782,7 @@ addcmd("infpathtools", {} , function(args, speaker)
 
         infinitypathtool = RunService.Heartbeat:Connect(function()
 			if not speaker.Character or not speaker:FindFirstChildOfClass("Backpack") then return end
-            for _, v in pairs(speaker.Character:GetChildren()) do
+            for _, v in speaker.Character:GetChildren() do
                 if v:IsA("Tool") then
                     theta = theta + 0.02
 
@@ -16002,7 +16002,7 @@ end)
 
 xrayEnabled = false
 function xray()
-	for _, v in pairs(workspace:GetDescendants()) do
+	for _, v in workspace:GetDescendants() do
 		if v:IsA("BasePart") and not v.Parent:FindFirstChildWhichIsA("Humanoid") and not v.Parent.Parent:FindFirstChildWhichIsA("Humanoid") then
 			v.LocalTransparencyModifier = xrayEnabled and 0.5 or 0
 		end
