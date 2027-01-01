@@ -10087,7 +10087,7 @@ end)
 addcmd('fov',{},function(args, speaker)
 	local fov = args[1] or 70
 	if isNumber(fov) then
-		workspace.CurrentCamera.FieldOfView = fov
+		workspace.CurrentCamera.FieldOfView = tonumber(fov)
 	end
 end)
 
@@ -10181,14 +10181,16 @@ addcmd('togglenoclipcam', {'tnccam'}, function(args, speaker)
 end)
 
 addcmd('maxzoom',{},function(args, speaker)
-	if isNumber(args[1]) then
-		speaker.CameraMaxZoomDistance = tonumber(args[1])
+	local mz = args[1]
+	if isNumber(mz) then
+		speaker.CameraMaxZoomDistance = tonumber(mz)
 	end
 end)
 
 addcmd('minzoom',{},function(args, speaker)
-	if isNumber(args[1]) then
-		speaker.CameraMinZoomDistance = tonumber(args[1])
+	local mz = args[1]
+	if isNumber(mz) then
+		speaker.CameraMinZoomDistance = tonumber(mz)
 	end
 end)
 
@@ -10448,15 +10450,16 @@ addcmd("antiafk", {"antiidle"}, function(args, speaker)
 end)
 
 addcmd("datalimit", {}, function(args, speaker)
-	local kbps = tonumber(args[1])
-	if kbps then
-		Services.NetworkClient:SetOutgoingKBPSLimit(kbps)
+	local kbps = args[1]
+	if isNumber(kbps) then
+		Services.NetworkClient:SetOutgoingKBPSLimit(tonumber(kbps))
 	end
 end)
 
 addcmd("replicationlag", {"backtrack"}, function(args, speaker)
-	if tonumber(args[1]) then
-		settings():GetService("NetworkSettings").IncomingReplicationLag = args[1]
+	local replag = args[1]
+	if isNumber(replag) then
+		settings():GetService("NetworkSettings").IncomingReplicationLag = tonumber(replag)
 	end
 end)
 
@@ -14926,8 +14929,10 @@ addcmd('night',{},function(args, speaker)
 end)
 
 addcmd('time',{},function(args, speaker)
-	if not isNumber(args[1]) then return end
-	Lighting.ClockTime = args[1]
+	local chtime = args[1]
+	if isNumber(chtime) then
+		Lighting.ClockTime = tonumber(chtime)
+	end
 end)
 
 addcmd('nofog',{},function(args, speaker)
@@ -14940,8 +14945,9 @@ addcmd('nofog',{},function(args, speaker)
 end)
 
 addcmd('brightness', {}, function(args, speaker)
-	if args[1] and isNumber(args[1]) then
-		Lighting.Brightness = args[1]
+	local brig = args[1]
+	if isNumber(brig) then
+		Lighting.Brightness = tonumber(brig)
 	end
 end)
 
@@ -15786,18 +15792,16 @@ addcmd("untoolcircle", {"untc"}, function(args, speaker)
 end)
 
 addcmd('spin',{},function(args, speaker)
-	local spinSpeed = 20
-	if args[1] and isNumber(args[1]) then
-		spinSpeed = args[1]
-	end
-	for i,v in pairs(getRoot(speaker.Character):GetChildren()) do
+	local spinSpeed = tonumber(args[1]) or 20
+	local hrp = getRoot(speaker.Character)
+	for i,v in pairs(hrp:GetChildren()) do
 		if v.Name == "Spinning" then
 			v:Destroy()
 		end
 	end
 	local Spin = Instance.new("BodyAngularVelocity")
 	Spin.Name = "Spinning"
-	Spin.Parent = getRoot(speaker.Character)
+	Spin.Parent = hrp
 	Spin.MaxTorque = Vector3.new(0, math.huge, 0)
 	Spin.AngularVelocity = Vector3.new(0,spinSpeed,0)
 end)
@@ -16428,10 +16432,7 @@ end)
 addcmd("scare", {"spook"}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	local oldpos = nil
-  local spooktime = 0.5
-	if args[2] and isNumber(args[2]) then
-		spooktime = tonumber(args[2])
-	end
+ 	local spooktime = tonumber(args[2]) or 0.5
 
 	for _, v in pairs(players) do
 		local root = speaker.Character and getRoot(speaker.Character)
