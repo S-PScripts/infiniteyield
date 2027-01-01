@@ -4977,8 +4977,11 @@ CMDs[#CMDs + 1] = {NAME = 'unraknetdesync / unrnd', DESC = 'Disables RakNet Desy
 CMDs[#CMDs + 1] = {NAME = 'sit', DESC = 'Makes your character sit'}
 CMDs[#CMDs + 1] = {NAME = 'unsit', DESC = 'Unsits your character'}
 CMDs[#CMDs + 1] = {NAME = 'lay / laydown', DESC = 'Makes your character lie down'}
-CMDs[#CMDs + 1] = {NAME = 'climb', DESC = 'Lets you climb on nothing'}
-CMDs[#CMDs + 1] = {NAME = 'unclimb', DESC = 'Stops you climbing on nothing'}
+CMDs[#CMDs + 1] = {NAME = 'backflip / bflip', DESC = 'Makes your character do a backflip'}
+CMDs[#CMDs + 1] = {NAME = 'loopbackflip / loopbflip', DESC = 'Backflip but looped'}
+CMDs[#CMDs + 1] = {NAME = 'unloopbackflip / unloopbflip', DESC = 'Stops backflipping'}
+CMDs[#CMDs + 1] = {NAME = 'climb / clamber', DESC = 'Lets you climb on nothing'}
+CMDs[#CMDs + 1] = {NAME = 'unclimb / unclamber', DESC = 'Stops you climbing on nothing'}
 CMDs[#CMDs + 1] = {NAME = 'sitwalk', DESC = 'Makes your character sit while still being able to walk'}
 CMDs[#CMDs + 1] = {NAME = 'unsitwalk', DESC = 'Disables sitwalk'}
 CMDs[#CMDs + 1] = {NAME = 'nosit', DESC = 'Prevents your character from sitting'}
@@ -12266,15 +12269,15 @@ function backflip(speaker, bfloop)
 	end)
 end
 
-addcmd("backflip", {}, function(args, speaker)
+addcmd("backflip", {"bflip"}, function(args, speaker)
 	backflip(speaker, false)
 end)
 
-addcmd("loopbackflip", {}, function(args, speaker)
+addcmd("loopbackflip", {"loopbflip"}, function(args, speaker)
 	backflip(speaker, true)
 end)
 
-addcmd("unloopbackflip", {}, function(args, speaker)
+addcmd("unloopbackflip", {"unloopbflip"}, function(args, speaker)
 	if backflipping then
 		task.cancel(backflipping)
 		backflipping = nil
