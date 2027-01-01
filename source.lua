@@ -4546,625 +4546,625 @@ end
 
 CMDs = {}
 -- General
-addcmdinfo('discord / support / help', 'Invite to the Infinite Yield Discord server.'}
-addcmdinfo('notify [text]', 'Sends you a notification with the provided text'}
-addcmdinfo('lastcommand / lastcmd', 'Executes the previous command used'}
-addcmdinfo('breakloops / break (cmd loops)', 'Stops any cmd loops (;100^1^cmd)'}
-addcmdinfo('removecmd / deletecmd', 'Removes a command until the script is reloaded'}
-addcmdinfo('addalias [cmd] [alias]', 'Adds an alias to a command'}
-addcmdinfo('removealias [alias]', 'Removes a custom alias'}
-addcmdinfo('clraliases', 'Removes all custom aliases'}
-addcmdinfo('addplugin / plugin [name]', 'Adds a plugin via command'}
-addcmdinfo('removeplugin / deleteplugin [name]', 'Removes a plugin via command'}
-addcmdinfo('reloadplugin [name]', 'Reloads a plugin'}
-addcmdinfo('addallplugins / loadallplugins', 'Adds all available plugins from the workspace folder'}
-addcmdinfo('', ''}
+addcmdinfo('discord / support / help', 'Invite to the Infinite Yield Discord server.')
+addcmdinfo('notify [text]', 'Sends you a notification with the provided text')
+addcmdinfo('lastcommand / lastcmd', 'Executes the previous command used')
+addcmdinfo('breakloops / break (cmd loops)', 'Stops any cmd loops (;100^1^cmd)')
+addcmdinfo('removecmd / deletecmd', 'Removes a command until the script is reloaded')
+addcmdinfo('addalias [cmd] [alias]', 'Adds an alias to a command')
+addcmdinfo('removealias [alias]', 'Removes a custom alias')
+addcmdinfo('clraliases', 'Removes all custom aliases')
+addcmdinfo('addplugin / plugin [name]', 'Adds a plugin via command')
+addcmdinfo('removeplugin / deleteplugin [name]', 'Removes a plugin via command')
+addcmdinfo('reloadplugin [name]', 'Reloads a plugin')
+addcmdinfo('addallplugins / loadallplugins', 'Adds all available plugins from the workspace folder')
+addcmdinfo('', '')
 -- GUI
-addcmdinfo('guiscale [number]', 'Changes the size of the GUI. [number] accepts decimals and whole numbers. Min is 0.4 and Max is 2'}
-addcmdinfo('wallpaper / wallp / wpaper [image/url/file://]', 'Changes the background image of IY'}
-addcmdinfo('wptransparency / wptrans [0-1]', 'Changes the transparency of the wallpaper'}
-addcmdinfo('wpreset', 'Resets the wallpaper and transparency to default'}
-addcmdinfo('enable [inventory/playerlist/chat/reset/emotes/all]', 'Enables visibility of CoreGui items'}
-addcmdinfo('disable [inventory/playerlist/chat/reset/emotes/all]', 'Disables visibility of CoreGui items'}
-addcmdinfo('showguis', 'Shows any invisible GUIs'}
-addcmdinfo('unshowguis', 'Undoes showguis'}
-addcmdinfo('hideguis', 'Hides any GUIs in PlayerGui'}
-addcmdinfo('unhideguis', 'Undoes hideguis'}
-addcmdinfo('guidelete', 'Enables backspace to delete GUI'}
-addcmdinfo('unguidelete / noguidelete', 'Disables guidelete'}
-addcmdinfo('hideiy', 'Hides the main IY GUI'}
-addcmdinfo('showiy / unhideiy', 'Shows IY again'}
-addcmdinfo('hidecircle / hideiycircle / nocircle', 'Hides the mobile IY circle button'}
-addcmdinfo('showcircle / showiycircle / unhidecircle', 'Shows the mobile IY circle button'}
-addcmdinfo('togglecircle / toggleiycircle', 'Toggles the visibility of the mobile IY circle button'}
-addcmdinfo('keepiy', 'Lets IY auto-execute when you teleport through servers'}
-addcmdinfo('unkeepiy', 'Disables keepiy'}
-addcmdinfo('togglekeepiy', 'Toggles keepiy'}
-addcmdinfo('noprompts', 'Prevents the game from showing you purchase/premium prompts'}
-addcmdinfo('showprompts', 'Allows the game to show purchase/premium prompts again'}
-addcmdinfo('', ''}
+addcmdinfo('guiscale [number]', 'Changes the size of the GUI. [number] accepts decimals and whole numbers. Min is 0.4 and Max is 2')
+addcmdinfo('wallpaper / wallp / wpaper [image/url/file://]', 'Changes the background image of IY')
+addcmdinfo('wptransparency / wptrans [0-1]', 'Changes the transparency of the wallpaper')
+addcmdinfo('wpreset', 'Resets the wallpaper and transparency to default')
+addcmdinfo('enable [inventory/playerlist/chat/reset/emotes/all]', 'Enables visibility of CoreGui items')
+addcmdinfo('disable [inventory/playerlist/chat/reset/emotes/all]', 'Disables visibility of CoreGui items')
+addcmdinfo('showguis', 'Shows any invisible GUIs')
+addcmdinfo('unshowguis', 'Undoes showguis')
+addcmdinfo('hideguis', 'Hides any GUIs in PlayerGui')
+addcmdinfo('unhideguis', 'Undoes hideguis')
+addcmdinfo('guidelete', 'Enables backspace to delete GUI')
+addcmdinfo('unguidelete / noguidelete', 'Disables guidelete')
+addcmdinfo('hideiy', 'Hides the main IY GUI')
+addcmdinfo('showiy / unhideiy', 'Shows IY again')
+addcmdinfo('hidecircle / hideiycircle / nocircle', 'Hides the mobile IY circle button')
+addcmdinfo('showcircle / showiycircle / unhidecircle', 'Shows the mobile IY circle button')
+addcmdinfo('togglecircle / toggleiycircle', 'Toggles the visibility of the mobile IY circle button')
+addcmdinfo('keepiy', 'Lets IY auto-execute when you teleport through servers')
+addcmdinfo('unkeepiy', 'Disables keepiy')
+addcmdinfo('togglekeepiy', 'Toggles keepiy')
+addcmdinfo('noprompts', 'Prevents the game from showing you purchase/premium prompts')
+addcmdinfo('showprompts', 'Allows the game to show purchase/premium prompts again')
+addcmdinfo('', '')
 -- Server
-addcmdinfo('serverinfo / info', 'Gives you info about the server'}
-addcmdinfo('notifyjobid / notifyplaceid', 'Notifies you of the game\'s JobId/PlaceId'}
-addcmdinfo('copyjobid / jobid', 'Copies the current JobId to your clipboard'}
-addcmdinfo('copyplaceid / placeid', 'Copies the current PlaceId to your clipboard'}
-addcmdinfo('copygameid / gameid', 'Copies the current GameId to your clipboard'}
-addcmdinfo('copyjoinlink / joinlink [protocol]', 'Copies a join link for the current server (use false for roblox.com, else roblox:// URI)'}
-addcmdinfo('joinjobid [jobid]', 'Joins a server using its JobId'}
-addcmdinfo('rejoin / rj [reposition]', 'Makes you rejoin the game'}
-addcmdinfo('autorejoin / autorj', 'Automatically rejoins the server if you get kicked/disconnected'}
-addcmdinfo('serverhop / shop [small]', 'Teleports you to a different server. If small = true, tries joining smallest'}
-addcmdinfo('gameteleport / gametp [place ID]', 'Joins a game by ID'}
-addcmdinfo('inviteprompt [player]', 'Prompts the user of your choice that they invited you. Requires a rejoin to function.'}
-addcmdinfo('antiidle / antiafk', 'Prevents the game from kicking you for being idle/AFK'}
-addcmdinfo('unantiidle / unantiafk', 'Disables antiidle'}
-addcmdinfo('creatorid / creator', 'Notifies you of the creator\'s UserId'}
-addcmdinfo('copycreatorid / copycreator', 'Copies the creator\'s UserId to your clipboard'}
-addcmdinfo('setcreatorid / setcreator', 'Sets your UserId to the creator\'s UserId'}
-addcmdinfo('cancelteleport / canceltp', 'Cancels teleports in progress'}
-addcmdinfo('clientantikick / antikick (CLIENT)', 'Prevents LocalScripts from kicking you'}
-addcmdinfo('clientantiteleport / antiteleport (CLIENT)', 'Prevents LocalScripts from teleporting you'}
-addcmdinfo('allowrejoin / allowrj (CLIENT)', 'Toggles if antiteleport allows you to rejoin or not'}
-addcmdinfo('exit / shutdown / leave', 'Exits the game'}
-addcmdinfo('', ''}
+addcmdinfo('serverinfo / info', 'Gives you info about the server')
+addcmdinfo('notifyjobid / notifyplaceid', 'Notifies you of the game\'s JobId/PlaceId')
+addcmdinfo('copyjobid / jobid', 'Copies the current JobId to your clipboard')
+addcmdinfo('copyplaceid / placeid', 'Copies the current PlaceId to your clipboard')
+addcmdinfo('copygameid / gameid', 'Copies the current GameId to your clipboard')
+addcmdinfo('copyjoinlink / joinlink [protocol]', 'Copies a join link for the current server (use false for roblox.com, else roblox:// URI)')
+addcmdinfo('joinjobid [jobid]', 'Joins a server using its JobId')
+addcmdinfo('rejoin / rj [reposition]', 'Makes you rejoin the game')
+addcmdinfo('autorejoin / autorj', 'Automatically rejoins the server if you get kicked/disconnected')
+addcmdinfo('serverhop / shop [small]', 'Teleports you to a different server. If small = true, tries joining smallest')
+addcmdinfo('gameteleport / gametp [place ID]', 'Joins a game by ID')
+addcmdinfo('inviteprompt [player]', 'Prompts the user of your choice that they invited you. Requires a rejoin to function.')
+addcmdinfo('antiidle / antiafk', 'Prevents the game from kicking you for being idle/AFK')
+addcmdinfo('unantiidle / unantiafk', 'Disables antiidle')
+addcmdinfo('creatorid / creator', 'Notifies you of the creator\'s UserId')
+addcmdinfo('copycreatorid / copycreator', 'Copies the creator\'s UserId to your clipboard')
+addcmdinfo('setcreatorid / setcreator', 'Sets your UserId to the creator\'s UserId')
+addcmdinfo('cancelteleport / canceltp', 'Cancels teleports in progress')
+addcmdinfo('clientantikick / antikick (CLIENT)', 'Prevents LocalScripts from kicking you')
+addcmdinfo('clientantiteleport / antiteleport (CLIENT)', 'Prevents LocalScripts from teleporting you')
+addcmdinfo('allowrejoin / allowrj (CLIENT)', 'Toggles if antiteleport allows you to rejoin or not')
+addcmdinfo('exit / shutdown / leave', 'Exits the game')
+addcmdinfo('', '')
 -- Client
-addcmdinfo('console', 'Opens the Roblox console'}
-addcmdinfo('oldconsole', 'Loads an old-themed Roblox console'}
-addcmdinfo('volume / vol [0-10]', 'Adjusts your game volume on a scale of 0 to 10'}
-addcmdinfo('graphicslevel / glevel [1-21 / auto]', 'Sets the graphic quality of the game'}
-addcmdinfo('antilag / boostfps / lowgraphics', 'Lowers game quality in an attempt to boost FPS'}
-addcmdinfo('unantilag / unboostfps / highgraphics', '(Partially) disables antilag'}
-addcmdinfo('setfpscap / fpscap [num]', 'Sets FPS cap'}
-addcmdinfo('removefpscap', 'Resets FPS cap'}
-addcmdinfo('norender', 'Disables 3D Rendering to reduce the client\'s CPU usage'}
-addcmdinfo('render', 'Enables 3D Rendering'}
-addcmdinfo('2022materials / use2022materials', 'Enables 2022 material textures'}
-addcmdinfo('un2022materials / unuse2022materials', 'Disables 2022 material textures'}
-addcmdinfo('record / rec', 'Starts Roblox recorder'}
-addcmdinfo('screenshot / scrnshot', 'Takes a screenshot'}
-addcmdinfo('togglefullscreen / togglefs', 'Toggles fullscreen'}
-addcmdinfo('notifyping / ping', 'Notifies you of your ping'}
-addcmdinfo('datalimit [num]', 'Sets outgoing KBPS limit'}
-addcmdinfo('replicationlag / backtrack [num]', 'Sets IncomingReplicationLag'}
-addcmdinfo('removeads / adblock', 'Automatically removes advertisement billboards'}
-addcmdinfo('unremoveads / unadblock', 'Turns off adblock'}
-addcmdinfo('clearerror', 'Clears the annoying box and blur when a game kicks you'}
-addcmdinfo('antigameplaypaused', 'Clears the annoying box shown when a game is loading assets due to network lag'}
-addcmdinfo('unantigameplaypaused', 'Disables antigameplaypaused'}
-addcmdinfo('savegame / saveplace', 'Saves the game you are in to a file'}
-addcmdinfo('', ''}
+addcmdinfo('console', 'Opens the Roblox console')
+addcmdinfo('oldconsole', 'Loads an old-themed Roblox console')
+addcmdinfo('volume / vol [0-10]', 'Adjusts your game volume on a scale of 0 to 10')
+addcmdinfo('graphicslevel / glevel [1-21 / auto]', 'Sets the graphic quality of the game')
+addcmdinfo('antilag / boostfps / lowgraphics', 'Lowers game quality in an attempt to boost FPS')
+addcmdinfo('unantilag / unboostfps / highgraphics', '(Partially) disables antilag')
+addcmdinfo('setfpscap / fpscap [num]', 'Sets FPS cap')
+addcmdinfo('removefpscap', 'Resets FPS cap')
+addcmdinfo('norender', 'Disables 3D Rendering to reduce the client\'s CPU usage')
+addcmdinfo('render', 'Enables 3D Rendering')
+addcmdinfo('2022materials / use2022materials', 'Enables 2022 material textures')
+addcmdinfo('un2022materials / unuse2022materials', 'Disables 2022 material textures')
+addcmdinfo('record / rec', 'Starts Roblox recorder')
+addcmdinfo('screenshot / scrnshot', 'Takes a screenshot')
+addcmdinfo('togglefullscreen / togglefs', 'Toggles fullscreen')
+addcmdinfo('notifyping / ping', 'Notifies you of your ping')
+addcmdinfo('datalimit [num]', 'Sets outgoing KBPS limit')
+addcmdinfo('replicationlag / backtrack [num]', 'Sets IncomingReplicationLag')
+addcmdinfo('removeads / adblock', 'Automatically removes advertisement billboards')
+addcmdinfo('unremoveads / unadblock', 'Turns off adblock')
+addcmdinfo('clearerror', 'Clears the annoying box and blur when a game kicks you')
+addcmdinfo('antigameplaypaused', 'Clears the annoying box shown when a game is loading assets due to network lag')
+addcmdinfo('unantigameplaypaused', 'Disables antigameplaypaused')
+addcmdinfo('savegame / saveplace', 'Saves the game you are in to a file')
+addcmdinfo('', '')
 -- Exploit
-addcmdinfo('explorer / dex', 'Opens Dex++ by Chillz'}
-addcmdinfo('moondex / mdex', 'Opens Dex by Moon'}
-addcmdinfo('remotespy / rspy', 'Opens Cobalt to intercept incoming and outgoing network traffic'}
-addcmdinfo('simplespy / sspy', 'Opens Simple Spy V3 to intercept remote calls from the client to the server'}
-addcmdinfo('audiologger / alogger', 'Opens Edge\'s audio logger'}
-addcmdinfo('animationlogger / animlogger', 'Opens luarsky animation logger'}
-addcmdinfo('execinfo / expinfo [exploit] [info]', 'Gives info about an exploit. If info = true, all WEAO info for that exploit will be printed if available.'}
-addcmdinfo('setfflag [flag] [value]', 'Changes the value of a FastFlag'}
-addcmdinfo('raknetdesync / rnd', 'Enables RakNet Desync'}
-addcmdinfo('unraknetdesync / unrnd', 'Disables RakNet Desync'}
-addcmdinfo('', ''}
+addcmdinfo('explorer / dex', 'Opens Dex++ by Chillz')
+addcmdinfo('moondex / mdex', 'Opens Dex by Moon')
+addcmdinfo('remotespy / rspy', 'Opens Cobalt to intercept incoming and outgoing network traffic')
+addcmdinfo('simplespy / sspy', 'Opens Simple Spy V3 to intercept remote calls from the client to the server')
+addcmdinfo('audiologger / alogger', 'Opens Edge\'s audio logger')
+addcmdinfo('animationlogger / animlogger', 'Opens luarsky animation logger')
+addcmdinfo('execinfo / expinfo [exploit] [info]', 'Gives info about an exploit. If info = true, all WEAO info for that exploit will be printed if available.')
+addcmdinfo('setfflag [flag] [value]', 'Changes the value of a FastFlag')
+addcmdinfo('raknetdesync / rnd', 'Enables RakNet Desync')
+addcmdinfo('unraknetdesync / unrnd', 'Disables RakNet Desync')
+addcmdinfo('', '')
 -- Movement
-addcmdinfo('noclip', 'Lets you go through objects'}
-addcmdinfo('unnoclip / clip', 'Disables noclip'}
-addcmdinfo('togglenoclip', 'Toggles noclip'}
-addcmdinfo('fly [speed]', 'Makes you fly'}
-addcmdinfo('unfly', 'Disables fly'}
-addcmdinfo('flyspeed [num]', 'Sets fly speed (default is 1)'}
-addcmdinfo('togglefly', 'Toggles fly'}
-addcmdinfo('qefly [true / false]', 'Enables or disables the Q and E hotkeys for fly'}
-addcmdinfo('vehiclefly / vfly [speed]', 'Makes you fly in a vehicle'}
-addcmdinfo('unvehiclefly / unvfly', 'Disables vehicle fly'}
-addcmdinfo('vehicleflyspeed / vflyspeed [num]', 'Sets vehicle fly speed'}
-addcmdinfo('togglevfly', 'Toggles vehicle fly'}
-addcmdinfo('tweenfly / tfly [speed]', 'Makes you smoothly fly'}
-addcmdinfo('untweenfly / untfly', 'Disables tween fly'}
-addcmdinfo('tweenflyspeed / tflyspeed [num]', 'Sets tween fly speed'}
-addcmdinfo('toggletweenfly / toggletfly', 'Toggles tween fly'}
-addcmdinfo('tweenvehiclefly / tweenvfly [speed]', 'Makes you smoothly fly in a vehicle'}
-addcmdinfo('untweenvehiclefly / untweenvfly', 'Disables vehicle tween fly'}
-addcmdinfo('tweenvehicleflyspeed / tvflyspeed [num]', 'Sets vehicle tween fly speed'}
-addcmdinfo('toggletweenvfly / toggletvfly', 'Toggles vehicle tween fly'}
-addcmdinfo('cframefly / cfly [speed]', 'Makes you fly using CFrame, bypassing some anti-cheats (works on mobile)'}
-addcmdinfo('uncframefly / uncfly', 'Disables cfly'}
-addcmdinfo('cframeflyspeed / cflyspeed [num]', 'Sets cfly speed'}
-addcmdinfo('vehiclenoclip / vnoclip', 'Turns off vehicle collision'}
-addcmdinfo('vehicleclip / vclip / unvnoclip', 'Enables vehicle collision'}
-addcmdinfo('float / platform', 'Spawns a platform beneath you causing you to float'}
-addcmdinfo('unfloat / noplatform', 'Removes the platform'}
-addcmdinfo('togglefloat', 'Toggles float'}
-addcmdinfo('swim', 'Allows you to swim in the air'}
-addcmdinfo('unswim / noswim', 'Stops you from swimming everywhere'}
-addcmdinfo('toggleswim', 'Toggles swimming'}
-addcmdinfo('wallwalk / walkonwalls', 'Walk on walls'}
-addcmdinfo('antichartp / antictp [safe] [snap]', 'Stops your character being teleported'}
-addcmdinfo('unantichartp / unantictp', 'Disables antichartp'}
-addcmdinfo('antitpsafe [number]', 'Sets the safe movement threshold for antichartp'}
-addcmdinfo('antitpsnap [number]', 'Sets the snap distance threshold for antichartp'}
-addcmdinfo('', ''}
+addcmdinfo('noclip', 'Lets you go through objects')
+addcmdinfo('unnoclip / clip', 'Disables noclip')
+addcmdinfo('togglenoclip', 'Toggles noclip')
+addcmdinfo('fly [speed]', 'Makes you fly')
+addcmdinfo('unfly', 'Disables fly')
+addcmdinfo('flyspeed [num]', 'Sets fly speed (default is 1)')
+addcmdinfo('togglefly', 'Toggles fly')
+addcmdinfo('qefly [true / false]', 'Enables or disables the Q and E hotkeys for fly')
+addcmdinfo('vehiclefly / vfly [speed]', 'Makes you fly in a vehicle')
+addcmdinfo('unvehiclefly / unvfly', 'Disables vehicle fly')
+addcmdinfo('vehicleflyspeed / vflyspeed [num]', 'Sets vehicle fly speed')
+addcmdinfo('togglevfly', 'Toggles vehicle fly')
+addcmdinfo('tweenfly / tfly [speed]', 'Makes you smoothly fly')
+addcmdinfo('untweenfly / untfly', 'Disables tween fly')
+addcmdinfo('tweenflyspeed / tflyspeed [num]', 'Sets tween fly speed')
+addcmdinfo('toggletweenfly / toggletfly', 'Toggles tween fly')
+addcmdinfo('tweenvehiclefly / tweenvfly [speed]', 'Makes you smoothly fly in a vehicle')
+addcmdinfo('untweenvehiclefly / untweenvfly', 'Disables vehicle tween fly')
+addcmdinfo('tweenvehicleflyspeed / tvflyspeed [num]', 'Sets vehicle tween fly speed')
+addcmdinfo('toggletweenvfly / toggletvfly', 'Toggles vehicle tween fly')
+addcmdinfo('cframefly / cfly [speed]', 'Makes you fly using CFrame, bypassing some anti-cheats (works on mobile)')
+addcmdinfo('uncframefly / uncfly', 'Disables cfly')
+addcmdinfo('cframeflyspeed / cflyspeed [num]', 'Sets cfly speed')
+addcmdinfo('vehiclenoclip / vnoclip', 'Turns off vehicle collision')
+addcmdinfo('vehicleclip / vclip / unvnoclip', 'Enables vehicle collision')
+addcmdinfo('float / platform', 'Spawns a platform beneath you causing you to float')
+addcmdinfo('unfloat / noplatform', 'Removes the platform')
+addcmdinfo('togglefloat', 'Toggles float')
+addcmdinfo('swim', 'Allows you to swim in the air')
+addcmdinfo('unswim / noswim', 'Stops you from swimming everywhere')
+addcmdinfo('toggleswim', 'Toggles swimming')
+addcmdinfo('wallwalk / walkonwalls', 'Walk on walls')
+addcmdinfo('antichartp / antictp [safe] [snap]', 'Stops your character being teleported')
+addcmdinfo('unantichartp / unantictp', 'Disables antichartp')
+addcmdinfo('antitpsafe [number]', 'Sets the safe movement threshold for antichartp')
+addcmdinfo('antitpsnap [number]', 'Sets the snap distance threshold for antichartp')
+addcmdinfo('', '')
 -- Waypoints
-addcmdinfo('setwaypoint / swp [name]', 'Sets a waypoint at your position'}
-addcmdinfo('waypointpos / wpp [name] [X Y Z]', 'Sets a waypoint with specified coordinates'}
-addcmdinfo('waypoints', 'Shows a list of currently active waypoints'}
-addcmdinfo('showwaypoints / showwp', 'Shows all currently set waypoints'}
-addcmdinfo('hidewaypoints / hidewp', 'Hides shown waypoints'}
-addcmdinfo('waypoint / wp [name]', 'Teleports player to a waypoint'}
-addcmdinfo('tweenwaypoint / twp [name]', 'Tweens player to a waypoint'}
-addcmdinfo('walktowaypoint / wtwp [name]', 'Walks player to a waypoint'}
-addcmdinfo('pathfindwalktowaypoint / pathfindwalktowp [waypoint]', 'Walks to a waypoint using pathfinding'}
-addcmdinfo('deletewaypoint / dwp [name]', 'Deletes a waypoint'}
-addcmdinfo('clearwaypoints / cwp', 'Clears all waypoints'}
-addcmdinfo('cleargamewaypoints / cgamewp', 'Clears all waypoints for the game you are in'}
-addcmdinfo('', ''}
+addcmdinfo('setwaypoint / swp [name]', 'Sets a waypoint at your position')
+addcmdinfo('waypointpos / wpp [name] [X Y Z]', 'Sets a waypoint with specified coordinates')
+addcmdinfo('waypoints', 'Shows a list of currently active waypoints')
+addcmdinfo('showwaypoints / showwp', 'Shows all currently set waypoints')
+addcmdinfo('hidewaypoints / hidewp', 'Hides shown waypoints')
+addcmdinfo('waypoint / wp [name]', 'Teleports player to a waypoint')
+addcmdinfo('tweenwaypoint / twp [name]', 'Tweens player to a waypoint')
+addcmdinfo('walktowaypoint / wtwp [name]', 'Walks player to a waypoint')
+addcmdinfo('pathfindwalktowaypoint / pathfindwalktowp [waypoint]', 'Walks to a waypoint using pathfinding')
+addcmdinfo('deletewaypoint / dwp [name]', 'Deletes a waypoint')
+addcmdinfo('clearwaypoints / cwp', 'Clears all waypoints')
+addcmdinfo('cleargamewaypoints / cgamewp', 'Clears all waypoints for the game you are in')
+addcmdinfo('', '')
 -- Teleportation
-addcmdinfo('goto [player] [request stream]', 'Go to a player'}
-addcmdinfo('tweengoto / tgoto [player]', 'Tween to a player (bypasses some anti-cheats)'}
-addcmdinfo('tweenspeed / tspeed [num]', 'Sets how fast all tween commands go (default is 1)'}
-addcmdinfo('vehiclegoto / vgoto [player]', 'Go to a player while in a vehicle'}
-addcmdinfo('loopgoto [player] [distance] [delay]', 'Loop teleport to a player'}
-addcmdinfo('unloopgoto', 'Stops teleporting you to a player'}
-addcmdinfo('pulsetp / ptp [player] [seconds]', 'Teleports you to a player for a specified amount of time'}
-addcmdinfo('bring [player] (CLIENT)', 'Bring a player'}
-addcmdinfo('loopbring [player] [distance] [delay] (CLIENT)', 'Repeatedly brings a player to you (useful for killing)'}
-addcmdinfo('unloopbring [player]', 'Undoes loopbring'}
-addcmdinfo('tpposition / tppos [X Y Z]', 'Teleports you to certain coordinates'}
-addcmdinfo('tweentpposition / ttppos [X Y Z]', 'Tweens you to coordinates (bypasses some anti-cheats)'}
-addcmdinfo('offset [X Y Z]', 'Offsets you by certain coordinates'}
-addcmdinfo('tweenoffset / toffset [X Y Z]', 'Tween offsets by coordinates (bypasses some anti-cheats)'}
-addcmdinfo('thru [num] [mode]', 'Teleports you [num] studs ahead of where your character is facing'}
-addcmdinfo('notifyposition / notifypos [player]', 'Notifies you of a character\'s coordinates'}
-addcmdinfo('copyposition / copypos [player]', 'Copies the coordinates of a character to your clipboard'}
-addcmdinfo('walktoposition / walktopos [X Y Z]', 'Makes you walk to a coordinate'}
-addcmdinfo('spawnpoint / spawn [delay]', 'Sets a position where you will spawn'}
-addcmdinfo('nospawnpoint / nospawn', 'Removes your custom spawn point'}
-addcmdinfo('flashback / diedtp', 'Teleports you to where you last died'}
-addcmdinfo('autoflashback / autodiedtp [delay]', 'Flashback but automatic'}
-addcmdinfo('unautoflashback / unautodiedtp', 'Disables autoflashback'}
-addcmdinfo('walltp', 'Teleports you above/over any wall you run into'}
-addcmdinfo('nowalltp / unwalltp', 'Disables walltp'}
-addcmdinfo('teleporttool / tptool', 'Gives you a teleport tool'}
-addcmdinfo('tweentptool / tweenteleporttool', 'Gives you a tween teleport tool'}
-addcmdinfo('walktotool / wttool', 'Gives you a walk to tool'}
-addcmdinfo('pathbuild / pathbuilder [time]', 'Creates a path under your character as you walk (path disappears after time seconds)'}
-addcmdinfo('unpathbuild / unpathbuilder', 'Stops building path'}
-addcmdinfo('breadcrumbs / crumbs [time]', 'Leaves a glowing trail behind your character (disappears after time seconds)'}
-addcmdinfo('unbreadcrumbs / uncrumbs', 'Stops leaving breadcrumbs'}
-addcmdinfo('walkto / follow [player]', 'Makes you follow a player'}
-addcmdinfo('pathfindwalkto / pathfindfollow [player]', 'Lets you follow a player using pathfinding'}
-addcmdinfo('unwalkto / unfollow', 'Stops following a player'}
-addcmdinfo('', ''}
+addcmdinfo('goto [player] [request stream]', 'Go to a player')
+addcmdinfo('tweengoto / tgoto [player]', 'Tween to a player (bypasses some anti-cheats)')
+addcmdinfo('tweenspeed / tspeed [num]', 'Sets how fast all tween commands go (default is 1)')
+addcmdinfo('vehiclegoto / vgoto [player]', 'Go to a player while in a vehicle')
+addcmdinfo('loopgoto [player] [distance] [delay]', 'Loop teleport to a player')
+addcmdinfo('unloopgoto', 'Stops teleporting you to a player')
+addcmdinfo('pulsetp / ptp [player] [seconds]', 'Teleports you to a player for a specified amount of time')
+addcmdinfo('bring [player] (CLIENT)', 'Bring a player')
+addcmdinfo('loopbring [player] [distance] [delay] (CLIENT)', 'Repeatedly brings a player to you (useful for killing)')
+addcmdinfo('unloopbring [player]', 'Undoes loopbring')
+addcmdinfo('tpposition / tppos [X Y Z]', 'Teleports you to certain coordinates')
+addcmdinfo('tweentpposition / ttppos [X Y Z]', 'Tweens you to coordinates (bypasses some anti-cheats)')
+addcmdinfo('offset [X Y Z]', 'Offsets you by certain coordinates')
+addcmdinfo('tweenoffset / toffset [X Y Z]', 'Tween offsets by coordinates (bypasses some anti-cheats)')
+addcmdinfo('thru [num] [mode]', 'Teleports you [num] studs ahead of where your character is facing')
+addcmdinfo('notifyposition / notifypos [player]', 'Notifies you of a character\'s coordinates')
+addcmdinfo('copyposition / copypos [player]', 'Copies the coordinates of a character to your clipboard')
+addcmdinfo('walktoposition / walktopos [X Y Z]', 'Makes you walk to a coordinate')
+addcmdinfo('spawnpoint / spawn [delay]', 'Sets a position where you will spawn')
+addcmdinfo('nospawnpoint / nospawn', 'Removes your custom spawn point')
+addcmdinfo('flashback / diedtp', 'Teleports you to where you last died')
+addcmdinfo('autoflashback / autodiedtp [delay]', 'Flashback but automatic')
+addcmdinfo('unautoflashback / unautodiedtp', 'Disables autoflashback')
+addcmdinfo('walltp', 'Teleports you above/over any wall you run into')
+addcmdinfo('nowalltp / unwalltp', 'Disables walltp')
+addcmdinfo('teleporttool / tptool', 'Gives you a teleport tool')
+addcmdinfo('tweentptool / tweenteleporttool', 'Gives you a tween teleport tool')
+addcmdinfo('walktotool / wttool', 'Gives you a walk to tool')
+addcmdinfo('pathbuild / pathbuilder [time]', 'Creates a path under your character as you walk (path disappears after time seconds)')
+addcmdinfo('unpathbuild / unpathbuilder', 'Stops building path')
+addcmdinfo('breadcrumbs / crumbs [time]', 'Leaves a glowing trail behind your character (disappears after time seconds)')
+addcmdinfo('unbreadcrumbs / uncrumbs', 'Stops leaving breadcrumbs')
+addcmdinfo('walkto / follow [player]', 'Makes you follow a player')
+addcmdinfo('pathfindwalkto / pathfindfollow [player]', 'Lets you follow a player using pathfinding')
+addcmdinfo('unwalkto / unfollow', 'Stops following a player')
+addcmdinfo('', '')
 -- Camera
-addcmdinfo('view / spectate [player]', 'View a player'}
-addcmdinfo('viewpart / viewp [part name]', 'View a part'}
-addcmdinfo('viewwaypoint / viewwp [name]', 'View a waypoint'}
-addcmdinfo('unview / unspectate', 'Stops viewing player/part/waypoint'}
-addcmdinfo('freecam / fcam / fc', 'Allows you to freely move camera around the game'}
-addcmdinfo('freecampos / fcpos [X Y Z]', 'Moves / opens freecam in a certain position'}
-addcmdinfo('freecamwaypoint / fcwp [name]', 'Moves / opens freecam to a waypoint'}
-addcmdinfo('freecamgoto / fcgoto / fctp [player]', 'Moves / opens freecam to a player'}
-addcmdinfo('unfreecam / unfc', 'Disables freecam'}
-addcmdinfo('freecamspeed / fcspeed [num]', 'Adjusts freecam speed (default is 1 on PC, 60 on mobile)'}
-addcmdinfo('notifyfreecamposition / notifyfcpos', 'Notifies you of your freecam coordinates'}
-addcmdinfo('copyfreecamposition / copyfcpos', 'Copies your freecam coordinates to your clipboard'}
-addcmdinfo('gotocamera / gotocam', 'Teleports you to the location of your camera'}
-addcmdinfo('tweengotocam / tgotocam', 'Tweens you to the location of your camera'}
-addcmdinfo('zoom', 'Enables scroll wheel FOV zoom'}
-addcmdinfo('unzoom / nozoom', 'Disables zoom and restores FOV'}
-addcmdinfo('firstp', 'Forces camera to go into first person'}
-addcmdinfo('thirdp', 'Allows camera to go into third person'}
-addcmdinfo('noclipcam / nccam', 'Allows camera to go through objects like walls'}
-addcmdinfo('maxzoom [num]', 'Sets maximum camera zoom'}
-addcmdinfo('minzoom [num]', 'Sets minimum camera zoom'}
-addcmdinfo('camdistance [num]', 'Changes camera distance from your player'}
-addcmdinfo('fov [num]', 'Adjusts field of view (default is 70)'}
-addcmdinfo('fixcam / restorecam', 'Fixes camera'}
-addcmdinfo('enableshiftlock / enablesl', 'Enables the shift lock option'}
-addcmdinfo('lookat [player]', 'Moves your camera view to a player'}
-addcmdinfo('alignmentkeys', 'Enables the left and right alignment keys (comma and period)'}
-addcmdinfo('unalignmentkeys / noalignmentkeys', 'Disables the alignment keys'}
-addcmdinfo('ctrllock', 'Binds Shiftlock to LeftControl'}
-addcmdinfo('unctrllock', 'Re-binds Shiftlock to LeftShift'}
-addcmdinfo('', ''}
+addcmdinfo('view / spectate [player]', 'View a player')
+addcmdinfo('viewpart / viewp [part name]', 'View a part')
+addcmdinfo('viewwaypoint / viewwp [name]', 'View a waypoint')
+addcmdinfo('unview / unspectate', 'Stops viewing player/part/waypoint')
+addcmdinfo('freecam / fcam / fc', 'Allows you to freely move camera around the game')
+addcmdinfo('freecampos / fcpos [X Y Z]', 'Moves / opens freecam in a certain position')
+addcmdinfo('freecamwaypoint / fcwp [name]', 'Moves / opens freecam to a waypoint')
+addcmdinfo('freecamgoto / fcgoto / fctp [player]', 'Moves / opens freecam to a player')
+addcmdinfo('unfreecam / unfc', 'Disables freecam')
+addcmdinfo('freecamspeed / fcspeed [num]', 'Adjusts freecam speed (default is 1 on PC, 60 on mobile)')
+addcmdinfo('notifyfreecamposition / notifyfcpos', 'Notifies you of your freecam coordinates')
+addcmdinfo('copyfreecamposition / copyfcpos', 'Copies your freecam coordinates to your clipboard')
+addcmdinfo('gotocamera / gotocam', 'Teleports you to the location of your camera')
+addcmdinfo('tweengotocam / tgotocam', 'Tweens you to the location of your camera')
+addcmdinfo('zoom', 'Enables scroll wheel FOV zoom')
+addcmdinfo('unzoom / nozoom', 'Disables zoom and restores FOV')
+addcmdinfo('firstp', 'Forces camera to go into first person')
+addcmdinfo('thirdp', 'Allows camera to go into third person')
+addcmdinfo('noclipcam / nccam', 'Allows camera to go through objects like walls')
+addcmdinfo('maxzoom [num]', 'Sets maximum camera zoom')
+addcmdinfo('minzoom [num]', 'Sets minimum camera zoom')
+addcmdinfo('camdistance [num]', 'Changes camera distance from your player')
+addcmdinfo('fov [num]', 'Adjusts field of view (default is 70)')
+addcmdinfo('fixcam / restorecam', 'Fixes camera')
+addcmdinfo('enableshiftlock / enablesl', 'Enables the shift lock option')
+addcmdinfo('lookat [player]', 'Moves your camera view to a player')
+addcmdinfo('alignmentkeys', 'Enables the left and right alignment keys (comma and period)')
+addcmdinfo('unalignmentkeys / noalignmentkeys', 'Disables the alignment keys')
+addcmdinfo('ctrllock', 'Binds Shiftlock to LeftControl')
+addcmdinfo('unctrllock', 'Re-binds Shiftlock to LeftShift')
+addcmdinfo('', '')
 -- ESP
-addcmdinfo('esp [highlight?]', 'Lets you view all players and their status'}
-addcmdinfo('espteam [highlight?]', 'ESP but teammates are green and enemies are red'}
-addcmdinfo('noesp / unesp / unespteam', 'Removes ESP'}
-addcmdinfo('chams [highlight?]', 'ESP but without text in the way'}
-addcmdinfo('chamsteam [highlight?]', 'Chams but teammates are green and enemies are red'}
-addcmdinfo('nochams / unchams / unchamsteam', 'Removes chams'}
-addcmdinfo('locate [player] [highlight?]', 'View a single player and their status'}
-addcmdinfo('unlocate / nolocate [player]', 'Removes locate'}
-addcmdinfo('locchams [player] [highlight?]', 'Locate but without text in the way'}
-addcmdinfo('nolocchams / unlocchams [player]', 'Removes locchams'}
-addcmdinfo('espcolor / ecolor [color]', 'Sets the color to be used for ESP'}
-addcmdinfo('highlightlimit / hllimit [number]', 'Sets maximum number of players that highlight is applied before auto-switching to BoxHandleAdornments'}
-addcmdinfo('esptransparency [number]', 'Sets the transparency of ESP related commands'}
-addcmdinfo('xray', 'Makes all parts in workspace transparent'}
-addcmdinfo('unxray / noxray', 'Restores transparency to all parts in workspace'}
-addcmdinfo('loopxray', 'Xray but looped'}
-addcmdinfo('unloopxray', 'Stops looping xray and turns xray off'}
-addcmdinfo('togglexray', 'Toggles xray'}
-addcmdinfo('partesp [part name]', 'Highlights a part'}
-addcmdinfo('cnpartesp / classnamepartesp [class name]', 'Highlights parts by ClassName'}
-addcmdinfo('unpartesp / nopartesp [part name]', 'Removes partesp'}
-addcmdinfo('uncnpartesp / nocnpartesp / unclassnamepartesp [class name]', 'Removes cnpartesp'}
-addcmdinfo('partespcolor / pecolor [color]', 'Sets the color to be used for partesp'}
-addcmdinfo('clickdetectoresp / clickesp / cdesp', 'Highlights parts with a ClickDetector'}
-addcmdinfo('unclickdetectoresp / unclickesp / uncdesp', 'Removes ClickDetector ESP'}
-addcmdinfo('proximityesp / promptesp / ppesp', 'Highlights parts with a ProximityPrompt'}
-addcmdinfo('unproximityesp / unpromptesp / unppesp', 'Removes ProximityPrompt ESP'}
-addcmdinfo('touchinterestesp / touchesp / tesp', 'Highlights parts with a TouchTransmitter'}
-addcmdinfo('untouchinterestesp / untouchesp / untesp', 'Removes TouchTransmitter ESP'}
-addcmdinfo('seatesp / sesp', 'Highlights seats'}
-addcmdinfo('unseatesp / unsesp', 'Removes seat ESP'}
-addcmdinfo('unanchoredesp / uesp', 'Highlights parts that are unanchored'}
-addcmdinfo('nounanchoredesp / nouesp', 'Removes unanchored ESP'}
-addcmdinfo('nocollisionesp / ncesp', 'Highlights parts without collision'}
-addcmdinfo('unnocollisionesp / unncesp', 'Removes no-collision ESP'}
-addcmdinfo('npcesp', 'Highlights NPCs'}
-addcmdinfo('unnpcesp', 'Removes NPC ESP'}
-addcmdinfo('interactablecolor / icolor [type] [color]', 'Sets the color for an interactable ESP type'}
-addcmdinfo('hitboxes', 'Shows all rendered bounding boxes'}
-addcmdinfo('unhitboxes', 'Stops showing all rendered bounding boxes'}
-addcmdinfo('', ''}
+addcmdinfo('esp [highlight?]', 'Lets you view all players and their status')
+addcmdinfo('espteam [highlight?]', 'ESP but teammates are green and enemies are red')
+addcmdinfo('noesp / unesp / unespteam', 'Removes ESP')
+addcmdinfo('chams [highlight?]', 'ESP but without text in the way')
+addcmdinfo('chamsteam [highlight?]', 'Chams but teammates are green and enemies are red')
+addcmdinfo('nochams / unchams / unchamsteam', 'Removes chams')
+addcmdinfo('locate [player] [highlight?]', 'View a single player and their status')
+addcmdinfo('unlocate / nolocate [player]', 'Removes locate')
+addcmdinfo('locchams [player] [highlight?]', 'Locate but without text in the way')
+addcmdinfo('nolocchams / unlocchams [player]', 'Removes locchams')
+addcmdinfo('espcolor / ecolor [color]', 'Sets the color to be used for ESP')
+addcmdinfo('highlightlimit / hllimit [number]', 'Sets maximum number of players that highlight is applied before auto-switching to BoxHandleAdornments')
+addcmdinfo('esptransparency [number]', 'Sets the transparency of ESP related commands')
+addcmdinfo('xray', 'Makes all parts in workspace transparent')
+addcmdinfo('unxray / noxray', 'Restores transparency to all parts in workspace')
+addcmdinfo('loopxray', 'Xray but looped')
+addcmdinfo('unloopxray', 'Stops looping xray and turns xray off')
+addcmdinfo('togglexray', 'Toggles xray')
+addcmdinfo('partesp [part name]', 'Highlights a part')
+addcmdinfo('cnpartesp / classnamepartesp [class name]', 'Highlights parts by ClassName')
+addcmdinfo('unpartesp / nopartesp [part name]', 'Removes partesp')
+addcmdinfo('uncnpartesp / nocnpartesp / unclassnamepartesp [class name]', 'Removes cnpartesp')
+addcmdinfo('partespcolor / pecolor [color]', 'Sets the color to be used for partesp')
+addcmdinfo('clickdetectoresp / clickesp / cdesp', 'Highlights parts with a ClickDetector')
+addcmdinfo('unclickdetectoresp / unclickesp / uncdesp', 'Removes ClickDetector ESP')
+addcmdinfo('proximityesp / promptesp / ppesp', 'Highlights parts with a ProximityPrompt')
+addcmdinfo('unproximityesp / unpromptesp / unppesp', 'Removes ProximityPrompt ESP')
+addcmdinfo('touchinterestesp / touchesp / tesp', 'Highlights parts with a TouchTransmitter')
+addcmdinfo('untouchinterestesp / untouchesp / untesp', 'Removes TouchTransmitter ESP')
+addcmdinfo('seatesp / sesp', 'Highlights seats')
+addcmdinfo('unseatesp / unsesp', 'Removes seat ESP')
+addcmdinfo('unanchoredesp / uesp', 'Highlights parts that are unanchored')
+addcmdinfo('nounanchoredesp / nouesp', 'Removes unanchored ESP')
+addcmdinfo('nocollisionesp / ncesp', 'Highlights parts without collision')
+addcmdinfo('unnocollisionesp / unncesp', 'Removes no-collision ESP')
+addcmdinfo('npcesp', 'Highlights NPCs')
+addcmdinfo('unnpcesp', 'Removes NPC ESP')
+addcmdinfo('interactablecolor / icolor [type] [color]', 'Sets the color for an interactable ESP type')
+addcmdinfo('hitboxes', 'Shows all rendered bounding boxes')
+addcmdinfo('unhitboxes', 'Stops showing all rendered bounding boxes')
+addcmdinfo('', '')
 -- Workspace
-addcmdinfo('btools (CLIENT)', 'Gives you building tools (DOES NOT REPLICATE)'}
-addcmdinfo('f3x (CLIENT)', 'Gives you F3X building tools (DOES NOT REPLICATE)'}
-addcmdinfo('partname / partpath', 'Allows you to click a part to see its path & name'}
-addcmdinfo('delete [instance name] (CLIENT)', 'Removes any part with a specified name from the workspace (DOES NOT REPLICATE)'}
-addcmdinfo('deleteclass / dc [class name] (CLIENT)', 'Removes any part with a certain ClassName from the workspace (DOES NOT REPLICATE)'}
-addcmdinfo('lockworkspace / lockws', 'Locks the whole workspace'}
-addcmdinfo('unlockworkspace / unlockws', 'Unlocks the whole workspace'}
-addcmdinfo('invisibleparts / invisparts (CLIENT)', 'Shows invisible parts'}
-addcmdinfo('uninvisibleparts / uninvisparts (CLIENT)', 'Makes parts affected by invisparts return to normal'}
-addcmdinfo('deleteinvisparts / dip (CLIENT)', 'Deletes invisible parts'}
-addcmdinfo('hidechar [player] (CLIENT)', 'Hides the player(s) specified'}
-addcmdinfo('loophidechar [player] (CLIENT)', 'Loophides the player(s) specified'}
-addcmdinfo('unhidechar / showchar [player] (CLIENT)', 'Unhides player(s)'}
-addcmdinfo('unloophidechar [player] (CLIENT)', 'Stops loophiding player(s)'}
-addcmdinfo('freeze / fr [player] (CLIENT)', 'Freezes a player'}
-addcmdinfo('thaw / unfr [player] (CLIENT)', 'Unfreezes a player'}
-addcmdinfo('gotopart [part name]', 'Moves your character to a part or multiple parts'}
-addcmdinfo('tweengotopart / tgotopart [part name]', 'Tweens your character to a part or multiple parts'}
-addcmdinfo('gotopartclass / gpc [class name]', 'Moves your character to a part or multiple parts based on ClassName'}
-addcmdinfo('tweengotopartclass / tgpc [class name]', 'Tweens your character to a part or multiple parts based on ClassName'}
-addcmdinfo('gotomodel [part name]', 'Moves your character to a model or multiple models'}
-addcmdinfo('tweengotomodel / tgotomodel [part name]', 'Tweens your character to a model or multiple models'}
-addcmdinfo('gotopartdelay / gotomodeldelay [num]', 'Adjusts how quickly you teleport to the part or model (default is 0.1)'}
-addcmdinfo('bringpart [part name] (CLIENT)', 'Moves a part or multiple parts to your character'}
-addcmdinfo('bringpartclass / bpc [class name] (CLIENT)', 'Moves a part or multiple parts to your character based on ClassName'}
-addcmdinfo('fireclickdetectors / firecd [name]', 'Fires all ClickDetectors in a game or uses the optional name'}
-addcmdinfo('firenearcds / firenearcd [radius]', 'Fires all ClickDetectors within the given radius'}
-addcmdinfo('noclickdetectorlimits / nocdlimits', 'Sets all ClickDetectors MaxActivationDistance to math.huge'}
-addcmdinfo('firetouchinterests / touchinterests [name]', 'Fires all TouchTransmitters in a game or uses the optional name'}
-addcmdinfo('fireneartouch / fireneartouches [radius]', 'Fires all TouchTransmitters within the given radius'}
-addcmdinfo('antitouch', 'Stops your character from using TouchTransmitters'}
-addcmdinfo('unantitouch', 'Disables antitouch'}
-addcmdinfo('fireproximityprompts / firepp [name]', 'Uses all ProximityPrompts in a game or uses the optional name'}
-addcmdinfo('firenearpp / firenearpps [radius]', 'Fires all ProximityPrompts within the given radius'}
-addcmdinfo('noproximitypromptlimits / nopplimits', 'Sets all ProximityPrompts MaxActivationDistance to math.huge'}
-addcmdinfo('instantproximityprompts / instantpp', 'Disables the cooldown for ProximityPrompts'}
-addcmdinfo('uninstantproximityprompts / uninstantpp', 'Undoes the cooldown removal'}
-addcmdinfo('disableproximityprompts / disablepp', 'Disables all ProximityPrompts'}
-addcmdinfo('enableproximityprompts / enablepp', 'Undoes disableproximityprompts'}
-addcmdinfo('tpunanchored / tpua [player] [add?]', 'Teleports unanchored parts to a player. If add = true, new parts will also tp'}
-addcmdinfo('followunanchored / followua [player] [add?]', 'Tpua but the parts follow the player. If add = true, new parts will also follow'}
-addcmdinfo('untpunanchored / untpua', 'Undoes tpunanchored'}
-addcmdinfo('unfollowunanchored / unfollowua', 'Undoes followunanchored'}
-addcmdinfo('freezeunanchored / freezeua', 'Freezes unanchored parts'}
-addcmdinfo('thawunanchored / thawua / unfreezeua', 'Unfreezes unanchored parts'}
-addcmdinfo('removeterrain / rterrain / noterrain', 'Removes all terrain'}
-addcmdinfo('clearnilinstances / nonilinstances / cni', 'Removes nil instances'}
-addcmdinfo('destroyheight / dh [num]', 'Sets FallenPartsDestroyHeight'}
-addcmdinfo('killsounds', 'Destroys all sounds'}
-addcmdinfo('loopkillsounds', 'Destroys all sounds and future sounds'}
-addcmdinfo('unloopkillsounds', 'Disables loopkillsounds'}
-addcmdinfo('stopsounds', 'Stops all sounds'}
-addcmdinfo('pausesounds', 'Pauses all sounds'}
-addcmdinfo('playsounds', 'Plays all sounds'}
-addcmdinfo('', ''}
+addcmdinfo('btools (CLIENT)', 'Gives you building tools (DOES NOT REPLICATE)')
+addcmdinfo('f3x (CLIENT)', 'Gives you F3X building tools (DOES NOT REPLICATE)')
+addcmdinfo('partname / partpath', 'Allows you to click a part to see its path & name')
+addcmdinfo('delete [instance name] (CLIENT)', 'Removes any part with a specified name from the workspace (DOES NOT REPLICATE)')
+addcmdinfo('deleteclass / dc [class name] (CLIENT)', 'Removes any part with a certain ClassName from the workspace (DOES NOT REPLICATE)')
+addcmdinfo('lockworkspace / lockws', 'Locks the whole workspace')
+addcmdinfo('unlockworkspace / unlockws', 'Unlocks the whole workspace')
+addcmdinfo('invisibleparts / invisparts (CLIENT)', 'Shows invisible parts')
+addcmdinfo('uninvisibleparts / uninvisparts (CLIENT)', 'Makes parts affected by invisparts return to normal')
+addcmdinfo('deleteinvisparts / dip (CLIENT)', 'Deletes invisible parts')
+addcmdinfo('hidechar [player] (CLIENT)', 'Hides the player(s) specified')
+addcmdinfo('loophidechar [player] (CLIENT)', 'Loophides the player(s) specified')
+addcmdinfo('unhidechar / showchar [player] (CLIENT)', 'Unhides player(s)')
+addcmdinfo('unloophidechar [player] (CLIENT)', 'Stops loophiding player(s)')
+addcmdinfo('freeze / fr [player] (CLIENT)', 'Freezes a player')
+addcmdinfo('thaw / unfr [player] (CLIENT)', 'Unfreezes a player')
+addcmdinfo('gotopart [part name]', 'Moves your character to a part or multiple parts')
+addcmdinfo('tweengotopart / tgotopart [part name]', 'Tweens your character to a part or multiple parts')
+addcmdinfo('gotopartclass / gpc [class name]', 'Moves your character to a part or multiple parts based on ClassName')
+addcmdinfo('tweengotopartclass / tgpc [class name]', 'Tweens your character to a part or multiple parts based on ClassName')
+addcmdinfo('gotomodel [part name]', 'Moves your character to a model or multiple models')
+addcmdinfo('tweengotomodel / tgotomodel [part name]', 'Tweens your character to a model or multiple models')
+addcmdinfo('gotopartdelay / gotomodeldelay [num]', 'Adjusts how quickly you teleport to the part or model (default is 0.1)')
+addcmdinfo('bringpart [part name] (CLIENT)', 'Moves a part or multiple parts to your character')
+addcmdinfo('bringpartclass / bpc [class name] (CLIENT)', 'Moves a part or multiple parts to your character based on ClassName')
+addcmdinfo('fireclickdetectors / firecd [name]', 'Fires all ClickDetectors in a game or uses the optional name')
+addcmdinfo('firenearcds / firenearcd [radius]', 'Fires all ClickDetectors within the given radius')
+addcmdinfo('noclickdetectorlimits / nocdlimits', 'Sets all ClickDetectors MaxActivationDistance to math.huge')
+addcmdinfo('firetouchinterests / touchinterests [name]', 'Fires all TouchTransmitters in a game or uses the optional name')
+addcmdinfo('fireneartouch / fireneartouches [radius]', 'Fires all TouchTransmitters within the given radius')
+addcmdinfo('antitouch', 'Stops your character from using TouchTransmitters')
+addcmdinfo('unantitouch', 'Disables antitouch')
+addcmdinfo('fireproximityprompts / firepp [name]', 'Uses all ProximityPrompts in a game or uses the optional name')
+addcmdinfo('firenearpp / firenearpps [radius]', 'Fires all ProximityPrompts within the given radius')
+addcmdinfo('noproximitypromptlimits / nopplimits', 'Sets all ProximityPrompts MaxActivationDistance to math.huge')
+addcmdinfo('instantproximityprompts / instantpp', 'Disables the cooldown for ProximityPrompts')
+addcmdinfo('uninstantproximityprompts / uninstantpp', 'Undoes the cooldown removal')
+addcmdinfo('disableproximityprompts / disablepp', 'Disables all ProximityPrompts')
+addcmdinfo('enableproximityprompts / enablepp', 'Undoes disableproximityprompts')
+addcmdinfo('tpunanchored / tpua [player] [add?]', 'Teleports unanchored parts to a player. If add = true, new parts will also tp')
+addcmdinfo('followunanchored / followua [player] [add?]', 'Tpua but the parts follow the player. If add = true, new parts will also follow')
+addcmdinfo('untpunanchored / untpua', 'Undoes tpunanchored')
+addcmdinfo('unfollowunanchored / unfollowua', 'Undoes followunanchored')
+addcmdinfo('freezeunanchored / freezeua', 'Freezes unanchored parts')
+addcmdinfo('thawunanchored / thawua / unfreezeua', 'Unfreezes unanchored parts')
+addcmdinfo('removeterrain / rterrain / noterrain', 'Removes all terrain')
+addcmdinfo('clearnilinstances / nonilinstances / cni', 'Removes nil instances')
+addcmdinfo('destroyheight / dh [num]', 'Sets FallenPartsDestroyHeight')
+addcmdinfo('killsounds', 'Destroys all sounds')
+addcmdinfo('loopkillsounds', 'Destroys all sounds and future sounds')
+addcmdinfo('unloopkillsounds', 'Disables loopkillsounds')
+addcmdinfo('stopsounds', 'Stops all sounds')
+addcmdinfo('pausesounds', 'Pauses all sounds')
+addcmdinfo('playsounds', 'Plays all sounds')
+addcmdinfo('', '')
 -- Lighting
-addcmdinfo('fullbright / fb (CLIENT)', 'Makes the map brighter / more visible'}
-addcmdinfo('unfullbright / unfb (CLIENT)', 'Undoes fullbright'}
-addcmdinfo('loopfullbright / loopfb (CLIENT)', 'Makes the map brighter / more visible but looped'}
-addcmdinfo('unloopfullbright / unloopfb', 'Turns off loopfb and undoes fullbright'}
-addcmdinfo('ambient [num] [num] [num] (CLIENT)', 'Changes ambient'}
-addcmdinfo('unambient (CLIENT)', 'Undoes ambient'}
-addcmdinfo('day (CLIENT)', 'Changes the time to day for the client'}
-addcmdinfo('night (CLIENT)', 'Changes the time to night for the client'}
-addcmdinfo('time [num] (CLIENT)', 'Sets the time of day to [num] for the client'}
-addcmdinfo('nofog (CLIENT)', 'Removes fog'}
-addcmdinfo('brightness [num] (CLIENT)', 'Changes the brightness lighting property'}
-addcmdinfo('dncycle [step] [delay] (CLIENT)', 'Starts day and night cycle'}
-addcmdinfo('undncycle (CLIENT)', 'Stops day and night cycle'}
-addcmdinfo('globalshadows / gshadows (CLIENT)', 'Enables global shadows'}
-addcmdinfo('unglobalshadows / ungshadows (CLIENT)', 'Disables global shadows'}
-addcmdinfo('restorelighting / rlighting', 'Restores Lighting properties'}
-addcmdinfo('light [radius] [brightness] (CLIENT)', 'Gives your character a dynamic light'}
-addcmdinfo('nolight / unlight [all] (CLIENT)', 'Removes dynamic lights from your character. If true, removes all PointLights'}
-addcmdinfo('deletelighting / dlighting', 'Deletes Lighting properties'}
-addcmdinfo('', ''}
+addcmdinfo('fullbright / fb (CLIENT)', 'Makes the map brighter / more visible')
+addcmdinfo('unfullbright / unfb (CLIENT)', 'Undoes fullbright')
+addcmdinfo('loopfullbright / loopfb (CLIENT)', 'Makes the map brighter / more visible but looped')
+addcmdinfo('unloopfullbright / unloopfb', 'Turns off loopfb and undoes fullbright')
+addcmdinfo('ambient [num] [num] [num] (CLIENT)', 'Changes ambient')
+addcmdinfo('unambient (CLIENT)', 'Undoes ambient')
+addcmdinfo('day (CLIENT)', 'Changes the time to day for the client')
+addcmdinfo('night (CLIENT)', 'Changes the time to night for the client')
+addcmdinfo('time [num] (CLIENT)', 'Sets the time of day to [num] for the client')
+addcmdinfo('nofog (CLIENT)', 'Removes fog')
+addcmdinfo('brightness [num] (CLIENT)', 'Changes the brightness lighting property')
+addcmdinfo('dncycle [step] [delay] (CLIENT)', 'Starts day and night cycle')
+addcmdinfo('undncycle (CLIENT)', 'Stops day and night cycle')
+addcmdinfo('globalshadows / gshadows (CLIENT)', 'Enables global shadows')
+addcmdinfo('unglobalshadows / ungshadows (CLIENT)', 'Disables global shadows')
+addcmdinfo('restorelighting / rlighting', 'Restores Lighting properties')
+addcmdinfo('light [radius] [brightness] (CLIENT)', 'Gives your character a dynamic light')
+addcmdinfo('nolight / unlight [all] (CLIENT)', 'Removes dynamic lights from your character. If true, removes all PointLights')
+addcmdinfo('deletelighting / dlighting', 'Deletes Lighting properties')
+addcmdinfo('', '')
 -- Chat
-addcmdinfo('logs', 'Opens the logs GUI'}
-addcmdinfo('chatlogs / clogs', 'Log what people say or whisper'}
-addcmdinfo('joinlogs / jlogs', 'Log when people join'}
-addcmdinfo('savelogs', 'Saves all logs/text in console'}
-addcmdinfo('chatlogswebhook / logswebhook [url]', 'Sets Discord webhook for chatlogs to go to (provide no URL to disable this)'}
-addcmdinfo('chat / say [text]', 'Makes you chat a string (possible mute bypass)'}
-addcmdinfo('parrot', 'Copies and chats what anyone says'}
-addcmdinfo('unparrot', 'Undoes parrot'}
-addcmdinfo('vsay [text] (CLIENT)', 'Say anything uncensored'}
-addcmdinfo('spam [text]', 'Makes you spam the chat'}
-addcmdinfo('unspam / nospam', 'Turns off spam'}
-addcmdinfo('whisper / pm [player] [text]', 'Makes you whisper a string to someone (possible mute bypass)'}
-addcmdinfo('pmspam [player] [text]', 'Makes you spam a player\'s whispers'}
-addcmdinfo('unpmspam / nopmspam [player]', 'Turns off pm spam'}
-addcmdinfo('spamspeed [num]', 'Sets how quickly you spam (default is 1)'}
-addcmdinfo('bubblechat (CLIENT)', 'Enables bubble chat for your client'}
-addcmdinfo('unbubblechat / nobubblechat', 'Disables the bubblechat command'}
-addcmdinfo('chatwindow', 'Enables the chat window for your client'}
-addcmdinfo('unchatwindow / nochatwindow', 'Disables the chat window for your client'}
-addcmdinfo('darkchat', 'Makes the chat window dark for your client'}
-addcmdinfo('undarkchat', 'Undoes darkchat'}
-addcmdinfo('listento [player]', 'Listens to the area around a player. Can also eavesdrop with voice chat'}
-addcmdinfo('unlistento', 'Disables listento'}
-addcmdinfo('muteallvoices / muteallvcs', 'Mutes voice chat for all players'}
-addcmdinfo('unmuteallvoices / unmuteallvcs', 'Unmutes voice chat for all players'}
-addcmdinfo('mutevc [player]', 'Mutes the voice chat of a player'}
-addcmdinfo('unmutevc [player]', 'Unmutes the voice chat of a player'}
-addcmdinfo('phonebook / call', 'Prompts the Roblox phonebook UI to let you call your friends. Needs voice chat enabled'}
-addcmdinfo('', ''}
+addcmdinfo('logs', 'Opens the logs GUI')
+addcmdinfo('chatlogs / clogs', 'Log what people say or whisper')
+addcmdinfo('joinlogs / jlogs', 'Log when people join')
+addcmdinfo('savelogs', 'Saves all logs/text in console')
+addcmdinfo('chatlogswebhook / logswebhook [url]', 'Sets Discord webhook for chatlogs to go to (provide no URL to disable this)')
+addcmdinfo('chat / say [text]', 'Makes you chat a string (possible mute bypass)')
+addcmdinfo('parrot', 'Copies and chats what anyone says')
+addcmdinfo('unparrot', 'Undoes parrot')
+addcmdinfo('vsay [text] (CLIENT)', 'Say anything uncensored')
+addcmdinfo('spam [text]', 'Makes you spam the chat')
+addcmdinfo('unspam / nospam', 'Turns off spam')
+addcmdinfo('whisper / pm [player] [text]', 'Makes you whisper a string to someone (possible mute bypass)')
+addcmdinfo('pmspam [player] [text]', 'Makes you spam a player\'s whispers')
+addcmdinfo('unpmspam / nopmspam [player]', 'Turns off pm spam')
+addcmdinfo('spamspeed [num]', 'Sets how quickly you spam (default is 1)')
+addcmdinfo('bubblechat (CLIENT)', 'Enables bubble chat for your client')
+addcmdinfo('unbubblechat / nobubblechat', 'Disables the bubblechat command')
+addcmdinfo('chatwindow', 'Enables the chat window for your client')
+addcmdinfo('unchatwindow / nochatwindow', 'Disables the chat window for your client')
+addcmdinfo('darkchat', 'Makes the chat window dark for your client')
+addcmdinfo('undarkchat', 'Undoes darkchat')
+addcmdinfo('listento [player]', 'Listens to the area around a player. Can also eavesdrop with voice chat')
+addcmdinfo('unlistento', 'Disables listento')
+addcmdinfo('muteallvoices / muteallvcs', 'Mutes voice chat for all players')
+addcmdinfo('unmuteallvoices / unmuteallvcs', 'Unmutes voice chat for all players')
+addcmdinfo('mutevc [player]', 'Mutes the voice chat of a player')
+addcmdinfo('unmutevc [player]', 'Unmutes the voice chat of a player')
+addcmdinfo('phonebook / call', 'Prompts the Roblox phonebook UI to let you call your friends. Needs voice chat enabled')
+addcmdinfo('', '')
 -- Player
-addcmdinfo('inspect / examine [player]', 'Opens InspectMenu for a certain player'}
-addcmdinfo('age [player]', 'Tells you the age of a player'}
-addcmdinfo('chatage [player]', 'Chats the age of a player'}
-addcmdinfo('joindate / jd [player]', 'Tells you the date the player joined Roblox'}
-addcmdinfo('chatjoindate / cjd [player]', 'Chats the date the player joined Roblox'}
-addcmdinfo('copyname / copyuser [player]', 'Copies a player\'s full username to your clipboard'}
-addcmdinfo('userid / id [player]', 'Notifies a player\'s UserId'}
-addcmdinfo('copyuserid / copyid [player]', 'Copies a player\'s UserId to your clipboard'}
-addcmdinfo('appearanceid / aid [player]', 'Notifies a player\'s AppearanceId'}
-addcmdinfo('copyappearanceid / caid [player]', 'Copies a player\'s AppearanceId to your clipboard'}
-addcmdinfo('agecheck [player]', 'Check if a player has completed age verification'}
-addcmdinfo('plrhealth / health [player]', 'Notifies a player\'s Health'}
-addcmdinfo('friend [player]', 'Sends a friend request to certain players'}
-addcmdinfo('unfriend [player]', 'Unfriends certain players'}
-addcmdinfo('findfriendgroups', 'Notifies you if any players are friends with each other'}
-addcmdinfo('rolewatch [group id] [role name]', 'Notifies you when someone from a watched group joins the server'}
-addcmdinfo('rolewatchstop / unrolewatch', 'Disable Rolewatch'}
-addcmdinfo('rolewatchleave', 'Toggles whether you should leave the game if someone from a watched group joins the server'}
-addcmdinfo('staffwatch', 'Notify if a staff member of the game joins the server'}
-addcmdinfo('unstaffwatch', 'Disable Staffwatch'}
-addcmdinfo('hovername', 'Shows a player\'s username when your mouse is hovered over them'}
-addcmdinfo('hoverinventory / hoverinv / hoverbp', 'Shows a player\'s tools when your mouse is hovered over them'}
-addcmdinfo('unhovername / nohovername / unhoverinv / nohoverinv', 'Turns off hovername and hoverinventory'}
-addcmdinfo('scare / spook [player] [time]', 'Teleports in front of a player for [time]'}
-addcmdinfo('carpet [player]', 'Be someone\'s carpet'}
-addcmdinfo('uncarpet', 'Undoes carpet'}
-addcmdinfo('headsit [player]', 'Sit on a player\'s head'}
-addcmdinfo('unheadsit', 'Stops headsit'}
-addcmdinfo('orbit [player] [speed] [distance]', 'Makes your character orbit around a player with an optional speed and an optional distance'}
-addcmdinfo('uporbit [player] [speed] [distance]', 'Orbit but vertical instead of horizontal'}
-addcmdinfo('orbitpos [x y z] [speed] [distance]', 'Makes your character orbit around a position with an optional speed and an optional distance'}
-addcmdinfo('uporbitpos [x y z] [speed] [distance]', 'Orbitpos but vertical instead of horizontal'}
-addcmdinfo('unorbit', 'Disables orbit'}
-addcmdinfo('stareat / stare [player]', 'Makes you stare / look at a player'}
-addcmdinfo('unstareat / unstare [player]', 'Disables stareat'}
-addcmdinfo('handlekill / hkill [player] [radius] (TOOL)', 'Kills a player using tool damage (YOU NEED A TOOL)'}
-addcmdinfo('fling', 'Flings anyone you touch'}
-addcmdinfo('unfling', 'Disables the fling command'}
-addcmdinfo('flyfling [speed]', 'Basically the invisfling command but not invisible'}
-addcmdinfo('unflyfling', 'Disables the flyfling command'}
-addcmdinfo('walkfling', 'Basically fling but no spinning'}
-addcmdinfo('unwalkfling / nowalkfling', 'Disables walkfling'}
-addcmdinfo('invisfling', 'Enables invisible fling (the invis part is patched, try using the god command before using this)'}
-addcmdinfo('antifling', 'Disables player collisions to prevent you from being flung'}
-addcmdinfo('unantifling', 'Disables antifling'}
-addcmdinfo('loopoof / loopsounds', 'Loops everyone\'s character sounds (everyone can hear)'}
-addcmdinfo('unloopoof / unloopsounds', 'Stops loopoof'}
-addcmdinfo('muteboombox / mutebb [player]', 'Mutes someone\'s boombox'}
-addcmdinfo('unmuteboombox / unmutebb [player]', 'Unmutes someone\'s boombox'}
-addcmdinfo('hitbox [player] [size] [transparency]', 'Expands the hitbox for player\'s HumanoidRootPart (default is 1)'}
-addcmdinfo('headsize [player] [size]', 'Expands the head size for player\'s Head (default is 1)'}
-addcmdinfo('', ''}
+addcmdinfo('inspect / examine [player]', 'Opens InspectMenu for a certain player')
+addcmdinfo('age [player]', 'Tells you the age of a player')
+addcmdinfo('chatage [player]', 'Chats the age of a player')
+addcmdinfo('joindate / jd [player]', 'Tells you the date the player joined Roblox')
+addcmdinfo('chatjoindate / cjd [player]', 'Chats the date the player joined Roblox')
+addcmdinfo('copyname / copyuser [player]', 'Copies a player\'s full username to your clipboard')
+addcmdinfo('userid / id [player]', 'Notifies a player\'s UserId')
+addcmdinfo('copyuserid / copyid [player]', 'Copies a player\'s UserId to your clipboard')
+addcmdinfo('appearanceid / aid [player]', 'Notifies a player\'s AppearanceId')
+addcmdinfo('copyappearanceid / caid [player]', 'Copies a player\'s AppearanceId to your clipboard')
+addcmdinfo('agecheck [player]', 'Check if a player has completed age verification')
+addcmdinfo('plrhealth / health [player]', 'Notifies a player\'s Health')
+addcmdinfo('friend [player]', 'Sends a friend request to certain players')
+addcmdinfo('unfriend [player]', 'Unfriends certain players')
+addcmdinfo('findfriendgroups', 'Notifies you if any players are friends with each other')
+addcmdinfo('rolewatch [group id] [role name]', 'Notifies you when someone from a watched group joins the server')
+addcmdinfo('rolewatchstop / unrolewatch', 'Disable Rolewatch')
+addcmdinfo('rolewatchleave', 'Toggles whether you should leave the game if someone from a watched group joins the server')
+addcmdinfo('staffwatch', 'Notify if a staff member of the game joins the server')
+addcmdinfo('unstaffwatch', 'Disable Staffwatch')
+addcmdinfo('hovername', 'Shows a player\'s username when your mouse is hovered over them')
+addcmdinfo('hoverinventory / hoverinv / hoverbp', 'Shows a player\'s tools when your mouse is hovered over them')
+addcmdinfo('unhovername / nohovername / unhoverinv / nohoverinv', 'Turns off hovername and hoverinventory')
+addcmdinfo('scare / spook [player] [time]', 'Teleports in front of a player for [time]')
+addcmdinfo('carpet [player]', 'Be someone\'s carpet')
+addcmdinfo('uncarpet', 'Undoes carpet')
+addcmdinfo('headsit [player]', 'Sit on a player\'s head')
+addcmdinfo('unheadsit', 'Stops headsit')
+addcmdinfo('orbit [player] [speed] [distance]', 'Makes your character orbit around a player with an optional speed and an optional distance')
+addcmdinfo('uporbit [player] [speed] [distance]', 'Orbit but vertical instead of horizontal')
+addcmdinfo('orbitpos [x y z] [speed] [distance]', 'Makes your character orbit around a position with an optional speed and an optional distance')
+addcmdinfo('uporbitpos [x y z] [speed] [distance]', 'Orbitpos but vertical instead of horizontal')
+addcmdinfo('unorbit', 'Disables orbit')
+addcmdinfo('stareat / stare [player]', 'Makes you stare / look at a player')
+addcmdinfo('unstareat / unstare [player]', 'Disables stareat')
+addcmdinfo('handlekill / hkill [player] [radius] (TOOL)', 'Kills a player using tool damage (YOU NEED A TOOL)')
+addcmdinfo('fling', 'Flings anyone you touch')
+addcmdinfo('unfling', 'Disables the fling command')
+addcmdinfo('flyfling [speed]', 'Basically the invisfling command but not invisible')
+addcmdinfo('unflyfling', 'Disables the flyfling command')
+addcmdinfo('walkfling', 'Basically fling but no spinning')
+addcmdinfo('unwalkfling / nowalkfling', 'Disables walkfling')
+addcmdinfo('invisfling', 'Enables invisible fling (the invis part is patched, try using the god command before using this)')
+addcmdinfo('antifling', 'Disables player collisions to prevent you from being flung')
+addcmdinfo('unantifling', 'Disables antifling')
+addcmdinfo('loopoof / loopsounds', 'Loops everyone\'s character sounds (everyone can hear)')
+addcmdinfo('unloopoof / unloopsounds', 'Stops loopoof')
+addcmdinfo('muteboombox / mutebb [player]', 'Mutes someone\'s boombox')
+addcmdinfo('unmuteboombox / unmutebb [player]', 'Unmutes someone\'s boombox')
+addcmdinfo('hitbox [player] [size] [transparency]', 'Expands the hitbox for player\'s HumanoidRootPart (default is 1)')
+addcmdinfo('headsize [player] [size]', 'Expands the head size for player\'s Head (default is 1)')
+addcmdinfo('', '')
 -- Character
-addcmdinfo('reset', 'Resets your character normally'}
-addcmdinfo('respawn', 'Respawns you'}
-addcmdinfo('refresh / re', 'Respawns and brings you back to the same position'}
-addcmdinfo('god', 'Makes your character difficult to kill in most games'}
-addcmdinfo('fakeinvis / finvis', 'Enables fake invisibility'}
-addcmdinfo('unfakeinvis / unfinvis', 'Disables fake invisibility'}
-addcmdinfo('togglefakeinvis / tfinvis / toggleinvis', 'Toggles fake invisibility'}
-addcmdinfo('setverticaloffset / setvo', 'Changes how far underground your character is moved'}
-addcmdinfo('accuratecharrep / acr', 'Enables accurate character representation'}
-addcmdinfo('unaccuratecharrep / unacr', 'Disables accurate character representation'}
-addcmdinfo('highlightcharrep / hcr', 'Highlights your character representation'}
-addcmdinfo('unhighlightcharrep / unhcr', 'Removes the character representation highlight'}
-addcmdinfo('toolinvisible / toolinvis / tinvis', 'Makes you invisible to other players and able to use tools'}
-addcmdinfo('speed / ws / walkspeed [num]', 'Changes your WalkSpeed (default is 16)'}
-addcmdinfo('spoofspeed / spoofws [num]', 'Spoofs your WalkSpeed on the client'}
-addcmdinfo('unspoofspeed / unspoofws', 'Stops spoofing WalkSpeed'}
-addcmdinfo('loopspeed / loopws [num]', 'Loops your WalkSpeed'}
-addcmdinfo('unloopspeed / unloopws', 'Turns off loopspeed'}
-addcmdinfo('boostspeed / boostws [boost] [threshold]', 'Adds to your WalkSpeed when it drops to or below threshold'}
-addcmdinfo('unboostspeed / unboostws', 'Turns off boostspeed'}
-addcmdinfo('sprint [speed]', 'Left Shift to go faster; WalkSpeed = [speed]'}
-addcmdinfo('unsprint', 'Removes ability to sprint'}
-addcmdinfo('jumppower / jpower / jp [num]', 'Changes your JumpPower/JumpHeight (default is 50/7.2)'}
-addcmdinfo('spoofjumppower / spoofjp [num]', 'Spoofs your JumpPower/JumpHeight on the client'}
-addcmdinfo('unspoofjumppower / unspoofjp', 'Stops spoofing JumpPower/JumpHeight'}
-addcmdinfo('loopjumppower / loopjp [num]', 'Loops your JumpPower/JumpHeight'}
-addcmdinfo('unloopjumppower / unloopjp', 'Turns off loopjumppower'}
-addcmdinfo('boostjumppower / boostjp [boost] [threshold]', 'Adds to your JumpPower/JumpHeight when it drops to or below threshold'}
-addcmdinfo('unboostjumppower / unboostjp', 'Turns off boostjumppower'}
-addcmdinfo('jump', 'Makes your character jump'}
-addcmdinfo('infinitejump / infjump', 'Allows you to jump into the air by repeatedly pressing jump'}
-addcmdinfo('uninfinitejump / uninfjump', 'Disables infinitejump'}
-addcmdinfo('flyjump', 'Infinite jump that continuously flies upward just by holding the jump button'}
-addcmdinfo('unflyjump', 'Disables flyjump'}
-addcmdinfo('autojump / ajump', 'Automatically jumps when you run into an object'}
-addcmdinfo('unautojump / unajump', 'Disables autojump'}
-addcmdinfo('edgejump / ejump', 'Automatically jumps when you get to the edge of an object'}
-addcmdinfo('unedgejump / unejump', 'Disables edgejump'}
-addcmdinfo('bunnyhop / bhop', 'Causes you to keep jumping even without holding jump'}
-addcmdinfo('unbunnyhop / unbhop', 'Disables bunnyhop'}
-addcmdinfo('tpwalk / teleportwalk [num] [add?]', 'Teleports you to your move direction'}
-addcmdinfo('untpwalk / unteleportwalk', 'Undoes tpwalk / teleportwalk'}
-addcmdinfo('tpjump / teleportjump [num] [add?]', 'Teleports you upward while jumping'}
-addcmdinfo('untpjump / unteleportjump', 'Undoes tpjump / teleportjump'}
-addcmdinfo('maxslopeangle / msa [num]', 'Adjusts MaxSlopeAngle'}
-addcmdinfo('gravity / grav [num] (CLIENT)', 'Changes your gravity'}
-addcmdinfo('hipheight / hheight [num]', 'Adjusts HipHeight'}
-addcmdinfo('simulationradius / simrad [num]', 'Tries to set simulation radius to num'}
-addcmdinfo('sit', 'Makes your character sit'}
-addcmdinfo('unsit', 'Unsits your character'}
-addcmdinfo('lay / laydown', 'Makes your character lie down'}
-addcmdinfo('sitwalk', 'Makes your character sit while still being able to walk'}
-addcmdinfo('unsitwalk', 'Disables sitwalk'}
-addcmdinfo('nosit', 'Prevents your character from sitting'}
-addcmdinfo('unnosit', 'Disables nosit'}
-addcmdinfo('backflip / bflip', 'Makes your character do a backflip'}
-addcmdinfo('loopbackflip / loopbflip', 'Backflip but looped'}
-addcmdinfo('unloopbackflip / unloopbflip', 'Stops backflipping'}
-addcmdinfo('climb / clamber', 'Lets you climb on nothing'}
-addcmdinfo('unclimb / unclamber', 'Stops you climbing on nothing'}
-addcmdinfo('platformstand / stun', 'Enables PlatformStand'}
-addcmdinfo('unplatformstand / unstun', 'Disables PlatformStand'}
-addcmdinfo('norotate / noautorotate', 'Disables AutoRotate'}
-addcmdinfo('unnorotate / autorotate', 'Enables AutoRotate'}
-addcmdinfo('fakelag [time anchored] [time between anchor]', 'Simulates lag by periodically anchoring your character'}
-addcmdinfo('unfakelag', 'Stops the simulated lag'}
-addcmdinfo('enablestate [StateType]', 'Enables a humanoid state type'}
-addcmdinfo('disablestate [StateType]', 'Disables a humanoid state type'}
-addcmdinfo('team [team name] (CLIENT)', 'Changes your team. Sometimes fools LocalScripts.'}
-addcmdinfo('anchor', 'Anchors your character\'s RootPart'}
-addcmdinfo('unanchor', 'Unanchors your character\'s RootPart'}
-addcmdinfo('fakeout', 'Tp to the void and then back (useful to kill people attached to you)'}
-addcmdinfo('antivoid', 'Prevents you from falling into the void by launching you upwards'}
-addcmdinfo('unantivoid / noantivoid', 'Disables antivoid'}
-addcmdinfo('trip [num] [volatile]', 'Makes your character fall over (higher num = more velocity/force)'}
-addcmdinfo('featherfall / fef', 'Makes you fall more slowly'}
-addcmdinfo('unfeatherfall / unfef', 'Disables feather falling'}
-addcmdinfo('fefvelocity / fefvelocitytarget / fefvelotarget [num]', 'Sets the falling speed threshold for feather falling'}
-addcmdinfo('fefgravity / fefgrav [num]', 'Sets the target gravity while feather falling'}
-addcmdinfo('marble / ball [size] [speed] [jump] [gap]', 'Turns your character into a rollable marble (backspace to stop)'}
-addcmdinfo('unmarble / unball', 'Reverts your character back from a marble'}
-addcmdinfo('marblevis / vismarble', 'Toggles whether marble should be visible'}
-addcmdinfo('marblecolor / colormarble [color / R G B / reset]', 'Sets color of marble'}
-addcmdinfo('spin [speed]', 'Spins your character'}
-addcmdinfo('unspin', 'Disables spin'}
-addcmdinfo('weaken [num]', 'Makes your character less dense via CustomPhysicalProperties'}
-addcmdinfo('unweaken', 'Sets your character\'s CustomPhysicalProperties to default'}
-addcmdinfo('strengthen [num]', 'Makes your character more dense via CustomPhysicalProperties'}
-addcmdinfo('unstrengthen', 'Sets your character\'s CustomPhysicalProperties to default'}
-addcmdinfo('breakvelocity', 'Sets your character\'s velocity to 0'}
-addcmdinfo('velocity / vel [X Y Z]', 'Increases/decreases your character\'s velocity in given direction'}
-addcmdinfo('deletevelocity / dv / removeforces', 'Removes any velocity / force instances in your character'}
-addcmdinfo('split / halve', 'Splits your character in half'}
-addcmdinfo('nilchar', 'Sets your character\'s parent to nil'}
-addcmdinfo('unnilchar / nonilchar', 'Sets your character\'s parent to workspace'}
-addcmdinfo('noroot / removeroot / rroot', 'Removes your character\'s HumanoidRootPart'}
-addcmdinfo('replaceroot', 'Replaces your character\'s HumanoidRootPart'}
-addcmdinfo('nobillboardgui / nobgui / noname', 'Removes billboard and surface GUIs from your player\'s character (i.e. name GUIs at cafes)'}
-addcmdinfo('loopnobgui / loopnoname', 'nobgui but it loops'}
-addcmdinfo('unloopnobgui / unloopnoname', 'Disables loopnobgui'}
-addcmdinfo('noarms / rarms [left/right/hands/lower]', 'Removes your arms or specific arm parts'}
-addcmdinfo('nolegs / rlegs [left/right/feet/lower]', 'Removes your legs or specific leg parts'}
-addcmdinfo('nolimbs / rlimbs [part]', 'Removes your limbs (or a specific limb/side)'}
-addcmdinfo('nohead / headless (CLIENT)', 'Hides your head'}
-addcmdinfo('rehead / unheadless (CLIENT)', 'Shows your head'}
-addcmdinfo('naked (CLIENT)', 'Removes your clothing'}
-addcmdinfo('noface / removeface', 'Removes your face'}
-addcmdinfo('blockhead', 'Turns your head into a block'}
-addcmdinfo('blockhats', 'Turns your hats into blocks'}
-addcmdinfo('creeper', 'Makes you look like a creeper'}
-addcmdinfo('drophats', 'Drops your hats'}
-addcmdinfo('nohats / deletehats / rhats', 'Deletes your hats'}
-addcmdinfo('noaccessories / deleteaccessories', 'Deletes your accessories'}
-addcmdinfo('hatspin / spinhats [speed]', 'Spins your character\'s accessories'}
-addcmdinfo('unhatspin / unspinhats', 'Undoes spinhats'}
-addcmdinfo('clearhats / cleanhats', 'Clears hats in the workspace'}
-addcmdinfo('chardelete / cd [instance name]', 'Removes any part with a specified name from your character'}
-addcmdinfo('chardeleteclass / cdc [class name]', 'Removes any part with a certain ClassName from your character'}
-addcmdinfo('clearcharappearance / clearchar / clrchar', 'Removes all Accessory, Shirt, Pants, CharacterMesh, and BodyColors'}
-addcmdinfo('promptr6', 'Prompts the game to switch your rig type to R6'}
-addcmdinfo('promptr15', 'Prompts the game to switch your rig type to R15'}
-addcmdinfo('', ''}
+addcmdinfo('reset', 'Resets your character normally')
+addcmdinfo('respawn', 'Respawns you')
+addcmdinfo('refresh / re', 'Respawns and brings you back to the same position')
+addcmdinfo('god', 'Makes your character difficult to kill in most games')
+addcmdinfo('fakeinvis / finvis', 'Enables fake invisibility')
+addcmdinfo('unfakeinvis / unfinvis', 'Disables fake invisibility')
+addcmdinfo('togglefakeinvis / tfinvis / toggleinvis', 'Toggles fake invisibility')
+addcmdinfo('setverticaloffset / setvo', 'Changes how far underground your character is moved')
+addcmdinfo('accuratecharrep / acr', 'Enables accurate character representation')
+addcmdinfo('unaccuratecharrep / unacr', 'Disables accurate character representation')
+addcmdinfo('highlightcharrep / hcr', 'Highlights your character representation')
+addcmdinfo('unhighlightcharrep / unhcr', 'Removes the character representation highlight')
+addcmdinfo('toolinvisible / toolinvis / tinvis', 'Makes you invisible to other players and able to use tools')
+addcmdinfo('speed / ws / walkspeed [num]', 'Changes your WalkSpeed (default is 16)')
+addcmdinfo('spoofspeed / spoofws [num]', 'Spoofs your WalkSpeed on the client')
+addcmdinfo('unspoofspeed / unspoofws', 'Stops spoofing WalkSpeed')
+addcmdinfo('loopspeed / loopws [num]', 'Loops your WalkSpeed')
+addcmdinfo('unloopspeed / unloopws', 'Turns off loopspeed')
+addcmdinfo('boostspeed / boostws [boost] [threshold]', 'Adds to your WalkSpeed when it drops to or below threshold')
+addcmdinfo('unboostspeed / unboostws', 'Turns off boostspeed')
+addcmdinfo('sprint [speed]', 'Left Shift to go faster; WalkSpeed = [speed]')
+addcmdinfo('unsprint', 'Removes ability to sprint')
+addcmdinfo('jumppower / jpower / jp [num]', 'Changes your JumpPower/JumpHeight (default is 50/7.2)')
+addcmdinfo('spoofjumppower / spoofjp [num]', 'Spoofs your JumpPower/JumpHeight on the client')
+addcmdinfo('unspoofjumppower / unspoofjp', 'Stops spoofing JumpPower/JumpHeight')
+addcmdinfo('loopjumppower / loopjp [num]', 'Loops your JumpPower/JumpHeight')
+addcmdinfo('unloopjumppower / unloopjp', 'Turns off loopjumppower')
+addcmdinfo('boostjumppower / boostjp [boost] [threshold]', 'Adds to your JumpPower/JumpHeight when it drops to or below threshold')
+addcmdinfo('unboostjumppower / unboostjp', 'Turns off boostjumppower')
+addcmdinfo('jump', 'Makes your character jump')
+addcmdinfo('infinitejump / infjump', 'Allows you to jump into the air by repeatedly pressing jump')
+addcmdinfo('uninfinitejump / uninfjump', 'Disables infinitejump')
+addcmdinfo('flyjump', 'Infinite jump that continuously flies upward just by holding the jump button')
+addcmdinfo('unflyjump', 'Disables flyjump')
+addcmdinfo('autojump / ajump', 'Automatically jumps when you run into an object')
+addcmdinfo('unautojump / unajump', 'Disables autojump')
+addcmdinfo('edgejump / ejump', 'Automatically jumps when you get to the edge of an object')
+addcmdinfo('unedgejump / unejump', 'Disables edgejump')
+addcmdinfo('bunnyhop / bhop', 'Causes you to keep jumping even without holding jump')
+addcmdinfo('unbunnyhop / unbhop', 'Disables bunnyhop')
+addcmdinfo('tpwalk / teleportwalk [num] [add?]', 'Teleports you to your move direction')
+addcmdinfo('untpwalk / unteleportwalk', 'Undoes tpwalk / teleportwalk')
+addcmdinfo('tpjump / teleportjump [num] [add?]', 'Teleports you upward while jumping')
+addcmdinfo('untpjump / unteleportjump', 'Undoes tpjump / teleportjump')
+addcmdinfo('maxslopeangle / msa [num]', 'Adjusts MaxSlopeAngle')
+addcmdinfo('gravity / grav [num] (CLIENT)', 'Changes your gravity')
+addcmdinfo('hipheight / hheight [num]', 'Adjusts HipHeight')
+addcmdinfo('simulationradius / simrad [num]', 'Tries to set simulation radius to num')
+addcmdinfo('sit', 'Makes your character sit')
+addcmdinfo('unsit', 'Unsits your character')
+addcmdinfo('lay / laydown', 'Makes your character lie down')
+addcmdinfo('sitwalk', 'Makes your character sit while still being able to walk')
+addcmdinfo('unsitwalk', 'Disables sitwalk')
+addcmdinfo('nosit', 'Prevents your character from sitting')
+addcmdinfo('unnosit', 'Disables nosit')
+addcmdinfo('backflip / bflip', 'Makes your character do a backflip')
+addcmdinfo('loopbackflip / loopbflip', 'Backflip but looped')
+addcmdinfo('unloopbackflip / unloopbflip', 'Stops backflipping')
+addcmdinfo('climb / clamber', 'Lets you climb on nothing')
+addcmdinfo('unclimb / unclamber', 'Stops you climbing on nothing')
+addcmdinfo('platformstand / stun', 'Enables PlatformStand')
+addcmdinfo('unplatformstand / unstun', 'Disables PlatformStand')
+addcmdinfo('norotate / noautorotate', 'Disables AutoRotate')
+addcmdinfo('unnorotate / autorotate', 'Enables AutoRotate')
+addcmdinfo('fakelag [time anchored] [time between anchor]', 'Simulates lag by periodically anchoring your character')
+addcmdinfo('unfakelag', 'Stops the simulated lag')
+addcmdinfo('enablestate [StateType]', 'Enables a humanoid state type')
+addcmdinfo('disablestate [StateType]', 'Disables a humanoid state type')
+addcmdinfo('team [team name] (CLIENT)', 'Changes your team. Sometimes fools LocalScripts.')
+addcmdinfo('anchor', 'Anchors your character\'s RootPart')
+addcmdinfo('unanchor', 'Unanchors your character\'s RootPart')
+addcmdinfo('fakeout', 'Tp to the void and then back (useful to kill people attached to you)')
+addcmdinfo('antivoid', 'Prevents you from falling into the void by launching you upwards')
+addcmdinfo('unantivoid / noantivoid', 'Disables antivoid')
+addcmdinfo('trip [num] [volatile]', 'Makes your character fall over (higher num = more velocity/force)')
+addcmdinfo('featherfall / fef', 'Makes you fall more slowly')
+addcmdinfo('unfeatherfall / unfef', 'Disables feather falling')
+addcmdinfo('fefvelocity / fefvelocitytarget / fefvelotarget [num]', 'Sets the falling speed threshold for feather falling')
+addcmdinfo('fefgravity / fefgrav [num]', 'Sets the target gravity while feather falling')
+addcmdinfo('marble / ball [size] [speed] [jump] [gap]', 'Turns your character into a rollable marble (backspace to stop)')
+addcmdinfo('unmarble / unball', 'Reverts your character back from a marble')
+addcmdinfo('marblevis / vismarble', 'Toggles whether marble should be visible')
+addcmdinfo('marblecolor / colormarble [color / R G B / reset]', 'Sets color of marble')
+addcmdinfo('spin [speed]', 'Spins your character')
+addcmdinfo('unspin', 'Disables spin')
+addcmdinfo('weaken [num]', 'Makes your character less dense via CustomPhysicalProperties')
+addcmdinfo('unweaken', 'Sets your character\'s CustomPhysicalProperties to default')
+addcmdinfo('strengthen [num]', 'Makes your character more dense via CustomPhysicalProperties')
+addcmdinfo('unstrengthen', 'Sets your character\'s CustomPhysicalProperties to default')
+addcmdinfo('breakvelocity', 'Sets your character\'s velocity to 0')
+addcmdinfo('velocity / vel [X Y Z]', 'Increases/decreases your character\'s velocity in given direction')
+addcmdinfo('deletevelocity / dv / removeforces', 'Removes any velocity / force instances in your character')
+addcmdinfo('split / halve', 'Splits your character in half')
+addcmdinfo('nilchar', 'Sets your character\'s parent to nil')
+addcmdinfo('unnilchar / nonilchar', 'Sets your character\'s parent to workspace')
+addcmdinfo('noroot / removeroot / rroot', 'Removes your character\'s HumanoidRootPart')
+addcmdinfo('replaceroot', 'Replaces your character\'s HumanoidRootPart')
+addcmdinfo('nobillboardgui / nobgui / noname', 'Removes billboard and surface GUIs from your player\'s character (i.e. name GUIs at cafes)')
+addcmdinfo('loopnobgui / loopnoname', 'nobgui but it loops')
+addcmdinfo('unloopnobgui / unloopnoname', 'Disables loopnobgui')
+addcmdinfo('noarms / rarms [left/right/hands/lower]', 'Removes your arms or specific arm parts')
+addcmdinfo('nolegs / rlegs [left/right/feet/lower]', 'Removes your legs or specific leg parts')
+addcmdinfo('nolimbs / rlimbs [part]', 'Removes your limbs (or a specific limb/side)')
+addcmdinfo('nohead / headless (CLIENT)', 'Hides your head')
+addcmdinfo('rehead / unheadless (CLIENT)', 'Shows your head')
+addcmdinfo('naked (CLIENT)', 'Removes your clothing')
+addcmdinfo('noface / removeface', 'Removes your face')
+addcmdinfo('blockhead', 'Turns your head into a block')
+addcmdinfo('blockhats', 'Turns your hats into blocks')
+addcmdinfo('creeper', 'Makes you look like a creeper')
+addcmdinfo('drophats', 'Drops your hats')
+addcmdinfo('nohats / deletehats / rhats', 'Deletes your hats')
+addcmdinfo('noaccessories / deleteaccessories', 'Deletes your accessories')
+addcmdinfo('hatspin / spinhats [speed]', 'Spins your character\'s accessories')
+addcmdinfo('unhatspin / unspinhats', 'Undoes spinhats')
+addcmdinfo('clearhats / cleanhats', 'Clears hats in the workspace')
+addcmdinfo('chardelete / cd [instance name]', 'Removes any part with a specified name from your character')
+addcmdinfo('chardeleteclass / cdc [class name]', 'Removes any part with a certain ClassName from your character')
+addcmdinfo('clearcharappearance / clearchar / clrchar', 'Removes all Accessory, Shirt, Pants, CharacterMesh, and BodyColors')
+addcmdinfo('promptr6', 'Prompts the game to switch your rig type to R6')
+addcmdinfo('promptr15', 'Prompts the game to switch your rig type to R15')
+addcmdinfo('', '')
 -- Animations
-addcmdinfo('animation / anim [ID] [speed] [overlay]', 'Makes your character perform an animation (must be an animation on the marketplace or by Roblox/StickMasterLuke to replicate)'}
-addcmdinfo('emote / em [ID] [speed]', 'Makes your character perform an emote (must be on the marketplace or by Roblox/StickMasterLuke to replicate)'}
-addcmdinfo('dance', 'Makes you DANCE'}
-addcmdinfo('undance', 'Stops dance animations'}
-addcmdinfo('defemote [emote]', 'Plays default emote'}
-addcmdinfo('spasm', 'Makes you CRAZY'}
-addcmdinfo('unspasm', 'Stops spasm'}
-addcmdinfo('headthrow', 'Simply makes you throw your head'}
-addcmdinfo('hug [always hug]', 'Makes you hug'}
-addcmdinfo('unhug', 'Stops hugging'}
-addcmdinfo('noanim', 'Disables your animations'}
-addcmdinfo('reanim', 'Restores your animations'}
-addcmdinfo('animspeed [num]', 'Changes the speed of your current animation'}
-addcmdinfo('freezeanims', 'Freezes your animations / pauses your animations - Does not work on default animations'}
-addcmdinfo('unfreezeanims', 'Unfreezes your animations / plays your animations'}
-addcmdinfo('copyanimation / copyanim / copyemote [player]', 'Copies someone else\'s animation'}
-addcmdinfo('copyanimationid / copyanimid / copyemoteid [player]', 'Copies your AnimationId or someone else\'s to your clipboard'}
-addcmdinfo('loopanimation / loopanim', 'Loops your current animation'}
-addcmdinfo('stopanimations / stopanims', 'Stops running animations'}
-addcmdinfo('refreshanimations / refreshanims', 'Refreshes animations'}
-addcmdinfo('resetanimations / resetanims', 'Resets animations to Roblox defaults'}
-addcmdinfo('allowcustomanim / allowcustomanimations', 'Allows the use of custom animation packs'}
-addcmdinfo('unallowcustomanim / unallowcustomanimations', 'Disables the use of custom animation packs'}
-addcmdinfo('', ''}
+addcmdinfo('animation / anim [ID] [speed] [overlay]', 'Makes your character perform an animation (must be an animation on the marketplace or by Roblox/StickMasterLuke to replicate)')
+addcmdinfo('emote / em [ID] [speed]', 'Makes your character perform an emote (must be on the marketplace or by Roblox/StickMasterLuke to replicate)')
+addcmdinfo('dance', 'Makes you DANCE')
+addcmdinfo('undance', 'Stops dance animations')
+addcmdinfo('defemote [emote]', 'Plays default emote')
+addcmdinfo('spasm', 'Makes you CRAZY')
+addcmdinfo('unspasm', 'Stops spasm')
+addcmdinfo('headthrow', 'Simply makes you throw your head')
+addcmdinfo('hug [always hug]', 'Makes you hug')
+addcmdinfo('unhug', 'Stops hugging')
+addcmdinfo('noanim', 'Disables your animations')
+addcmdinfo('reanim', 'Restores your animations')
+addcmdinfo('animspeed [num]', 'Changes the speed of your current animation')
+addcmdinfo('freezeanims', 'Freezes your animations / pauses your animations - Does not work on default animations')
+addcmdinfo('unfreezeanims', 'Unfreezes your animations / plays your animations')
+addcmdinfo('copyanimation / copyanim / copyemote [player]', 'Copies someone else\'s animation')
+addcmdinfo('copyanimationid / copyanimid / copyemoteid [player]', 'Copies your AnimationId or someone else\'s to your clipboard')
+addcmdinfo('loopanimation / loopanim', 'Loops your current animation')
+addcmdinfo('stopanimations / stopanims', 'Stops running animations')
+addcmdinfo('refreshanimations / refreshanims', 'Refreshes animations')
+addcmdinfo('resetanimations / resetanims', 'Resets animations to Roblox defaults')
+addcmdinfo('allowcustomanim / allowcustomanimations', 'Allows the use of custom animation packs')
+addcmdinfo('unallowcustomanim / unallowcustomanimations', 'Disables the use of custom animation packs')
+addcmdinfo('', '')
 -- Interaction
-addcmdinfo('autoclick [click delay] [release delay]', 'Automatically clicks your mouse with a set delay'}
-addcmdinfo('unautoclick / noautoclick', 'Turns off autoclick'}
-addcmdinfo('autokeypress [key] [down delay] [up delay]', 'Automatically presses a key with a set delay'}
-addcmdinfo('unautokeypress', 'Stops autokeypress'}
-addcmdinfo('mousesensitivity / ms [0-10]', 'Sets your mouse sensitivity (affects first person and right click drag) (default is 1)'}
-addcmdinfo('clickdelete', 'Go to Settings > Keybinds > Add for click delete'}
-addcmdinfo('clickteleport', 'Go to Settings > Keybinds > Add for click teleport'}
-addcmdinfo('clickfor', 'Lets you click a player to run (click type) (player)'}
-addcmdinfo('unclickfor', 'Disables clickfor'}
-addcmdinfo('clicktype [type]', 'Sets click type'}
-addcmdinfo('clickfiretouch / clicktouch', 'Lets you click parts with a TouchTransmitter to fire them'}
-addcmdinfo('unclickfiretouch / unclicktouch', 'Disables clickfiretouch'}
-addcmdinfo('mouseteleport / mousetp', 'Teleports your character to your mouse. This is recommended as a keybind'}
-addcmdinfo('mousetweentp / mousetweenteleport', 'Tween teleports your character to your mouse. This is recommended as a keybind'}
-addcmdinfo('mousewalkto / mousewt', 'Makes your character walk to your mouse. This is recommended as a keybind'}
-addcmdinfo('showcursor / showmouse', 'Unhides the mouse in most games. If this does not work, try defaultcursor'}
-addcmdinfo('hidecursor / hidemouse', 'Hides the mouse cursor'}
-addcmdinfo('unlockcursor / unlockmouse', 'Unlocks the mouse cursor and unhides it if hidden'}
-addcmdinfo('lockcursor / centercursor', 'Locks the mouse cursor to the center of the screen'}
-addcmdinfo('defaultcursor / dcursor', 'Restores the cursor to Roblox defaults'}
-addcmdinfo('gamecursor / gcursor', 'Reverts changes made to the mouse back to game defaults'}
-addcmdinfo('', ''}
+addcmdinfo('autoclick [click delay] [release delay]', 'Automatically clicks your mouse with a set delay')
+addcmdinfo('unautoclick / noautoclick', 'Turns off autoclick')
+addcmdinfo('autokeypress [key] [down delay] [up delay]', 'Automatically presses a key with a set delay')
+addcmdinfo('unautokeypress', 'Stops autokeypress')
+addcmdinfo('mousesensitivity / ms [0-10]', 'Sets your mouse sensitivity (affects first person and right click drag) (default is 1)')
+addcmdinfo('clickdelete', 'Go to Settings > Keybinds > Add for click delete')
+addcmdinfo('clickteleport', 'Go to Settings > Keybinds > Add for click teleport')
+addcmdinfo('clickfor', 'Lets you click a player to run (click type) (player)')
+addcmdinfo('unclickfor', 'Disables clickfor')
+addcmdinfo('clicktype [type]', 'Sets click type')
+addcmdinfo('clickfiretouch / clicktouch', 'Lets you click parts with a TouchTransmitter to fire them')
+addcmdinfo('unclickfiretouch / unclicktouch', 'Disables clickfiretouch')
+addcmdinfo('mouseteleport / mousetp', 'Teleports your character to your mouse. This is recommended as a keybind')
+addcmdinfo('mousetweentp / mousetweenteleport', 'Tween teleports your character to your mouse. This is recommended as a keybind')
+addcmdinfo('mousewalkto / mousewt', 'Makes your character walk to your mouse. This is recommended as a keybind')
+addcmdinfo('showcursor / showmouse', 'Unhides the mouse in most games. If this does not work, try defaultcursor')
+addcmdinfo('hidecursor / hidemouse', 'Hides the mouse cursor')
+addcmdinfo('unlockcursor / unlockmouse', 'Unlocks the mouse cursor and unhides it if hidden')
+addcmdinfo('lockcursor / centercursor', 'Locks the mouse cursor to the center of the screen')
+addcmdinfo('defaultcursor / dcursor', 'Restores the cursor to Roblox defaults')
+addcmdinfo('gamecursor / gcursor', 'Reverts changes made to the mouse back to game defaults')
+addcmdinfo('', '')
 -- Tools
-addcmdinfo('tools', 'Copies tools from ReplicatedStorage and Lighting'}
-addcmdinfo('notools / removetools / deletetools', 'Removes tools from character and backpack'}
-addcmdinfo('deleteselectedtool / dst', 'Removes any currently selected tools'}
-addcmdinfo('grabtools', 'Automatically get tools that are dropped'}
-addcmdinfo('ungrabtools / nograbtools', 'Disables grabtools'}
-addcmdinfo('copytools [player] (CLIENT)', 'Copies a player\'s tools'}
-addcmdinfo('viewbackpack / viewbp [player]', 'Lets you view the tools in a player\'s backpack'}
-addcmdinfo('dupetools / clonetools [num]', 'Duplicates your inventory tools a set amount of times'}
-addcmdinfo('droptools', 'Drops your tools'}
-addcmdinfo('droppabletools', 'Makes your tools droppable'}
-addcmdinfo('equiptools', 'Equips every tool in your inventory at once'}
-addcmdinfo('unequiptools', 'Unequips every tool you are currently holding at once'}
-addcmdinfo('removespecifictool [name]', 'Automatically removes a specific tool from your inventory'}
-addcmdinfo('unremovespecifictool [name]', 'Stops removing a specific tool from your inventory'}
-addcmdinfo('clearremovespecifictool', 'Stop removing all specific tools from your inventory'}
-addcmdinfo('reach [num]', 'Increases the hitbox of your held tool (Z-axis only)'}
-addcmdinfo('boxreach [X Y Z]', 'Increases the hitbox of your held tool (all axes, if only X provided Y and Z will equal X)'}
-addcmdinfo('unreach / noreach / unboxreach', 'Turns off reach'}
-addcmdinfo('grippos [X Y Z]', 'Changes your current tool\'s grip position'}
-addcmdinfo('usetools [amount] [delay] [unequip after]', 'Activates all tools in your backpack simultaneously'}
-addcmdinfo('blocktool', 'Turns the currently selected tool into a block'}
-addcmdinfo('infpathtools', 'Makes your tools move in an infinity-shaped curve (lemniscate)'}
-addcmdinfo('uninfpathtools', 'Stops infpathtools command'}
-addcmdinfo('toolcircle / tc [radius] [mode] [same]', 'Equips tools in a 3D formation (vertical, orbit, line, spiral, wave, lance, curve, motion)'}
-addcmdinfo('untoolcircle / untc', 'Disables the tool circle and resets tool grips'}
+addcmdinfo('tools', 'Copies tools from ReplicatedStorage and Lighting')
+addcmdinfo('notools / removetools / deletetools', 'Removes tools from character and backpack')
+addcmdinfo('deleteselectedtool / dst', 'Removes any currently selected tools')
+addcmdinfo('grabtools', 'Automatically get tools that are dropped')
+addcmdinfo('ungrabtools / nograbtools', 'Disables grabtools')
+addcmdinfo('copytools [player] (CLIENT)', 'Copies a player\'s tools')
+addcmdinfo('viewbackpack / viewbp [player]', 'Lets you view the tools in a player\'s backpack')
+addcmdinfo('dupetools / clonetools [num]', 'Duplicates your inventory tools a set amount of times')
+addcmdinfo('droptools', 'Drops your tools')
+addcmdinfo('droppabletools', 'Makes your tools droppable')
+addcmdinfo('equiptools', 'Equips every tool in your inventory at once')
+addcmdinfo('unequiptools', 'Unequips every tool you are currently holding at once')
+addcmdinfo('removespecifictool [name]', 'Automatically removes a specific tool from your inventory')
+addcmdinfo('unremovespecifictool [name]', 'Stops removing a specific tool from your inventory')
+addcmdinfo('clearremovespecifictool', 'Stop removing all specific tools from your inventory')
+addcmdinfo('reach [num]', 'Increases the hitbox of your held tool (Z-axis only)')
+addcmdinfo('boxreach [X Y Z]', 'Increases the hitbox of your held tool (all axes, if only X provided Y and Z will equal X)')
+addcmdinfo('unreach / noreach / unboxreach', 'Turns off reach')
+addcmdinfo('grippos [X Y Z]', 'Changes your current tool\'s grip position')
+addcmdinfo('usetools [amount] [delay] [unequip after]', 'Activates all tools in your backpack simultaneously')
+addcmdinfo('blocktool', 'Turns the currently selected tool into a block')
+addcmdinfo('infpathtools', 'Makes your tools move in an infinity-shaped curve (lemniscate)')
+addcmdinfo('uninfpathtools', 'Stops infpathtools command')
+addcmdinfo('toolcircle / tc [radius] [mode] [same]', 'Equips tools in a 3D formation (vertical, orbit, line, spiral, wave, lance, curve, motion)')
+addcmdinfo('untoolcircle / untc', 'Disables the tool circle and resets tool grips')
 -- wait()
 
 for i = 1, #CMDs do
