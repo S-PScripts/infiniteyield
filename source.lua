@@ -14551,7 +14551,8 @@ addcmd('unboostjumppower', {'unboostjp', 'unboostjpower'}, function(args, speake
 end)
 
 addcmd("jump", {}, function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid"):ChangeState(Enum.HumanoidStateType.Jumping)
+	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	hum:ChangeState(Enum.HumanoidStateType.Jumping)
 end)
 
 addcmd("infjump", {"infinitejump"}, function(args, speaker)
@@ -14560,8 +14561,12 @@ addcmd("infjump", {"infinitejump"}, function(args, speaker)
 	infJump = UserInputService.JumpRequest:Connect(function()
 		if not infJumpDebounce then
 			infJumpDebounce = true
-			speaker.Character:FindFirstChildWhichIsA("Humanoid"):ChangeState(Enum.HumanoidStateType.Jumping)
-			wait()
+			local char = speaker.Character
+			local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+			if hum then
+				hum:ChangeState(Enum.HumanoidStateType.Jumping)
+			end
+			task.wait()
 			infJumpDebounce = false
 		end
 	end)
@@ -14574,7 +14579,11 @@ end)
 addcmd("flyjump", {}, function(args, speaker)
 	execCmd("unflyjump")
 	flyjump = UserInputService.JumpRequest:Connect(function()
-		speaker.Character:FindFirstChildWhichIsA("Humanoid"):ChangeState(Enum.HumanoidStateType.Jumping)
+		local char = speaker.Character
+		local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+		if hum then
+			hum:ChangeState(Enum.HumanoidStateType.Jumping)
+		end
 	end)
 end)
 
@@ -14968,11 +14977,13 @@ addcmd("unsitwalk", {}, function(args, speaker)
 end)
 
 addcmd("nosit", {}, function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid"):SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	hum:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
 end)
 
 addcmd("unnosit", {}, function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid"):SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	hum:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
 end)
 
 function backflip(speaker, bfloop)
@@ -15746,7 +15757,8 @@ addcmd('blockhead', {}, function(args, speaker)
 end)
 
 addcmd('blockhats', {}, function(args, speaker)
-	for _, v in speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories() do
+	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	for _, v in hum:GetAccessories() do
 		for i, c in v:GetDescendants() do
 			if c:IsA("SpecialMesh") then
 				c:Destroy()
@@ -15774,7 +15786,8 @@ end)
 
 
 addcmd('drophats', {'drophat'}, function(args, speaker)
-	for _, v in speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories() do
+	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	for _, v in hum:GetAccessories() do
 		v.Parent = workspace
 	end
 end)
@@ -15792,7 +15805,8 @@ addcmd('deletehats', {'nohats', 'rhats'}, function(args, speaker)
 end)
 
 addcmd('deleteaccessories', {'noaccessories', 'noaccessory'}, function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid"):RemoveAccessories()
+	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	hum:RemoveAccessories()
 end)
 
 spinhats = nil
@@ -16171,7 +16185,7 @@ end)
 
 addcmd('animspeed', {}, function(args, speaker)
 	local Char = speaker.Character
-	local Hum = Char:FindFirstChildOfClass("AnimationController") or Char:FindFirstChildWhichIsA("Humanoid")
+	local Hum = Char:FindFirstChildWhichIsA("Humanoid") or Char:FindFirstChildOfClass("AnimationController")
 
 	for _, v in Hum:GetPlayingAnimationTracks() do
 		v:AdjustSpeed(tonumber(args[1] or 1))
@@ -16273,7 +16287,7 @@ end)
 
 addcmd('refreshanimations', {'refreshanimation', 'refreshanims', 'refreshanim'}, function(args, speaker)
 	local char = speaker.Character
-	local hum = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = char and speaker.Character:FindFirstChildWhichIsA("Humanoid")
 
 	local animate = char:FindFirstChild("Animate")
 
@@ -16883,7 +16897,8 @@ addcmd('equiptools', {}, function(args, speaker)
 end)
 
 addcmd('unequiptools', {}, function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid"):UnequipTools()
+	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	hum:UnequipTools()
 end)
 
 specificToolRemoval = {}
