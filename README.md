@@ -1,8 +1,10 @@
 # Infinite Yield X
-This is a fork of Infinite Yield. I created it as the PRs I made for IY weren't getting merged.
+This is a fork of Infinite Yield, created because the PRs I submitted to the original project weren't being merged.
+
+I'm not looking to turn this into another [Nameless Admin](https://github.com/ltseverydayyou/Nameless-Admin) or [IY Remake](https://github.com/tlredz/iy-remake). My aim is simply to maintain and improve Infinite Yield with the changes I wanted to see in the original.
 
 ```lua
--- getgenv().IY_NO_NSFW = true -- uncomment this if you don't want the bang/jerk commands being loaded 
+getgenv().IY_NO_NSFW = false -- set this to true if you don't want the bang/jerk commands being loaded 
 loadstring(game:HttpGet("https://raw.githubusercontent.com/S-PScripts/infiniteyield/refs/heads/master/source.lua"))()
 ```
 
