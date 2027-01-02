@@ -15764,9 +15764,9 @@ addcmd('creeper', {}, function(args, speaker)
 	if mesh then mesh:Destroy() end
 
 	local larm = char:FindFirstChild("LeftUpperArm") or char:FindFirstChild("Left Arm")
-	if larm then larm:destroy()
+	if larm then larm:Destroy() end
 	local rarm = char:FindFirstChild("RightUpperArm") or char:FindFirstChild("Right Arm")
-	if rarm then rarm:destroy()
+	if rarm then rarm:Destroy() end
 				
 	local hum = char:FindFirstChildWhichIsA("Humanoid")
 	if hum then hum:RemoveAccessories() end
