@@ -9071,18 +9071,19 @@ addcmd('setwaypoint',{'swp','setwp','spos','saveposition','savepos'},function(ar
 	updatesaves()
 end)
 
-addcmd('waypointpos',{'wpp','setwaypointposition','setpos','setwaypointpos'},function(args, speaker)
+addcmd('waypointpos', {'wpp', 'setwaypointposition', 'setpos', 'setwaypointpos'}, function(args, speaker)
 	local WPName = args[1]
-	if not (WPName and isNumber(args[2]) and isNumber(args[3]) and isNumber(args[4])) then
-		return notify("Unable to Create Waypoint", "Enter 4 arguments, formatted as [name] [x] [y] [z]")
+	local coordArgs = {table.unpack(args, 2)} 
+	local x, y, z = parseTriplet(coordArgs, speaker)
+
+	if not (WPName and x and y and z) then
+		return notify("Unable to Create Waypoint", "Enter arguments formatted as [name] [x] [y] [z]")
 	end
 
-	local x, y, z = tonumber(args[2]), tonumber(args[3]), tonumber(args[4])
 	local wpname_lc = WPName:lower()
-
 	find_duplicate_wps(wpname_lc)
 
-	notify('Modified Waypoints',"Created waypoint: "..WPName)
+	notify('Modified Waypoints', "Created waypoint: " .. WPName)
 	WayPoints[#WayPoints + 1] = {NAME = WPName, COORD = {x, y, z}, GAME = PlaceId}
 	if AllWaypoints ~= nil then
 		AllWaypoints[#AllWaypoints + 1] = {NAME = WPName, COORD = {x, y, z}, GAME = PlaceId}
@@ -9614,12 +9615,12 @@ function parseTriplet(enlist, speaker)
 	return lcX, lcY, lcZ, root
 end
 
-addcmd('tpposition', {'tppos'}, function(args, speaker)
+addcmd("tpposition", {"tppos"}, function(args, speaker)
 	local tpX, tpY, tpZ, root = parseTriplet(args, speaker)
 	root.CFrame = CFrame.new(tpX,tpY,tpZ)
 end)
 
-addcmd('tweentpposition', {'ttppos'}, function(args, speaker)
+addcmd("tweentpposition", {"ttppos"}, function(args, speaker)
 	local tpX, tpY, tpZ, root = parseTriplet(args, speaker)
 	TweenService:Create(root, TweenInfo.new(tweenSpeed, Enum.EasingStyle.Linear), {CFrame = CFrame.new(tpX,tpY,tpZ)}):Play()
 end)
@@ -9678,12 +9679,18 @@ addcmd('copyposition', {'copypos'}, function(args, speaker)
 	getposer(args[1], speaker, false)
 end)
 
-addcmd('walktopos',{'walktoposition'},function(args, speaker)
+addcmd('walktopos', {'walktoposition'}, function(args, speaker)
+	local x, y, z = parseTriplet(args, speaker)
+	if not (x and y and z) then return end
+
+	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	if not hum then return end
+
 	unsit(speaker, 0.1)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid").WalkToPoint = Vector3.new(args[1],args[2],args[3])
+	hum.WalkToPoint = Vector3.new(x, y, z)
 end)
 
-addcmd('spawnpoint',{'spawn'},function(args, speaker)
+addcmd('spawnpoint', {'spawn'}, function(args, speaker)
 	local root = getRoot(speaker.Character)
 	if not root then return "Wait until your Root loads" end
 	spawnpos = root.CFrame
@@ -9692,25 +9699,25 @@ addcmd('spawnpoint',{'spawn'},function(args, speaker)
 	notify('Spawn Point','Spawn point created at '..tostring(spawnpos))
 end)
 
-addcmd('nospawnpoint',{'nospawn','removespawnpoint'},function(args, speaker)
+addcmd('nospawnpoint', {'nospawn', 'removespawnpoint'}, function(args, speaker)
 	spawnpoint = false
 	notify('Spawn Point','Removed spawn point')
 end)
 
-addcmd('flashback',{'diedtp'},function(args, speaker)
+addcmd('flashback', {'diedtp'}, function(args, speaker)
 	if lastDeath ~= nil then
 		unsit(speaker, 0.1)
 		getRoot(speaker.Character).CFrame = lastDeath
 	end
 end)
 
-addcmd('autoflashback',{'autodiedtp'},function(args, speaker)
+addcmd('autoflashback', {'autodiedtp'}, function(args, speaker)
 	autoFlashBack = true
 	fbDelay = tonumber(args[1]) or 0.1
 	notify("Auto Flash Back", "Enabled")
 end)
 
-addcmd('unautoflashback',{'unautodiedtp'},function(args, speaker)
+addcmd('unautoflashback', {'unautodiedtp'}, function(args, speaker)
 	autoFlashBack = false
 	notify("Auto Flash Back", "Disabled")
 end)
@@ -10527,8 +10534,9 @@ addcmd("freecam", {"fcam", "fc"}, function(args, speaker)
 end)
 
 addcmd("freecampos", {"fcpos", "fcp", "freecamposition", "fcposition"}, function(args, speaker)
-	local fcx, fcy, fcz = tonumber(args[1]), tonumber(args[2]), tonumber(args[3])
+	local fcx, fcy, fcz = parseTriplet(args, speaker)
 	if not (fcx and fcy and fcz) then return end
+
 	local freecamPos = CFrame.new(fcx, fcy, fcz)
 	if not IsOnMobile then
 		StartFreecam(freecamPos)
@@ -16967,9 +16975,14 @@ addcmd('reach', {}, function(args, speaker)
 end)
 
 addcmd('boxreach', {}, function(args, speaker)
-	local sizeX = tonumber(args[1]) or 60
-	local sizeY = tonumber(args[2]) or sizeX
-	local sizeZ = tonumber(args[3]) or sizeX
+	local digits = {}
+	for token in table.concat(args, " "):gmatch("[^,%s]+") do
+		table.insert(digits, tonumber(token))
+	end
+
+	local sizeX = digits[1] or 60
+	local sizeY = digits[2] or sizeX
+	local sizeZ = digits[3] or sizeX
 	updreach(speaker, sizeX, sizeY, sizeZ)
 end)
 
@@ -16990,11 +17003,10 @@ addcmd('unreach', {'noreach', 'unboxreach'}, function(args, speaker)
 end)
 
 addcmd('grippos', {}, function(args, speaker)
-	local backpack = speaker:FindFirstChildOfClass("Backpack")
-	local grx = tonumber(args[1])
-	local gry = tonumber(args[2])
-	local grz = tonumber(args[3])
+	local grx, gry, grz = parseTriplet(args, speaker)
 	if not (grx and gry and grz) then return end
+
+	local backpack = speaker:FindFirstChildOfClass("Backpack")
 	for _, v in speaker.Character:GetDescendants() do
 		if v:IsA("Tool") then
 			v.Parent = backpack
