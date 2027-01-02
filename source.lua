@@ -10785,7 +10785,7 @@ addcmd('fixcam',{'restorecam'},function(args, speaker)
 	speaker.CameraMinZoomDistance = 0.5
 	speaker.CameraMaxZoomDistance = 400
 	speaker.CameraMode = "Classic"
-	speaker.Character.Head.Anchored = false
+	getHead(speaker.Character).Anchored = false
 end)
 
 addcmd("enableshiftlock", {"enablesl", "shiftlock"}, function(args, speaker)
@@ -10811,7 +10811,7 @@ addcmd('lookat', {}, function(args, speaker)
 	for _, v in players do
 		local target = Players[v].Character
 		if target and getHead(target) then
-			workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, target.Head.Position)
+			workspace.CurrentCamera.CFrame = CFrame.lookAt(workspace.CurrentCamera.CFrame.Position, getHead(target).Position)
 			task.wait(0.1)
 		end
 	end
@@ -15742,7 +15742,7 @@ addcmd('noface',{'removeface'},function(args, speaker)
 end)
 
 addcmd('blockhead', {}, function(args, speaker)
-	speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
+	getHead(speaker.Character):FindFirstChildOfClass("SpecialMesh"):Destroy()
 end)
 
 addcmd('blockhats', {}, function(args, speaker)
@@ -15756,18 +15756,22 @@ addcmd('blockhats', {}, function(args, speaker)
 end)
 
 addcmd('creeper', {}, function(args, speaker)
-	if r15(speaker) then
-		speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
-		speaker.Character.LeftUpperArm:Destroy()
-		speaker.Character.RightUpperArm:Destroy()
-		speaker.Character:FindFirstChildWhichIsA("Humanoid"):RemoveAccessories()
-	else
-		speaker.Character.Head:FindFirstChildOfClass("SpecialMesh"):Destroy()
-		speaker.Character["Left Arm"]:Destroy()
-		speaker.Character["Right Arm"]:Destroy()
-		speaker.Character:FindFirstChildWhichIsA("Humanoid"):RemoveAccessories()
-	end
+	local char = speaker.Character
+	if not char then return end
+
+	local head = getHead(speaker.Character)
+	local mesh = head and head:FindFirstChildOfClass("SpecialMesh")
+	if mesh then mesh:Destroy() end
+
+	local larm = char:FindFirstChild("LeftUpperArm") or char:FindFirstChild("Left Arm")
+	if larm then larm:destroy()
+	local rarm = char:FindFirstChild("RightUpperArm") or char:FindFirstChild("Right Arm")
+	if rarm then rarm:destroy()
+				
+	local hum = char:FindFirstChildWhichIsA("Humanoid")
+	if hum then hum:RemoveAccessories() end
 end)
+
 
 addcmd('drophats', {'drophat'}, function(args, speaker)
 	for _, v in speaker.Character:FindFirstChildWhichIsA("Humanoid"):GetAccessories() do
