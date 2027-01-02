@@ -6242,6 +6242,91 @@ refreshbinds()
 
 toggleOn = {}
 
+waypointDragging = false
+function bindWaypointDrag(row, list, index)
+	row.Text.Active = true
+
+	row.Text.InputBegan:Connect(function(input)
+		local inputType = input.UserInputType
+		if inputType ~= Enum.UserInputType.MouseButton1 and inputType ~= Enum.UserInputType.Touch then return end
+		if input.Position.X >= row.Text.TP.AbsolutePosition.X or waypointDragging then return end
+
+		waypointDragging = true
+
+		local startY = input.Position.Y
+		local dragY = startY
+		local startPosition = row.Position
+		local grabOffset = input.Position.Y - row.AbsolutePosition.Y
+
+		local moveConnection
+		local endConnection
+
+		moveConnection = UserInputService.InputChanged:Connect(function(changed)
+			if (inputType == Enum.UserInputType.Touch and changed == input)
+				or (inputType == Enum.UserInputType.MouseButton1 and changed.UserInputType == Enum.UserInputType.MouseMovement) then
+
+				dragY = changed.Position.Y
+
+				local y = dragY - Holder_4.AbsolutePosition.Y + Holder_4.CanvasPosition.Y - grabOffset
+				row.Position = UDim2.new(0, 0, 0, y)
+			end
+		end)
+
+		endConnection = UserInputService.InputEnded:Connect(function(ended)
+			if inputType == Enum.UserInputType.Touch then
+				if ended ~= input then return end
+			elseif ended.UserInputType ~= Enum.UserInputType.MouseButton1 then
+				return
+			end
+
+			moveConnection:Disconnect()
+			endConnection:Disconnect()
+			waypointDragging = false
+
+			if math.abs(dragY - startY) < 4 then
+				row.Position = startPosition
+				return
+			end
+
+			local offset = list == pWayPoints and #WayPoints or 0
+			local y = dragY - Holder_4.AbsolutePosition.Y + Holder_4.CanvasPosition.Y
+			local newIndex = math.clamp(math.floor((y - 5) / 25) + 1 - offset, 1, #list)
+
+			if newIndex ~= index then
+				local waypoint = table.remove(list, index)
+				table.insert(list, newIndex, waypoint)
+
+				if list == WayPoints then
+					local currentIndex = 1
+
+					-- Keep the saved waypoint order in sync.
+					for i = 1, #AllWaypoints do
+						local saved = AllWaypoints[i]
+
+						if not saved.GAME or saved.GAME == PlaceId then
+							local wp = WayPoints[currentIndex]
+
+							if wp then
+								AllWaypoints[i] = {
+									NAME = wp.NAME;
+									COORD = {wp.COORD[1], wp.COORD[2], wp.COORD[3]};
+									GAME = wp.GAME;
+								}
+
+								currentIndex += 1
+							end
+						end
+					end
+
+					updatesaves()
+				end
+			end
+
+			refreshwaypoints()
+		end)
+	end)
+end
+
 function unkeybind(cmd,key)
 	for i = #binds,1,-1 do
 		if binds[i].COMMAND == cmd and binds[i].KEY == key then
@@ -6293,6 +6378,7 @@ function refreshwaypoints()
 				execCmd("loadpos "..WayPoints[i].NAME)
 			end)
 			num = num+1
+			bindWaypointDrag(newpoint, WayPoints, i)
 		end
 		for i = 1, #pWayPoints do
 			local Position = ((num * YSize) - YSize)
@@ -6316,6 +6402,7 @@ function refreshwaypoints()
 				execCmd("loadpos "..pWayPoints[i].NAME)
 			end)
 			num = num+1
+			bindWaypointDrag(newpoint, pWayPoints, i)
 		end
 	end
 end
