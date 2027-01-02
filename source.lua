@@ -11537,7 +11537,7 @@ addcmd("btools", {}, function(args, speaker)
 		local Tool = Instance.new("HopperBin")
 		Tool.BinType = i
 		Tool.Name = randomString()
-		Tool.Parent = speaker:FindFirstChildWhichIsA("Backpack")
+		Tool.Parent = speaker:FindFirstChildOfClass("Backpack")
 	end
 end)
 
@@ -16656,7 +16656,8 @@ addcmd('tools', {'gears'}, function(args, speaker)
 end)
 
 addcmd('notools', {'rtools','clrtools','removetools','deletetools','dtools'}, function(args, speaker)
-	for _, v in speaker:FindFirstChildOfClass("Backpack"):GetDescendants() do
+	local backpack = speaker:FindFirstChildOfClass("Backpack")
+	for _, v in backpack:GetDescendants() do
 		if v:IsA('Tool') or v:IsA('HopperBin') then
 			v:Destroy()
 		end
@@ -16881,7 +16882,8 @@ addcmd('droppabletools', {}, function(args, speaker)
 			obj.CanBeDropped = true
 		end
 	end
-	for _, obj in speaker:FindFirstChildOfClass("Backpack"):GetChildren() do
+	local backpack = speaker:FindFirstChildOfClass("Backpack")
+	for _, obj in backpack:GetChildren() do
 		if obj:IsA("Tool") then
 			obj.CanBeDropped = true
 		end
@@ -16889,7 +16891,8 @@ addcmd('droppabletools', {}, function(args, speaker)
 end)
 
 addcmd('equiptools', {}, function(args, speaker)
-	for _, v in speaker:FindFirstChildOfClass("Backpack"):GetChildren() do
+	local backpack = speaker:FindFirstChildOfClass("Backpack")
+	for _, v in backpack:GetChildren() do
 		if v:IsA("Tool") or v:IsA("HopperBin") then
 			v.Parent = speaker.Character
 		end
@@ -17331,7 +17334,7 @@ pcall(function()
 			execCmd("unjerk")
 			task.wait()
 			local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
-			local backpack = speaker:FindFirstChildWhichIsA("Backpack")
+			local backpack = speaker:FindFirstChildOfClass("Backpack")
 			if not humanoid or not backpack then return end
 
 			local tool = Instance.new("Tool")
@@ -17379,7 +17382,7 @@ pcall(function()
 
 		addcmd("unjerk", {}, function(args, speaker)
 			local character = speaker.Character
-			local backpack = speaker:FindFirstChildWhichIsA("Backpack")
+			local backpack = speaker:FindFirstChildOfClass("Backpack")
 
 			if backpack or character then
 				local bpTool = backpack and backpack:FindFirstChild("Jerk Off")
