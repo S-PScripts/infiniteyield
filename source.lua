@@ -2087,7 +2087,7 @@ function vtype(object, type_name)
 end
 
 function getRoot(char)
-	local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	return hum and hum.RootPart
 end
 
@@ -2103,11 +2103,11 @@ end
 
 -- unused
 function getHum(char)
-	return char and char:FindFirstChildWhichIsA("Humanoid")
+	return char and char:FindFirstChildOfClass("Humanoid")
 end
 
 function unsit(speaker, delay)
-	local hum = speaker and speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker and speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	if hum and hum.SeatPart then
 		hum.Sit = false
 		if delay and delay > 0 then
@@ -2123,7 +2123,7 @@ function tools(plr)
 end
 
 function r15(plr)
-	if plr.Character:FindFirstChildWhichIsA("Humanoid").RigType == Enum.HumanoidRigType.R15 then
+	if plr.Character:FindFirstChildOfClass("Humanoid").RigType == Enum.HumanoidRigType.R15 then
 		return true
 	end
 end
@@ -5251,7 +5251,7 @@ end
 
 function respawn(plr)
     local char = plr.Character
-    local hum = char:FindFirstChildWhichIsA("Humanoid")
+    local hum = char:FindFirstChildOfClass("Humanoid")
 	local archive = workspace.FallenPartsDestroyHeight
 	local camType = workspace.CurrentCamera.CameraType
 	workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable
@@ -5275,10 +5275,10 @@ function refresh(plr)
 	respawn(plr)
 	task.spawn(function()
 		local char = plr.CharacterAdded:Wait()
-		local humanoid = char:FindFirstChildWhichIsA("Humanoid")
+		local humanoid = char:FindFirstChildOfClass("Humanoid")
 		while not humanoid do
 			wait()
-			humanoid = char:FindFirstChildWhichIsA("Humanoid")
+			humanoid = char:FindFirstChildOfClass("Humanoid")
 		end
 		humanoid.RootPart.CFrame, workspace.CurrentCamera.CFrame = pos, task.wait() and pos1
 		refreshCmd = false
@@ -5289,8 +5289,8 @@ local lastDeath
 
 function onDied()
 	task.spawn(function()
-		if pcall(function() Players.LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid") end) and Players.LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid") then
-			Players.LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid").Died:Connect(function()
+		if pcall(function() Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid") end) and Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
+			Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid").Died:Connect(function()
 				if getRoot(Players.LocalPlayer.Character) then
 					lastDeath = getRoot(Players.LocalPlayer.Character).CFrame
 				end
@@ -5610,7 +5610,7 @@ local GetClosestPlayerFromCursor = function()
 	local found = nil
 	local ClosestDistance = math.huge
 	for i, v in Players:GetPlayers() do
-		if v ~= Players.LocalPlayer and v.Character and v.Character:FindFirstChildWhichIsA("Humanoid") then
+		if v ~= Players.LocalPlayer and v.Character and v.Character:FindFirstChildOfClass("Humanoid") then
 			for k, x in pairs(v.Character:GetChildren()) do
 				if string.find(x.Name, "Torso") then
 					local Distance = (WorldToScreen(x) - MousePositionToVector2()).Magnitude
@@ -5788,7 +5788,7 @@ SpecialPlayerCases = {
 	["alive"] = function(speaker,args)
 		local returns = {}
 		for _,plr in Players:GetPlayers() do
-			if plr.Character and plr.Character:FindFirstChildWhichIsA("Humanoid") and plr.Character:FindFirstChildWhichIsA("Humanoid").Health > 0 then
+			if plr.Character and plr.Character:FindFirstChildOfClass("Humanoid") and plr.Character:FindFirstChildOfClass("Humanoid").Health > 0 then
 				table.insert(returns,plr)
 			end
 		end
@@ -5797,7 +5797,7 @@ SpecialPlayerCases = {
 	["dead"] = function(speaker,args)
 		local returns = {}
 		for _,plr in Players:GetPlayers() do
-			if (not plr.Character or not plr.Character:FindFirstChildWhichIsA("Humanoid")) or plr.Character:FindFirstChildWhichIsA("Humanoid").Health <= 0 then
+			if (not plr.Character or not plr.Character:FindFirstChildOfClass("Humanoid")) or plr.Character:FindFirstChildOfClass("Humanoid").Health <= 0 then
 				table.insert(returns,plr)
 			end
 		end
@@ -5825,9 +5825,9 @@ SpecialPlayerCases = {
 	["npcs"] = function(speaker,args)
 		local returns = {}
 		for _, v in workspace:GetDescendants() do
-			if v:IsA("Model") and getRoot(v) and v:FindFirstChildWhichIsA("Humanoid") and Players:GetPlayerFromCharacter(v) == nil then
+			if v:IsA("Model") and getRoot(v) and v:FindFirstChildOfClass("Humanoid") and Players:GetPlayerFromCharacter(v) == nil then
 				local clone = Instance.new("Player")
-				clone.Name = v.Name .. " - " .. v:FindFirstChildWhichIsA("Humanoid").DisplayName
+				clone.Name = v.Name .. " - " .. v:FindFirstChildOfClass("Humanoid").DisplayName
 				clone.Character = v
 				table.insert(returns, clone)
 			end
@@ -6071,7 +6071,7 @@ function ESP(plr, logic, esp_type, isLocate, useHighLights)
 			end
 		end
 		task.wait()
-		if plr.Character and getRoot(plr.Character) and plr.Character:FindFirstChildWhichIsA("Humanoid") and plr.Name ~= Players.LocalPlayer.Name and not COREGUI:FindFirstChild(plr.Name .. suffix) then
+		if plr.Character and getRoot(plr.Character) and plr.Character:FindFirstChildOfClass("Humanoid") and plr.Name ~= Players.LocalPlayer.Name and not COREGUI:FindFirstChild(plr.Name .. suffix) then
 			local ESPholder = Instance.new("Folder")
 			ESPholder.Name = plr.Name .. suffix
 			ESPholder.Parent = COREGUI
@@ -6141,9 +6141,9 @@ function ESP(plr, logic, esp_type, isLocate, useHighLights)
 
 					espLoopFunc = RunService.RenderStepped:Connect(function()
 						if COREGUI:FindFirstChild(plr.Name .. suffix) then
-							if plr.Character and getRoot(plr.Character) and plr.Character:FindFirstChildWhichIsA("Humanoid") and Players.LocalPlayer.Character and getRoot(Players.LocalPlayer.Character) and Players.LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid") then
+							if plr.Character and getRoot(plr.Character) and plr.Character:FindFirstChildOfClass("Humanoid") and Players.LocalPlayer.Character and getRoot(Players.LocalPlayer.Character) and Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
 								local pos = math.floor((getRoot(Players.LocalPlayer.Character).Position - getRoot(plr.Character).Position).magnitude)
-								TextLabel.Text = 'Name: ' .. plr.Name .. ' | Health: ' .. round(plr.Character:FindFirstChildWhichIsA("Humanoid").Health, 1) .. ' | Studs: ' .. pos
+								TextLabel.Text = 'Name: ' .. plr.Name .. ' | Health: ' .. round(plr.Character:FindFirstChildOfClass("Humanoid").Health, 1) .. ' | Studs: ' .. pos
 							end
 						else
 							if teamChange then teamChange:Disconnect() end
@@ -6187,7 +6187,7 @@ function ESP(plr, logic, esp_type, isLocate, useHighLights)
 			if COREGUI:FindFirstChild(plr.Name .. suffix) then return end
 			repeat 
 				task.wait(0.2)
-			until (plr.Character and getRoot(plr.Character) and plr.Character:FindFirstChildWhichIsA("Humanoid")) or not plr.Parent or (not isLocate and not ESPMode)
+			until (plr.Character and getRoot(plr.Character) and plr.Character:FindFirstChildOfClass("Humanoid")) or not plr.Parent or (not isLocate and not ESPMode)
 			if not plr.Parent or (not isLocate and not ESPMode) then return end
 			if getPlayerCount() > highLightLimit or not useHighLights then
 				ESP(plr, logic, esp_type, isLocate, false)
@@ -6576,7 +6576,7 @@ end)
 local function clicktpFunc()
 	pcall(function()
 		local character = Players.LocalPlayer.Character
-		local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
 		unsit(Players.LocalPlayer, 0.1)
 
 		local hipHeight = humanoid and humanoid.HipHeight > 0 and (humanoid.HipHeight + 1)
@@ -8404,10 +8404,10 @@ end
 function sFLY(vfly, flymode)
 	local plr = Players.LocalPlayer
 	local char = plr.Character or plr.CharacterAdded:Wait()
-	local humanoid = char:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = char:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
-		repeat task.wait() until char:FindFirstChildWhichIsA("Humanoid")
-		humanoid = char:FindFirstChildWhichIsA("Humanoid")
+		repeat task.wait() until char:FindFirstChildOfClass("Humanoid")
+		humanoid = char:FindFirstChildOfClass("Humanoid")
 	end
 
 	if flyKeyDown or flyKeyUp then
@@ -8525,7 +8525,7 @@ function NOFLY()
 		flyKeyDown:Disconnect()
 		flyKeyUp:Disconnect()
 	end
-	local hum = Players.LocalPlayer.Character and Players.LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = Players.LocalPlayer.Character and Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
 	if hum then
 		hum.PlatformStand = false
 		hum:ChangeState(Enum.HumanoidStateType.Landed)
@@ -8543,7 +8543,7 @@ function unmobilefly(speaker)
 		local root = getRoot(speaker.Character)
 		root:FindFirstChild(velocityHandlerName):Destroy()
 		root:FindFirstChild(gyroHandlerName):Destroy()
-		local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+		local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 		hum.PlatformStand = false
 		hum:ChangeState(Enum.HumanoidStateType.Landed)
 		mobileflyhand:Disconnect()
@@ -8577,8 +8577,8 @@ function mobilefly(speaker, vfly, flymode)
 	mobileflyhand = RunService.RenderStepped:Connect(function(dt)
 		root = getRoot(speaker.Character)
 		camera = workspace.CurrentCamera
-		if speaker.Character:FindFirstChildWhichIsA("Humanoid") and root and root:FindFirstChild(velocityHandlerName) and root:FindFirstChild(gyroHandlerName) then
-			local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+		if speaker.Character:FindFirstChildOfClass("Humanoid") and root and root:FindFirstChild(velocityHandlerName) and root:FindFirstChild(gyroHandlerName) then
+			local humanoid = speaker.Character:FindFirstChildOfClass("Humanoid")
 			local VelocityHandler = root:FindFirstChild(velocityHandlerName)
 			local GyroHandler = root:FindFirstChild(gyroHandlerName)
 
@@ -8738,7 +8738,7 @@ addcmd('cframefly', {'cfly'}, function(args, speaker)
 		CFspeed = tonumber(args[1])
 	end
 
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	local Head = getHead(speaker.Character)
 	hum.PlatformStand = true
 	Head.Anchored = true
@@ -8773,7 +8773,7 @@ addcmd('uncframefly',{'uncfly'},function(args, speaker)
 		cfded = nil
 	end
 	
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	local Head = getHead(speaker.Character)
 	hum.PlatformStand = false
 	Head.Anchored = false
@@ -8788,7 +8788,7 @@ end)
 vnoclipParts = {}
 addcmd('vehiclenoclip',{'vnoclip'},function(args, speaker)
 	local character = speaker.Character
-	local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
 	local seat = humanoid.SeatPart
@@ -8868,7 +8868,7 @@ addcmd('float', {'platform'},function(args, speaker)
 				end
 			end)
 
-			floatDied = pchar:FindFirstChildWhichIsA("Humanoid").Died:Connect(function()
+			floatDied = pchar:FindFirstChildOfClass("Humanoid").Died:Connect(function()
 				execCmd("unfloat")
 			end)
 
@@ -8916,7 +8916,7 @@ swimming = false
 swimbeat = nil
 addcmd('swim', {}, function(args, speaker)
 	local swimc = speaker.Character
-	local swimhum = swimc and swimc:FindFirstChildWhichIsA("Humanoid")
+	local swimhum = swimc and swimc:FindFirstChildOfClass("Humanoid")
 	if not swimhum then return end
 
 	if ffloop then
@@ -8958,7 +8958,7 @@ end)
 
 addcmd('unswim', {'noswim'}, function(args, speaker)
 	local swimc = speaker.Character
-	local swimhum = swimc and swimc:FindFirstChildWhichIsA("Humanoid")
+	local swimhum = swimc and swimc:FindFirstChildOfClass("Humanoid")
 	setGravity(oldGrav)
 	swimming = false
 	if gravReset then
@@ -9172,7 +9172,7 @@ function waypointmover(WPName: string, mode: string, speaker: Player)
 	if not wpchr then return false end
 	local wproot = getRoot(wpchr)
 	if not wproot then return false end
-	local wphuman = wpchr:FindFirstChildWhichIsA("Humanoid")
+	local wphuman = wpchr:FindFirstChildOfClass("Humanoid")
 	if not wphuman and (mode == "walkto" or mode == "pathfind") then return false end
 
 	stopwpping(wphuman, wproot)
@@ -9349,7 +9349,7 @@ end)
 
 addcmd("goto", {"to"}, function(args, speaker)
 	local character = speaker.Character
-	local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
 	unsit(speaker, 0.1)
@@ -9377,7 +9377,7 @@ plrtweening = nil
 addcmd("tweengoto", {"tgoto", "tto", "tweento"}, function(args, speaker)
 	if not getRoot(speaker.Character) then return end
     local character = speaker.Character
-    local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
     local plr = Players:FindFirstChild(getPlayer(args[1], speaker)[1])
@@ -9415,7 +9415,7 @@ end)
 
 addcmd("vehiclegoto", {"vgoto", "vtp", "vehicletp"}, function(args, speaker)
     local character = speaker.Character
-    local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
     if not humanoid then return end
 
     local seat = humanoid.SeatPart
@@ -9540,7 +9540,7 @@ addcmd('bring', {'clientbring', 'cbring'}, function(args, speaker)
 		local plr = Players:FindFirstChild(name)
 		local char = plr and plr.Character
 		if plr and plr ~= speaker and char then
-			local hum = char:FindFirstChildWhichIsA("Humanoid")
+			local hum = char:FindFirstChildOfClass("Humanoid")
 			if hum then
 				hum.Sit = false
 			end
@@ -9683,7 +9683,7 @@ addcmd('walktopos', {'walktoposition'}, function(args, speaker)
 	local x, y, z = parseTriplet(args, speaker)
 	if not (x and y and z) then return end
 
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	if not hum then return end
 
 	unsit(speaker, 0.1)
@@ -9728,12 +9728,12 @@ addcmd('walltp', {}, function(args, speaker)
 	if not torso then return end
 	local function touchedFunc(hit)
 		local Root = getRoot(speaker.Character)
-		if hit:IsA("BasePart") and hit.Position.Y > Root.Position.Y - speaker.Character:FindFirstChildWhichIsA("Humanoid").HipHeight then
+		if hit:IsA("BasePart") and hit.Position.Y > Root.Position.Y - speaker.Character:FindFirstChildOfClass("Humanoid").HipHeight then
 			local hitP = getRoot(hit.Parent)
 			if hitP ~= nil then
-				Root.CFrame = hit.CFrame * CFrame.new(Root.CFrame.LookVector.X,hitP.Size.Z/2 + speaker.Character:FindFirstChildWhichIsA("Humanoid").HipHeight,Root.CFrame.LookVector.Z)
+				Root.CFrame = hit.CFrame * CFrame.new(Root.CFrame.LookVector.X,hitP.Size.Z/2 + speaker.Character:FindFirstChildOfClass("Humanoid").HipHeight,Root.CFrame.LookVector.Z)
 			elseif hitP == nil then
-				Root.CFrame = hit.CFrame * CFrame.new(Root.CFrame.LookVector.X,hit.Size.Y/2 + speaker.Character:FindFirstChildWhichIsA("Humanoid").HipHeight,Root.CFrame.LookVector.Z)
+				Root.CFrame = hit.CFrame * CFrame.new(Root.CFrame.LookVector.X,hit.Size.Y/2 + speaker.Character:FindFirstChildOfClass("Humanoid").HipHeight,Root.CFrame.LookVector.Z)
 			end
 		end
 	end
@@ -9773,7 +9773,7 @@ addcmd("tweentptool", {"tweenteleporttool", "ttptool", "twtptool"}, function(arg
     TpTool.Activated:Connect(function()
         local character = speaker and speaker.Character
         local root = getRoot(character)
-        local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
         local pos = IYMouse.Hit
 
         if not root or not pos then return end
@@ -9811,7 +9811,7 @@ addcmd("wttool", {"walktotool"}, function(args, speaker)
         local root = getRoot(speaker.Character)
         local pos = IYMouse.Hit
         if not root or not pos then return end
-        local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+        local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 		    unsit(speaker, 0.1)
         hum.WalkToPoint = Vector3.new(pos.X, pos.Y + 3, pos.Z)
     end)
@@ -9950,7 +9950,7 @@ addcmd('walkto', {'follow'}, function(args, speaker)
 	local wpchr = speaker.Character
 	if not wpchr then return end
 	local wproot = getRoot(wpchr)
-	local wphuman = wpchr:FindFirstChildWhichIsA("Humanoid")
+	local wphuman = wpchr:FindFirstChildOfClass("Humanoid")
 	if not wproot or not wphuman then return end
 
 	walkto = false
@@ -9982,7 +9982,7 @@ addcmd('pathfindwalkto', {'pathfindfollow'}, function(args, speaker)
 	local wpchr = speaker.Character
 	if not wpchr then return end
 	local wproot = getRoot(wpchr)
-	local wphuman = wpchr:FindFirstChildWhichIsA("Humanoid")
+	local wphuman = wpchr:FindFirstChildOfClass("Humanoid")
 	if not wproot or not wphuman then return end
 
 	walkto = false
@@ -10173,7 +10173,7 @@ addcmd('unview', {'unspectate', 'unviewwaypoint', 'unviewwp'}, function(args, sp
 
 	local char = speaker.Character
 	if char then
-		cam.CameraSubject = char:FindFirstChildWhichIsA("Humanoid") or char
+		cam.CameraSubject = char:FindFirstChildOfClass("Humanoid") or char
 	end
 
 	if wasViewing and args[1] ~= "nonotify" then
@@ -10462,7 +10462,7 @@ fc2camera = nil
 function MFreeCam(speaker, pos)
 	local char = speaker.Character
 	if not char or not getRoot(char) then return end
-	local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
 	fcRunning = true
@@ -10508,7 +10508,7 @@ function MFreeCamKill(speaker)
 		FCDied = nil
 	end
 	local char = speaker.Character
-	local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	local root = char and getRoot(speaker.Character)
 	if root then root.Anchored = false end
 	if hum then
@@ -10780,7 +10780,7 @@ addcmd('fixcam',{'restorecam'},function(args, speaker)
 	execCmd('unview')
 	workspace.CurrentCamera:Destroy()
 	repeat task.wait() until speaker.Character ~= nil
-	workspace.CurrentCamera.CameraSubject = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	workspace.CurrentCamera.CameraSubject = speaker.Character:FindFirstChildOfClass("Humanoid")
 	workspace.CurrentCamera.CameraType = "Custom"
 	speaker.CameraMinZoomDistance = 0.5
 	speaker.CameraMaxZoomDistance = 400
@@ -11038,7 +11038,7 @@ end)
 xrayEnabled = false
 function xray()
 	for _, v in workspace:GetDescendants() do
-		if v:IsA("BasePart") and not v.Parent:FindFirstChildWhichIsA("Humanoid") and not v.Parent.Parent:FindFirstChildWhichIsA("Humanoid") then
+		if v:IsA("BasePart") and not v.Parent:FindFirstChildOfClass("Humanoid") and not v.Parent.Parent:FindFirstChildOfClass("Humanoid") then
 			v.LocalTransparencyModifier = xrayEnabled and 0.5 or 0
 		end
 	end
@@ -11086,13 +11086,13 @@ propConns = {}
 partEspTrigger = nil
 
 function isNpcModel(model)
-	return model and model:FindFirstChildWhichIsA("Humanoid") and not Players:GetPlayerFromCharacter(model)
+	return model and model:FindFirstChildOfClass("Humanoid") and not Players:GetPlayerFromCharacter(model)
 end
 
 function isCharacterPart(part)
 	local current = part.Parent
 	while current and current ~= workspace do
-		if current:IsA("Model") and (current:FindFirstChildWhichIsA("Humanoid") or Players:GetPlayerFromCharacter(current)) then
+		if current:IsA("Model") and (current:FindFirstChildOfClass("Humanoid") or Players:GetPlayerFromCharacter(current)) then
 			return true
 		end
 		current = current.Parent
@@ -11533,11 +11533,12 @@ end)
 -- Workspace
 
 addcmd("btools", {}, function(args, speaker)
+	local backpack = speaker:FindFirstChildOfClass("Backpack")
 	for i = 1, 4 do
 		local Tool = Instance.new("HopperBin")
 		Tool.BinType = i
 		Tool.Name = randomString()
-		Tool.Parent = speaker:FindFirstChildOfClass("Backpack")
+		Tool.Parent = backpack
 	end
 end)
 
@@ -12273,7 +12274,7 @@ function isValidUA(part, speaker)
 		end
 	end
 	local parent = part.Parent
-	if parent and (parent:FindFirstChildWhichIsA("Humanoid") or parent:FindFirstChild("Head") or part.Name == "Handle") then
+	if parent and (parent:FindFirstChildOfClass("Humanoid") or parent:FindFirstChild("Head") or part.Name == "Handle") then
 		return false
 	end
 	return true
@@ -13081,7 +13082,7 @@ addcmd('plrhealth', {'phealth', 'health'}, function(args, speaker)
 	local players = getPlayer(args[1], speaker)
 	for _, v in players do
 		local plr = Players:FindFirstChild(v)
-		local human = plr and plr.Character and plr.Character:FindFirstChildWhichIsA("Humanoid")
+		local human = plr and plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
 		notify(plr.Name .. "'s Health", math.floor(human.Health) .. " / " .. math.floor(human.MaxHealth))
 	end
 end)
@@ -13338,7 +13339,7 @@ function startHover(getTextCallback, boxWidth, boxHeight)
 		local target = IYMouse.Target
 
 		if target then
-			local humanoid = target.Parent:FindFirstChildWhichIsA("Humanoid") or (target.Parent.Parent and target.Parent.Parent:FindFirstChildWhichIsA("Humanoid"))
+			local humanoid = target.Parent:FindFirstChildOfClass("Humanoid") or (target.Parent.Parent and target.Parent.Parent:FindFirstChildOfClass("Humanoid"))
 			if humanoid then
 				t = humanoid.Parent
 			end
@@ -13432,12 +13433,12 @@ addcmd('carpet', {}, function(args, speaker)
 		task.wait()
 		local carper = getPlayer(args[1], speaker)[1]
 		local carpersfr = carper and Players:FindFirstChild(carper)
-		local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+		local humanoid = speaker.Character:FindFirstChildOfClass("Humanoid")
 		carpetAnim = Instance.new("Animation")
 		carpetAnim.AnimationId = "rbxassetid://282574440"
 		carpet = humanoid:LoadAnimation(carpetAnim)
 		carpet:Play(.1, 1, 1)
-		carpetDied = speaker.Character:FindFirstChildWhichIsA("Humanoid").Died:Connect(function()
+		carpetDied = speaker.Character:FindFirstChildOfClass("Humanoid").Died:Connect(function()
 			execCmd("uncarpet")
 		end)
 		carpetLoop = RunService.Heartbeat:Connect(function()
@@ -13475,12 +13476,12 @@ addcmd('headsit', {}, function(args, speaker)
 	execCmd("unheadsit")
 
 	local char = speaker.Character
-	local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	hum.Sit = true
 
 	headSit = RunService.Heartbeat:Connect(function()
 		local sChar = speaker.Character
-		local sHum = sChar and sChar:FindFirstChildWhichIsA("Humanoid")
+		local sHum = sChar and sChar:FindFirstChildOfClass("Humanoid")
 		local tChar = target.Character
 		if target.Parent and tChar and getRoot(tChar) and sChar and getRoot(sChar) and sHum and sHum.Sit then
 			getRoot(sChar).CFrame = getRoot(tChar).CFrame * CFrame.new(0, 1.6, 0.4)
@@ -13492,13 +13493,13 @@ end)
 
 addcmd('unheadsit', {'noheadsit'}, function(args, speaker)
 	if headSit then headSit:Disconnect() headSit = nil end
-	local hum = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	hum.Sit = false
 end)
 
 function orbit(speaker, targ, speed, distance, uporbit)
 	local root = getRoot(speaker.Character)
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	if not (root and humanoid) then return false end
 
 	if humanoid.Sit then
@@ -13511,7 +13512,7 @@ function orbit(speaker, targ, speed, distance, uporbit)
 	local targetRoot, targetHumanoid
 	if isPlayer then
 		targetRoot = targ.Character and getRoot(targ.Character)
-		targetHumanoid = targ.Character and targ.Character:FindFirstChildWhichIsA("Humanoid")
+		targetHumanoid = targ.Character and targ.Character:FindFirstChildOfClass("Humanoid")
 		if not targetRoot or not targetHumanoid then return false end
 	end
 	orbit1 = RunService.Stepped:Connect(function(_, dt)
@@ -13671,7 +13672,7 @@ addcmd("handlekill", {"hkill"}, function(args, speaker)
 		for _, plr in totlplrs do
 			local isrealplr = plr and Players:FindFirstChild(plr)
 			if isrealplr and isrealplr ~= speaker and isrealplr.Character then
-				local hum = isrealplr.Character:FindFirstChildWhichIsA("Humanoid")
+				local hum = isrealplr.Character:FindFirstChildOfClass("Humanoid")
 				local root = hum and getRoot(isrealplr.Character)
 
 				if root and hum.Health > 0 and hum:GetState() ~= Enum.HumanoidStateType.Dead and speaker:DistanceFromCharacter(root.Position) <= range then
@@ -13710,7 +13711,7 @@ addcmd('fling', {}, function(args, speaker)
 		end
 	end
 	flinging = true
-	flingDied = speaker.Character:FindFirstChildWhichIsA("Humanoid").Died:Connect(function()
+	flingDied = speaker.Character:FindFirstChildOfClass("Humanoid").Died:Connect(function()
 		execCmd('unfling')
 	end)
 	repeat
@@ -13765,7 +13766,7 @@ end)
 walkflinging = nil
 addcmd("walkfling", {}, function(args, speaker)
 	execCmd("unwalkfling")
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		wfhumdied = humanoid.Died:Connect(function()
 			execCmd("unwalkfling")
@@ -13822,7 +13823,7 @@ end)
 
 addcmd('invisfling', {}, function(args, speaker)
 	local ch = speaker.Character
-	ch:FindFirstChildWhichIsA("Humanoid"):SetStateEnabled(Enum.HumanoidStateType.Dead, false)
+	ch:FindFirstChildOfClass("Humanoid"):SetStateEnabled(Enum.HumanoidStateType.Dead, false)
 	local prt = Instance.new("Model")
 	prt.Parent = speaker.Character
 	local z1 = Instance.new("Part")
@@ -14010,7 +14011,7 @@ end)
 -- Character
 
 addcmd("reset", {}, function(args, speaker)
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		humanoid:ChangeState(Enum.HumanoidStateType.Dead)
 	else
@@ -14029,7 +14030,7 @@ end)
 addcmd("god", {}, function(args, speaker)
 	local Cam = workspace.CurrentCamera
 	local Char, Pos = speaker.Character, Cam.CFrame
-	local Human = Char and Char:FindFirstChildWhichIsA("Humanoid")
+	local Human = Char and Char:FindFirstChildOfClass("Humanoid")
 	if not Human then return end
 	
 	local nHuman = Human:Clone()
@@ -14340,7 +14341,7 @@ end)
 addcmd('speed',{'ws','walkspeed'},function(args, speaker)
 	local speed = args[1] or 16
 	if isNumber(speed) then
-		speaker.Character:FindFirstChildWhichIsA("Humanoid").WalkSpeed = speed
+		speaker.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = speed
 	end
 end)
 
@@ -14415,7 +14416,7 @@ default_sp = nil
 addcmd('sprint', {'shiftsprint'}, function(args, speaker)
 	execCmd("unsprint")
 	local character = speaker.Character
-	local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	default_sp = humanoid.WalkSpeed
 	local sprints = tonumber(args[1]) or (default_sp * 2)
 
@@ -14423,7 +14424,7 @@ addcmd('sprint', {'shiftsprint'}, function(args, speaker)
 		if processed then return end
 		if input.KeyCode == Enum.KeyCode.LeftShift then
 			local char = speaker.Character
-			local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
 			if hum then
 				hum.WalkSpeed = sprints
 			end
@@ -14433,7 +14434,7 @@ addcmd('sprint', {'shiftsprint'}, function(args, speaker)
 	sprintEndedConn = UserInputService.InputEnded:Connect(function(input)
 		if input.KeyCode == Enum.KeyCode.LeftShift then
 			local char = speaker.Character
-			local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
 			if hum and hum.WalkSpeed ~= default_sp then
 				hum.WalkSpeed = default_sp
 			end
@@ -14450,7 +14451,7 @@ addcmd('unsprint', {'unshiftsprint'}, function(args, speaker)
 		sprintEndedConn:Disconnect()
 		sprintEndedConn = nil
 	end
-	local hum = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	if default_sp and default_sp ~= hum.WalkSpeed then
 		hum.WalkSpeed = default_sp
 	end
@@ -14458,7 +14459,7 @@ addcmd('unsprint', {'unshiftsprint'}, function(args, speaker)
 end)
 
 addcmd('jpower', {'jumppower', 'jp'}, function(args, speaker)
-	local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character:FindFirstChildOfClass("Humanoid")
 	local ujpbool = humanoid.UseJumpPower
 	local jpower = args[1] or (ujpbool and 50 or 7.2)
 	if not isNumber(jpower) then return end
@@ -14472,7 +14473,7 @@ end)
 
 spoofedJump, spoofJumpProp, jpHooked = nil, nil, false
 addcmd('spoofjumppower', {'spoofjp', 'spoofjpower'}, function(args, speaker)
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
 	local ujpbool = humanoid.UseJumpPower
@@ -14514,7 +14515,7 @@ end)
 addcmd('loopjumppower', {'loopjp', 'loopjpower'}, function(args, speaker)
 	stopHumanMod("bjpLoop", "bjpCA", speaker)
 	local Char = speaker.Character
-	local Human = Char and Char:FindFirstChildWhichIsA("Humanoid")
+	local Human = Char and Char:FindFirstChildOfClass("Humanoid")
 	if not Human then return end
 
 	local jpower = tonumber(args[1] or (Human.UseJumpPower and 50 or 7.2))
@@ -14532,7 +14533,7 @@ end)
 addcmd('boostjumppower', {'boostjp', 'boostjpower'}, function(args, speaker)
 	stopHumanMod("jpLoop", "jpCA", speaker)
 	local Char = speaker.Character
-	local Human = Char and Char:FindFirstChildWhichIsA("Humanoid")
+	local Human = Char and Char:FindFirstChildOfClass("Humanoid")
 	if not Human then return end
 
 	local jpBoost = tonumber(args[1] or (Human.UseJumpPower and 25 or 4))
@@ -14551,7 +14552,7 @@ addcmd('unboostjumppower', {'unboostjp', 'unboostjpower'}, function(args, speake
 end)
 
 addcmd("jump", {}, function(args, speaker)
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	hum:ChangeState(Enum.HumanoidStateType.Jumping)
 end)
 
@@ -14562,7 +14563,7 @@ addcmd("infjump", {"infinitejump"}, function(args, speaker)
 		if not infJumpDebounce then
 			infJumpDebounce = true
 			local char = speaker.Character
-			local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
 			if hum then
 				hum:ChangeState(Enum.HumanoidStateType.Jumping)
 			end
@@ -14580,7 +14581,7 @@ addcmd("flyjump", {}, function(args, speaker)
 	execCmd("unflyjump")
 	flyjump = UserInputService.JumpRequest:Connect(function()
 		local char = speaker.Character
-		local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
 		if hum then
 			hum:ChangeState(Enum.HumanoidStateType.Jumping)
 		end
@@ -14610,7 +14611,7 @@ function stopHumanMod(loopKey, caKey, speaker, prop)
 
 	if prop then
 		local Char = speaker.Character
-		local Human = Char and Char:FindFirstChildWhichIsA("Humanoid")
+		local Human = Char and Char:FindFirstChildOfClass("Humanoid")
 		if Human then
 			local activeProp, defaultVal = resolveProp(Human, prop)
 			Human[activeProp] = defaultVal
@@ -14737,7 +14738,7 @@ end)
 addcmd('bunnyhop',{'bhop'},function(args, speaker)
 	execCmd("unbhop")
 
-	local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
 	local function hoppster()
@@ -14766,7 +14767,7 @@ addcmd("teleportwalk", {"tpwalk"}, function(args, speaker)
 	end
 
 	local character = speaker.Character
-	local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local speed = tonumber(args[1]) or 1
 
 	if parseBoolean(args[2]) then
@@ -14802,7 +14803,7 @@ addcmd("teleportjump", {"tpjump"}, function(args, speaker)
 	end
 
 	local character = speaker.Character
-	local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and getRoot(character)
 
 	local speed = tonumber(args[1]) or 1
@@ -14836,7 +14837,7 @@ end)
 addcmd("maxslopeangle", {"msa"}, function(args, speaker)
 	local sangle = args[1] or 89
 	if isNumber(sangle) then
-		speaker.Character:FindFirstChildWhichIsA("Humanoid").MaxSlopeAngle = sangle
+		speaker.Character:FindFirstChildOfClass("Humanoid").MaxSlopeAngle = sangle
 	end
 end)
 
@@ -14852,7 +14853,7 @@ end)
 addcmd("hipheight", {"hheight"}, function(args, speaker)
 	local hipHeight = args[1] or (r15(speaker) and 2.1 or 0)
 	if isNumber(hipHeight) then
-		speaker.Character:FindFirstChildWhichIsA("Humanoid").HipHeight = hipHeight
+		speaker.Character:FindFirstChildOfClass("Humanoid").HipHeight = hipHeight
 	end
 end)
 
@@ -14877,15 +14878,15 @@ addcmd("simrad", {"simradius", "simulationradius", "maxsimrad", "maxsimradius", 
 end)
 
 addcmd("sit", {}, function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid").Sit = true
+	speaker.Character:FindFirstChildOfClass("Humanoid").Sit = true
 end)
 
 addcmd("unsit", {}, function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid").Sit = false
+	speaker.Character:FindFirstChildOfClass("Humanoid").Sit = false
 end)
 
 addcmd("lay", {"laydown"}, function(args, speaker)
-	local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character:FindFirstChildOfClass("Humanoid")
 	humanoid.Sit = true
 	task.wait(0.1)
 	getRoot(speaker.Character).CFrame = getRoot(speaker.Character).CFrame * CFrame.Angles(math.pi * 0.5, 0, 0)
@@ -14898,7 +14899,7 @@ sitWalkBackups = {}
 
 addcmd("sitwalk", {}, function(args, speaker)
 	local char = speaker.Character
-	local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	local anims = char and char:FindFirstChild("Animate")
 	if not hum or not anims then return end
 
@@ -14945,7 +14946,7 @@ end)
 
 addcmd("unsitwalk", {}, function(args, speaker)
 	local char = speaker.Character
-	local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	local anims = char and char:FindFirstChild("Animate")
 	if not hum or not anims then return end
 
@@ -14977,19 +14978,19 @@ addcmd("unsitwalk", {}, function(args, speaker)
 end)
 
 addcmd("nosit", {}, function(args, speaker)
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	hum:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
 end)
 
 addcmd("unnosit", {}, function(args, speaker)
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	hum:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
 end)
 
 function backflip(speaker, bfloop)
 	execCmd("unloopbackflip")
 
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	local root = getRoot(speaker.Character)
 	if not (humanoid and root) then return end
 
@@ -15077,19 +15078,19 @@ addcmd("unclimb", {"unclamber"}, function(args, speaker)
 end)
 
 addcmd('stun',{'platformstand'},function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid").PlatformStand = true
+	speaker.Character:FindFirstChildOfClass("Humanoid").PlatformStand = true
 end)
 
 addcmd('unstun',{'nostun','unplatformstand','noplatformstand'},function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid").PlatformStand = false
+	speaker.Character:FindFirstChildOfClass("Humanoid").PlatformStand = false
 end)
 
 addcmd('norotate',{'noautorotate'},function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid").AutoRotate = false
+	speaker.Character:FindFirstChildOfClass("Humanoid").AutoRotate = false
 end)
 
 addcmd('unnorotate',{'autorotate'},function(args, speaker)
-	speaker.Character:FindFirstChildWhichIsA("Humanoid").AutoRotate = true
+	speaker.Character:FindFirstChildOfClass("Humanoid").AutoRotate = true
 end)
 
 flagging = nil
@@ -15126,8 +15127,8 @@ function state_change(st, endis, speaker)
 	if not tonumber(st) then
 		st = Enum.HumanoidStateType[st]
 	end
-	if speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid") then
-		speaker.Character:FindFirstChildWhichIsA("Humanoid"):SetStateEnabled(st, endis)
+	if speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid") then
+		speaker.Character:FindFirstChildOfClass("Humanoid"):SetStateEnabled(st, endis)
 	end
 end
 
@@ -15229,7 +15230,7 @@ addcmd("unantivoid", {"noantivoid"}, function(args, speaker)
 end)
 
 function tripov(speaker, tri, state)
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	local root = getRoot(speaker.Character)
 	if not humanoid or not root then return end
 	if not state then
@@ -15347,7 +15348,7 @@ end
 addcmd('marble', {'ball'}, function(args, speaker)
 	execCmd("unmarble")
 	local character = speaker.Character
-	local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local ball = character and getRoot(character)
 	if not humanoid or not ball then return end
 
@@ -15440,7 +15441,7 @@ addcmd('unmarble', {'unball'}, function(args, speaker)
 	end
 
 	local character = speaker.Character
-	local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local ball = character and getRoot(character)
 
 	if ball and marble_OriginalSize and marble_OriginalShape then
@@ -15757,7 +15758,7 @@ addcmd('blockhead', {}, function(args, speaker)
 end)
 
 addcmd('blockhats', {}, function(args, speaker)
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	for _, v in hum:GetAccessories() do
 		for i, c in v:GetDescendants() do
 			if c:IsA("SpecialMesh") then
@@ -15780,13 +15781,13 @@ addcmd('creeper', {}, function(args, speaker)
 	local rarm = char:FindFirstChild("RightUpperArm") or char:FindFirstChild("Right Arm")
 	if rarm then rarm:Destroy() end
 				
-	local hum = char:FindFirstChildWhichIsA("Humanoid")
+	local hum = char:FindFirstChildOfClass("Humanoid")
 	if hum then hum:RemoveAccessories() end
 end)
 
 
 addcmd('drophats', {'drophat'}, function(args, speaker)
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	for _, v in hum:GetAccessories() do
 		v.Parent = workspace
 	end
@@ -15805,13 +15806,13 @@ addcmd('deletehats', {'nohats', 'rhats'}, function(args, speaker)
 end)
 
 addcmd('deleteaccessories', {'noaccessories', 'noaccessory'}, function(args, speaker)
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	hum:RemoveAccessories()
 end)
 
 spinhats = nil
 addcmd('hatspin',{'spinhats'},function(args, speaker)
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
 	local hatspinsp = tonumber(args[1]) or 100
@@ -15856,7 +15857,7 @@ addcmd('unhatspin',{'unspinhats'},function(args, speaker)
 		spinhats = nil
 	end
 
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
 	for _, v in humanoid:GetAccessories() do
@@ -15877,7 +15878,7 @@ addcmd('clearhats',{'cleanhats'},function(args, speaker)
 		local character = speaker.Character
 		if not character then return end
 
-		local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
 		if not humanoid then return end
 
 		if not getRoot(character) then return end
@@ -15939,7 +15940,7 @@ addcmd('clearcharappearance',{'clearchar','clrchar'},function(args, speaker)
 end)
 
 promptNewRig = function(speaker, rig)
-	local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		AvatarEditorService:PromptSaveAvatar(humanoid.HumanoidDescription, Enum.HumanoidRigType[rig])
 		local result = AvatarEditorService.PromptSaveAvatarCompleted:Wait()
@@ -15974,7 +15975,7 @@ addcmd("animation", {"anim"}, function(args, speaker)
 	local animid = tostring(args[1])
 
 	local character = speaker.Character
-	local humanoid = character and (character:FindFirstChildWhichIsA("Humanoid") or character:FindFirstChildOfClass("AnimationController"))
+	local humanoid = character and (character:FindFirstChildOfClass("Humanoid") or character:FindFirstChildOfClass("AnimationController"))
 	if not humanoid then return end
 
 	if not animid:find("rbxassetid://") then
@@ -16019,7 +16020,7 @@ addcmd("emote", {"em"}, function(args, speaker)
     if not id then return end
     local speed = args[2] and tonumber(args[2])
 
-    local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+    local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
     if not humanoid then return end
 
     local anim = humanoid:PlayEmoteAndGetAnimTrackById(id)
@@ -16036,7 +16037,7 @@ addcmd("dance", {}, function(args, speaker)
 	end
 	local animation = Instance.new("Animation")
 	animation.AnimationId = "rbxassetid://" .. dances[math.random(1, #dances)]
-	danceTrack = speaker.Character:FindFirstChildWhichIsA("Humanoid"):LoadAnimation(animation)
+	danceTrack = speaker.Character:FindFirstChildOfClass("Humanoid"):LoadAnimation(animation)
 	danceTrack.Looped = true
 	danceTrack:Play()
 end)
@@ -16064,7 +16065,7 @@ addcmd('spasm', {}, function(args, speaker)
 		local AnimationId = "33796059"
 		SpasmAnim = Instance.new("Animation")
 		SpasmAnim.AnimationId = "rbxassetid://"..AnimationId
-		Spasm = pchar:FindFirstChildWhichIsA("Humanoid"):LoadAnimation(SpasmAnim)
+		Spasm = pchar:FindFirstChildOfClass("Humanoid"):LoadAnimation(SpasmAnim)
 		Spasm:Play()
 		Spasm:AdjustSpeed(99)
 	else
@@ -16089,7 +16090,7 @@ addcmd('headthrow', {}, function(args, speaker)
 		local AnimationId = "35154961"
 		local Anim = Instance.new("Animation")
 		Anim.AnimationId = "rbxassetid://"..AnimationId
-		local k = speaker.Character:FindFirstChildWhichIsA("Humanoid"):LoadAnimation(Anim)
+		local k = speaker.Character:FindFirstChildOfClass("Humanoid"):LoadAnimation(Anim)
 		k:Play(0)
 		k:AdjustSpeed(1)
 	else
@@ -16109,7 +16110,7 @@ addcmd("hug", {}, function(args, speaker)
 		return notify("R6 Required", "This command requires the r6 rig type.")
 	end
 
-	local Humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local Humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	local RootPart = getRoot(speaker.Character)
 	if not Humanoid or not RootPart then return end
 
@@ -16185,7 +16186,7 @@ end)
 
 addcmd('animspeed', {}, function(args, speaker)
 	local Char = speaker.Character
-	local Hum = Char:FindFirstChildWhichIsA("Humanoid") or Char:FindFirstChildOfClass("AnimationController")
+	local Hum = Char:FindFirstChildOfClass("Humanoid") or Char:FindFirstChildOfClass("AnimationController")
 
 	for _, v in Hum:GetPlayingAnimationTracks() do
 		v:AdjustSpeed(tonumber(args[1] or 1))
@@ -16193,25 +16194,25 @@ addcmd('animspeed', {}, function(args, speaker)
 end)
 
 addcmd('freezeanims', {}, function(args, speaker)
-	local Humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid") or speaker.Character:FindFirstChildOfClass("AnimationController")
+	local Humanoid = speaker.Character:FindFirstChildOfClass("Humanoid") or speaker.Character:FindFirstChildOfClass("AnimationController")
 	for _, v in Humanoid:GetPlayingAnimationTracks() do
 		v:AdjustSpeed(0)
 	end
 end)
 
 addcmd('unfreezeanims', {}, function(args, speaker)
-	local Humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid") or speaker.Character:FindFirstChildOfClass("AnimationController")
+	local Humanoid = speaker.Character:FindFirstChildOfClass("Humanoid") or speaker.Character:FindFirstChildOfClass("AnimationController")
 	for _, v in Humanoid:GetPlayingAnimationTracks() do
 		v:AdjustSpeed(1)
 	end
 end)
 
 addcmd('copyanimation',{'copyanim','copyemote'},function(args, speaker)
-	local Humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local Humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	local caiplrc = getPlayer(args[1], speaker)[1]
 	local caiplr = caiplrc and Players:FindFirstChild(caiplrc)
 	if caiplr then
-		local caiHumanoid = caiplr.Character and caiplr.Character:FindFirstChildWhichIsA("Humanoid")
+		local caiHumanoid = caiplr.Character and caiplr.Character:FindFirstChildOfClass("Humanoid")
 		for _, v1 in Humanoid:GetPlayingAnimationTracks() do
 			v1:Stop()
 		end
@@ -16233,7 +16234,7 @@ end)
 addcmd("copyanimationid", {"copyanimid", "copyemoteid"}, function(args, speaker)
 	local copyAnimId = function(player)
 		local found = ""
-		local Humanoid = player.Character and player.Character:FindFirstChildWhichIsA("Humanoid")
+		local Humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 		for _, v in Humanoid:GetPlayingAnimationTracks() do
 			local animationId = v.Animation.AnimationId
 			local assetId = animationId:find("rbxassetid://") and animationId:match("%d+")
@@ -16269,7 +16270,7 @@ end)
 
 addcmd('loopanimation', {'loopanim'}, function(args, speaker)
 	local Char = speaker.Character
-	local Human = Char and Char:FindFirstChildWhichIsA("Humanoid")
+	local Human = Char and Char:FindFirstChildOfClass("Humanoid")
 	for _, v in Human:GetPlayingAnimationTracks() do
 		v.Looped = true
 	end
@@ -16277,7 +16278,7 @@ end)
 
 addcmd('stopanimations', {'stopanims', 'stopanim'}, function(args, speaker)
 	local Char = speaker.Character
-	local Hum = Char and (Char:FindFirstChildWhichIsA("Humanoid") or Char:FindFirstChildOfClass("AnimationController"))
+	local Hum = Char and (Char:FindFirstChildOfClass("Humanoid") or Char:FindFirstChildOfClass("AnimationController"))
 	if not Hum then return end
 
 	for _, v in Hum:GetPlayingAnimationTracks() do
@@ -16287,7 +16288,7 @@ end)
 
 addcmd('refreshanimations', {'refreshanimation', 'refreshanims', 'refreshanim'}, function(args, speaker)
 	local char = speaker.Character
-	local hum = char and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = char and speaker.Character:FindFirstChildOfClass("Humanoid")
 
 	local animate = char:FindFirstChild("Animate")
 
@@ -16300,7 +16301,7 @@ end)
 
 addcmd("resetanimations", {"resetanims", "defaultanimations", "defaultanims"}, function(args, speaker)
 	local char = speaker.Character
-	local hum = char and char:FindFirstChildWhichIsA("Humanoid")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	local anims = char and char:FindFirstChild("Animate")
 	if not hum or not anims then return end
 
@@ -16556,7 +16557,7 @@ end)
 addcmd("mousetweentp", {"mousetweenteleport", "mousetwtp"}, function(args, speaker)
     local character = speaker and speaker.Character
     local root = getRoot(character)
-    local humanoid = character and character:FindFirstChildWhichIsA("Humanoid")
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
     local pos = IYMouse.Hit
 
     if not root or not pos then return end
@@ -16583,7 +16584,7 @@ addcmd("mousetweentp", {"mousetweenteleport", "mousetwtp"}, function(args, speak
 end)
 
 addcmd('mousewalkto', {'mousewt', 'mousewalktoposition'}, function(args, speaker)
-    local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+    local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	unsit(speaker, 0.1)
     local root = getRoot(speaker.Character)
     local pos = IYMouse.Hit
@@ -16679,7 +16680,7 @@ end)
 
 function grabtools(speaker, new)
 	local char = speaker.Character
-	local humanoid = char and char:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = char and char:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
 	if new then
@@ -16797,7 +16798,7 @@ addcmd("dupetools", {"clonetools"}, function(args, speaker)
 
 	local char = speaker.Character
 	if not char then return end
-	local hum = char:FindFirstChildWhichIsA("Humanoid")
+	local hum = char:FindFirstChildOfClass("Humanoid")
 	local hrp = getRoot(char)
 	if not hum or not hrp then return end
 
@@ -16900,7 +16901,7 @@ addcmd('equiptools', {}, function(args, speaker)
 end)
 
 addcmd('unequiptools', {}, function(args, speaker)
-	local hum = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local hum = speaker.Character:FindFirstChildOfClass("Humanoid")
 	hum:UnequipTools()
 end)
 
@@ -16965,7 +16966,7 @@ function updreach(speaker, sizeX, sizeY, sizeZ)
 	execCmd('unreach')
 	task.wait()
 
-	local humanoid = speaker.Character and speaker.Character:FindFirstChildWhichIsA("Humanoid")
+	local humanoid = speaker.Character and speaker.Character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
 
 	for _, v in speaker.Character:GetDescendants() do
@@ -17160,7 +17161,7 @@ ModeAliases = {
 
 addcmd("toolcircle", {"tc"}, function(args, speaker)
 	local char = speaker.Character
-	local tchum = char and char:FindFirstChildWhichIsA("Humanoid")
+	local tchum = char and char:FindFirstChildOfClass("Humanoid")
 	local tbp = speaker:FindFirstChildOfClass("Backpack")
 	if not (tchum and tbp) then return end
 
@@ -17269,7 +17270,7 @@ addcmd("untoolcircle", {"untc"}, function(args, speaker)
 	table.clear(tc_conns)
 
 	local char = speaker.Character
-	local tchum = char and char:FindFirstChildWhichIsA("Humanoid")
+	local tchum = char and char:FindFirstChildOfClass("Humanoid")
 	local tbp = speaker:FindFirstChildOfClass("Backpack")
 	if tchum then
 		tchum:UnequipTools()
@@ -17292,7 +17293,7 @@ pcall(function()
 		addcmd("bang", {}, function(args, speaker)
 			execCmd("unbang")
 			task.wait()
-			local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+			local humanoid = speaker.Character:FindFirstChildOfClass("Humanoid")
 			bangAnim = Instance.new("Animation")
 			bangAnim.AnimationId = not r15(speaker) and "rbxassetid://148840371" or "rbxassetid://5918726674"
 			bang = humanoid:LoadAnimation(bangAnim)
@@ -17333,7 +17334,7 @@ pcall(function()
 		addcmd("jerk", {}, function(args, speaker)
 			execCmd("unjerk")
 			task.wait()
-			local humanoid = speaker.Character:FindFirstChildWhichIsA("Humanoid")
+			local humanoid = speaker.Character:FindFirstChildOfClass("Humanoid")
 			local backpack = speaker:FindFirstChildOfClass("Backpack")
 			if not humanoid or not backpack then return end
 
