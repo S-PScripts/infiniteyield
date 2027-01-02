@@ -1,14 +1,14 @@
 # Infinite Yield X
-
-FORK OF INFINITE YIELD TO ADD ALL OF THE FEATURES I MADE IN MY PRS (AND A BUNCH MORE), UNTIL TOON OR ATP MERGES THEM.
+This is a fork of Infinite Yield. I created it as the PRs I made for IY weren't getting merged.
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/S-PScripts/infiniteyield/refs/heads/master/source.luau"))()
+-- getgenv().IY_NO_NSFW = true -- uncomment this if you don't want the bang/jerk commands being loaded 
+loadstring(game:HttpGet("https://raw.githubusercontent.com/S-PScripts/infiniteyield/refs/heads/master/source.lua"))()
 ```
 
  - 500+ commands
  - Open source
- - The code sucks
+ - The code sucks (I'm trying to improve it)
 
 ## Developers
 
@@ -22,7 +22,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/S-PScripts/infiniteyi
 - [Peyton](https://github.com/peyton2465)
 - [ATP](https://github.com/ionizedparticle)
 
-Fork by S-PScripts
+**Fork by S-PScripts**
 
 ## Usage
 You can learn how to use all the features of this script in [the wiki](https://github.com/EdgeIY/infiniteyield/wiki)!
